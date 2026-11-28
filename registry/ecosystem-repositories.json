@@ -1,7 +1,7 @@
 {
   "version": 2,
-  "generatedAt": "2026-11-28T07:43:40.356Z",
-  "sourceLatestRepositoryTimestamp": "2026-11-27T21:38:32Z",
+  "generatedAt": "2026-11-28T19:58:11.592Z",
+  "sourceLatestRepositoryTimestamp": "2026-11-28T16:30:34Z",
   "accounts": [
     "vervenveda",
     "JenniferPearl2028",
@@ -562,7 +562,7 @@
       "hasPages": true,
       "createdAt": "2026-07-21T15:41:05Z",
       "updatedAt": "2026-11-08T22:17:25Z",
-      "pushedAt": "2026-11-26T23:07:26Z",
+      "pushedAt": "2026-11-28T16:30:34Z",
       "discoveryStatus": "manifested",
       "classification": "educational",
       "confidence": 1,
@@ -570,13 +570,13 @@
       "reason": "Valid Mentor manifest loaded; repository has recommendable source-owned resources.",
       "manifest": {
         "path": "mentor-manifest.json",
-        "sha": "5702cc27da165ad8d8c50cdcba35f56274cdee3c",
+        "sha": "eb0a553a566dc6f79353e1d1453c0c191731d93f",
         "htmlUrl": "https://github.com/vervenveda/Khaemenes_Linguistics.github.io/blob/main/mentor-manifest.json",
         "version": 2,
         "sourceId": "khaemenes.linguistics",
         "mentorSearchable": true,
         "inventoryAuthority": "",
-        "resourceCount": 16
+        "resourceCount": 21
       }
     },
     {
@@ -987,7 +987,7 @@
       "hasPages": true,
       "createdAt": "2026-07-18T22:34:19Z",
       "updatedAt": "2026-11-14T11:22:10Z",
-      "pushedAt": "2026-11-27T21:38:32Z",
+      "pushedAt": "2026-11-28T14:10:26Z",
       "discoveryStatus": "discovered",
       "classification": "unclassified",
       "confidence": 0.25,
