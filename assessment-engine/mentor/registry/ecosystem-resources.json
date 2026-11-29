@@ -1,7 +1,7 @@
 {
   "version": 2,
-  "generatedAt": "2026-11-29T20:28:03.793Z",
-  "sourceLatestRepositoryTimestamp": "2026-11-29T20:10:17Z",
+  "generatedAt": "2026-11-29T22:37:03.405Z",
+  "sourceLatestRepositoryTimestamp": "2026-11-29T22:36:52Z",
   "resources": [
     {
       "id": "vervenveda.333.github.io.333-gateway",
@@ -73,7 +73,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "5c3632f508f58b3e8f045cd0018184fdc7176b54"
     },
     {
       "id": "vervenveda.arcade.github.io.arcade-home",
@@ -144,7 +146,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "66eaaa25f28c327dfdf3e952cdf351a85a4828e7"
     },
     {
       "id": "vervenveda.arcade.github.io.affix-six",
@@ -217,7 +221,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "66eaaa25f28c327dfdf3e952cdf351a85a4828e7"
     },
     {
       "id": "vervenveda.arcade.github.io.backgammon",
@@ -290,7 +296,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "66eaaa25f28c327dfdf3e952cdf351a85a4828e7"
     },
     {
       "id": "vervenveda.arcade.github.io.checkers-lab",
@@ -363,7 +371,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "66eaaa25f28c327dfdf3e952cdf351a85a4828e7"
     },
     {
       "id": "vervenveda.arcade.github.io.chess-studio",
@@ -436,7 +446,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "66eaaa25f28c327dfdf3e952cdf351a85a4828e7"
     },
     {
       "id": "vervenveda.arcade.github.io.hangman",
@@ -509,7 +521,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "66eaaa25f28c327dfdf3e952cdf351a85a4828e7"
     },
     {
       "id": "vervenveda.arcade.github.io.sudoku",
@@ -582,7 +596,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "66eaaa25f28c327dfdf3e952cdf351a85a4828e7"
     },
     {
       "id": "vervenveda.arcade.github.io.new-word",
@@ -655,7 +671,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "66eaaa25f28c327dfdf3e952cdf351a85a4828e7"
     },
     {
       "id": "vervenveda.arcade.github.io.connect-four",
@@ -728,7 +746,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "66eaaa25f28c327dfdf3e952cdf351a85a4828e7"
     },
     {
       "id": "vervenveda.arcade.github.io.six-by-six",
@@ -801,7 +821,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "66eaaa25f28c327dfdf3e952cdf351a85a4828e7"
     },
     {
       "id": "vervenveda.arcade.github.io.tic-tac-toe",
@@ -874,7 +896,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "66eaaa25f28c327dfdf3e952cdf351a85a4828e7"
     },
     {
       "id": "vervenveda.arcade.github.io.trivia-esl",
@@ -947,7 +971,624 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "66eaaa25f28c327dfdf3e952cdf351a85a4828e7"
+    },
+    {
+      "id": "vervenveda.arshif.github.io.reading-literacy",
+      "title": "Reading & Literacy Hall",
+      "description": "ARSHIF canonical hall — public research doorway; source-specific rights and provenance remain applicable.",
+      "url": "https://vervenveda.com/Arshif.github.io/halls/literacy-childrens-classics/",
+      "sourceId": "verve.arshif",
+      "repository": "vervenveda/Arshif.github.io",
+      "classification": "research-information",
+      "audiences": [
+        "higher-learning",
+        "adult",
+        "parent"
+      ],
+      "roles": [
+        "parent",
+        "educator"
+      ],
+      "domains": [
+        "reading",
+        "literacy",
+        "children",
+        "classics",
+        "phonics",
+        "middle school"
+      ],
+      "skills": [
+        "research",
+        "source-evaluation"
+      ],
+      "tags": [
+        "reading",
+        "literacy",
+        "children",
+        "classics",
+        "phonics",
+        "middle school",
+        "archive-reference"
+      ],
+      "minutes": null,
+      "energy": "",
+      "featured": false,
+      "mentorEligible": true,
+      "recommendable": true,
+      "explicitAdultOptIn": false,
+      "resourceType": "archive-hall",
+      "learningValue": "",
+      "curricularWeight": "",
+      "learningObjectives": [],
+      "subjects": [],
+      "highStakesDomain": "",
+      "inventoryAuthority": "canonical-hall-reference-only",
+      "requiresLinkedLearner": false,
+      "requiredStage": "",
+      "requiresFreshnessCheck": false,
+      "dynamicContent": false,
+      "requiresPreferenceMatch": [],
+      "requiresAccountAwareness": false,
+      "sensitiveTopics": [],
+      "externalInformation": true,
+      "sourcePriority": 0,
+      "freshnessWindowMinutes": null,
+      "contentType": "",
+      "policyTags": [
+        "reference-only",
+        "no-training-approval",
+        "source-rights-review"
+      ],
+      "requiresExplicitQuery": true,
+      "policy": {
+        "requiresFreshnessCheck": false,
+        "dynamicContent": false,
+        "requiresPreferenceMatch": [],
+        "requiresAccountAwareness": false,
+        "requiresLinkedLearner": false,
+        "requiredStage": "",
+        "sensitiveTopics": [],
+        "externalInformation": true,
+        "highStakesDomain": "",
+        "requiresExplicitQuery": true,
+        "policyTags": [
+          "reference-only",
+          "no-training-approval",
+          "source-rights-review"
+        ]
+      },
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "2802b62a2cf8d37a9010f5fa523ab9d4843907c3"
+    },
+    {
+      "id": "vervenveda.arshif.github.io.world-classics",
+      "title": "World Classics & Humanities Hall",
+      "description": "ARSHIF canonical hall — public research doorway; source-specific rights and provenance remain applicable.",
+      "url": "https://vervenveda.com/Arshif.github.io/halls/literacy-world-classics/",
+      "sourceId": "verve.arshif",
+      "repository": "vervenveda/Arshif.github.io",
+      "classification": "research-information",
+      "audiences": [
+        "higher-learning",
+        "adult",
+        "parent"
+      ],
+      "roles": [
+        "parent",
+        "educator"
+      ],
+      "domains": [
+        "classics",
+        "world literature",
+        "humanities",
+        "university",
+        "research"
+      ],
+      "skills": [
+        "research",
+        "source-evaluation"
+      ],
+      "tags": [
+        "classics",
+        "world literature",
+        "humanities",
+        "university",
+        "research",
+        "archive-reference"
+      ],
+      "minutes": null,
+      "energy": "",
+      "featured": false,
+      "mentorEligible": true,
+      "recommendable": true,
+      "explicitAdultOptIn": false,
+      "resourceType": "archive-hall",
+      "learningValue": "",
+      "curricularWeight": "",
+      "learningObjectives": [],
+      "subjects": [],
+      "highStakesDomain": "",
+      "inventoryAuthority": "canonical-hall-reference-only",
+      "requiresLinkedLearner": false,
+      "requiredStage": "",
+      "requiresFreshnessCheck": false,
+      "dynamicContent": false,
+      "requiresPreferenceMatch": [],
+      "requiresAccountAwareness": false,
+      "sensitiveTopics": [],
+      "externalInformation": true,
+      "sourcePriority": 0,
+      "freshnessWindowMinutes": null,
+      "contentType": "",
+      "policyTags": [
+        "reference-only",
+        "no-training-approval",
+        "source-rights-review"
+      ],
+      "requiresExplicitQuery": true,
+      "policy": {
+        "requiresFreshnessCheck": false,
+        "dynamicContent": false,
+        "requiresPreferenceMatch": [],
+        "requiresAccountAwareness": false,
+        "requiresLinkedLearner": false,
+        "requiredStage": "",
+        "sensitiveTopics": [],
+        "externalInformation": true,
+        "highStakesDomain": "",
+        "requiresExplicitQuery": true,
+        "policyTags": [
+          "reference-only",
+          "no-training-approval",
+          "source-rights-review"
+        ]
+      },
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "2802b62a2cf8d37a9010f5fa523ab9d4843907c3"
+    },
+    {
+      "id": "vervenveda.arshif.github.io.poetry",
+      "title": "Poetry Hall",
+      "description": "ARSHIF canonical hall — public research doorway; source-specific rights and provenance remain applicable.",
+      "url": "https://vervenveda.com/Arshif.github.io/halls/literacy-poetry-9th-university/",
+      "sourceId": "verve.arshif",
+      "repository": "vervenveda/Arshif.github.io",
+      "classification": "research-information",
+      "audiences": [
+        "higher-learning",
+        "adult",
+        "parent"
+      ],
+      "roles": [
+        "parent",
+        "educator"
+      ],
+      "domains": [
+        "poetry",
+        "writing",
+        "craft",
+        "workshop",
+        "literature"
+      ],
+      "skills": [
+        "research",
+        "source-evaluation"
+      ],
+      "tags": [
+        "poetry",
+        "writing",
+        "craft",
+        "workshop",
+        "literature",
+        "archive-reference"
+      ],
+      "minutes": null,
+      "energy": "",
+      "featured": false,
+      "mentorEligible": true,
+      "recommendable": true,
+      "explicitAdultOptIn": false,
+      "resourceType": "archive-hall",
+      "learningValue": "",
+      "curricularWeight": "",
+      "learningObjectives": [],
+      "subjects": [],
+      "highStakesDomain": "",
+      "inventoryAuthority": "canonical-hall-reference-only",
+      "requiresLinkedLearner": false,
+      "requiredStage": "",
+      "requiresFreshnessCheck": false,
+      "dynamicContent": false,
+      "requiresPreferenceMatch": [],
+      "requiresAccountAwareness": false,
+      "sensitiveTopics": [],
+      "externalInformation": true,
+      "sourcePriority": 0,
+      "freshnessWindowMinutes": null,
+      "contentType": "",
+      "policyTags": [
+        "reference-only",
+        "no-training-approval",
+        "source-rights-review"
+      ],
+      "requiresExplicitQuery": true,
+      "policy": {
+        "requiresFreshnessCheck": false,
+        "dynamicContent": false,
+        "requiresPreferenceMatch": [],
+        "requiresAccountAwareness": false,
+        "requiresLinkedLearner": false,
+        "requiredStage": "",
+        "sensitiveTopics": [],
+        "externalInformation": true,
+        "highStakesDomain": "",
+        "requiresExplicitQuery": true,
+        "policyTags": [
+          "reference-only",
+          "no-training-approval",
+          "source-rights-review"
+        ]
+      },
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "2802b62a2cf8d37a9010f5fa523ab9d4843907c3"
+    },
+    {
+      "id": "vervenveda.arshif.github.io.lost-works",
+      "title": "The Palimpsest Vault",
+      "description": "ARSHIF canonical hall — public research doorway; source-specific rights and provenance remain applicable.",
+      "url": "https://vervenveda.com/Arshif.github.io/halls/literacy-lost-books/",
+      "sourceId": "verve.arshif",
+      "repository": "vervenveda/Arshif.github.io",
+      "classification": "research-information",
+      "audiences": [
+        "higher-learning",
+        "adult",
+        "parent"
+      ],
+      "roles": [
+        "parent",
+        "educator"
+      ],
+      "domains": [
+        "lost works",
+        "archives",
+        "manuscripts",
+        "censorship",
+        "preservation"
+      ],
+      "skills": [
+        "research",
+        "source-evaluation"
+      ],
+      "tags": [
+        "lost works",
+        "archives",
+        "manuscripts",
+        "censorship",
+        "preservation",
+        "archive-reference"
+      ],
+      "minutes": null,
+      "energy": "",
+      "featured": false,
+      "mentorEligible": true,
+      "recommendable": true,
+      "explicitAdultOptIn": false,
+      "resourceType": "archive-hall",
+      "learningValue": "",
+      "curricularWeight": "",
+      "learningObjectives": [],
+      "subjects": [],
+      "highStakesDomain": "",
+      "inventoryAuthority": "canonical-hall-reference-only",
+      "requiresLinkedLearner": false,
+      "requiredStage": "",
+      "requiresFreshnessCheck": false,
+      "dynamicContent": false,
+      "requiresPreferenceMatch": [],
+      "requiresAccountAwareness": false,
+      "sensitiveTopics": [],
+      "externalInformation": true,
+      "sourcePriority": 0,
+      "freshnessWindowMinutes": null,
+      "contentType": "",
+      "policyTags": [
+        "reference-only",
+        "no-training-approval",
+        "source-rights-review"
+      ],
+      "requiresExplicitQuery": true,
+      "policy": {
+        "requiresFreshnessCheck": false,
+        "dynamicContent": false,
+        "requiresPreferenceMatch": [],
+        "requiresAccountAwareness": false,
+        "requiresLinkedLearner": false,
+        "requiredStage": "",
+        "sensitiveTopics": [],
+        "externalInformation": true,
+        "highStakesDomain": "",
+        "requiresExplicitQuery": true,
+        "policyTags": [
+          "reference-only",
+          "no-training-approval",
+          "source-rights-review"
+        ]
+      },
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "2802b62a2cf8d37a9010f5fa523ab9d4843907c3"
+    },
+    {
+      "id": "vervenveda.arshif.github.io.philosophy",
+      "title": "Philosophy Hall",
+      "description": "ARSHIF canonical hall — public research doorway; source-specific rights and provenance remain applicable.",
+      "url": "https://vervenveda.com/Arshif.github.io/halls/philosophy/",
+      "sourceId": "verve.arshif",
+      "repository": "vervenveda/Arshif.github.io",
+      "classification": "research-information",
+      "audiences": [
+        "higher-learning",
+        "adult",
+        "parent"
+      ],
+      "roles": [
+        "parent",
+        "educator"
+      ],
+      "domains": [
+        "philosophy",
+        "logic",
+        "ethics",
+        "ideas",
+        "research"
+      ],
+      "skills": [
+        "research",
+        "source-evaluation"
+      ],
+      "tags": [
+        "philosophy",
+        "logic",
+        "ethics",
+        "ideas",
+        "research",
+        "archive-reference"
+      ],
+      "minutes": null,
+      "energy": "",
+      "featured": false,
+      "mentorEligible": true,
+      "recommendable": true,
+      "explicitAdultOptIn": false,
+      "resourceType": "archive-hall",
+      "learningValue": "",
+      "curricularWeight": "",
+      "learningObjectives": [],
+      "subjects": [],
+      "highStakesDomain": "",
+      "inventoryAuthority": "canonical-hall-reference-only",
+      "requiresLinkedLearner": false,
+      "requiredStage": "",
+      "requiresFreshnessCheck": false,
+      "dynamicContent": false,
+      "requiresPreferenceMatch": [],
+      "requiresAccountAwareness": false,
+      "sensitiveTopics": [],
+      "externalInformation": true,
+      "sourcePriority": 0,
+      "freshnessWindowMinutes": null,
+      "contentType": "",
+      "policyTags": [
+        "reference-only",
+        "no-training-approval",
+        "source-rights-review"
+      ],
+      "requiresExplicitQuery": true,
+      "policy": {
+        "requiresFreshnessCheck": false,
+        "dynamicContent": false,
+        "requiresPreferenceMatch": [],
+        "requiresAccountAwareness": false,
+        "requiresLinkedLearner": false,
+        "requiredStage": "",
+        "sensitiveTopics": [],
+        "externalInformation": true,
+        "highStakesDomain": "",
+        "requiresExplicitQuery": true,
+        "policyTags": [
+          "reference-only",
+          "no-training-approval",
+          "source-rights-review"
+        ]
+      },
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "2802b62a2cf8d37a9010f5fa523ab9d4843907c3"
+    },
+    {
+      "id": "vervenveda.arshif.github.io.travel-exploration",
+      "title": "Travelogues & Exploration Hall",
+      "description": "ARSHIF canonical hall — public research doorway; source-specific rights and provenance remain applicable.",
+      "url": "https://vervenveda.com/Arshif.github.io/halls/exploration-travelogues/",
+      "sourceId": "verve.arshif",
+      "repository": "vervenveda/Arshif.github.io",
+      "classification": "research-information",
+      "audiences": [
+        "higher-learning",
+        "adult",
+        "parent"
+      ],
+      "roles": [
+        "parent",
+        "educator"
+      ],
+      "domains": [
+        "travel",
+        "maps",
+        "geography",
+        "exploration",
+        "fieldwork",
+        "gis"
+      ],
+      "skills": [
+        "research",
+        "source-evaluation"
+      ],
+      "tags": [
+        "travel",
+        "maps",
+        "geography",
+        "exploration",
+        "fieldwork",
+        "gis",
+        "archive-reference"
+      ],
+      "minutes": null,
+      "energy": "",
+      "featured": false,
+      "mentorEligible": true,
+      "recommendable": true,
+      "explicitAdultOptIn": false,
+      "resourceType": "archive-hall",
+      "learningValue": "",
+      "curricularWeight": "",
+      "learningObjectives": [],
+      "subjects": [],
+      "highStakesDomain": "",
+      "inventoryAuthority": "canonical-hall-reference-only",
+      "requiresLinkedLearner": false,
+      "requiredStage": "",
+      "requiresFreshnessCheck": false,
+      "dynamicContent": false,
+      "requiresPreferenceMatch": [],
+      "requiresAccountAwareness": false,
+      "sensitiveTopics": [],
+      "externalInformation": true,
+      "sourcePriority": 0,
+      "freshnessWindowMinutes": null,
+      "contentType": "",
+      "policyTags": [
+        "reference-only",
+        "no-training-approval",
+        "source-rights-review"
+      ],
+      "requiresExplicitQuery": true,
+      "policy": {
+        "requiresFreshnessCheck": false,
+        "dynamicContent": false,
+        "requiresPreferenceMatch": [],
+        "requiresAccountAwareness": false,
+        "requiresLinkedLearner": false,
+        "requiredStage": "",
+        "sensitiveTopics": [],
+        "externalInformation": true,
+        "highStakesDomain": "",
+        "requiresExplicitQuery": true,
+        "policyTags": [
+          "reference-only",
+          "no-training-approval",
+          "source-rights-review"
+        ]
+      },
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "2802b62a2cf8d37a9010f5fa523ab9d4843907c3"
+    },
+    {
+      "id": "vervenveda.arshif.github.io.theatre",
+      "title": "Theatre Hall",
+      "description": "ARSHIF canonical hall — public research doorway; source-specific rights and provenance remain applicable.",
+      "url": "https://vervenveda.com/Arshif.github.io/halls/theatre/",
+      "sourceId": "verve.arshif",
+      "repository": "vervenveda/Arshif.github.io",
+      "classification": "research-information",
+      "audiences": [
+        "higher-learning",
+        "adult",
+        "parent"
+      ],
+      "roles": [
+        "parent",
+        "educator"
+      ],
+      "domains": [
+        "theatre",
+        "acting",
+        "directing",
+        "playwriting",
+        "performance",
+        "design"
+      ],
+      "skills": [
+        "research",
+        "source-evaluation"
+      ],
+      "tags": [
+        "theatre",
+        "acting",
+        "directing",
+        "playwriting",
+        "performance",
+        "design",
+        "archive-reference"
+      ],
+      "minutes": null,
+      "energy": "",
+      "featured": false,
+      "mentorEligible": true,
+      "recommendable": true,
+      "explicitAdultOptIn": false,
+      "resourceType": "archive-hall",
+      "learningValue": "",
+      "curricularWeight": "",
+      "learningObjectives": [],
+      "subjects": [],
+      "highStakesDomain": "",
+      "inventoryAuthority": "canonical-hall-reference-only",
+      "requiresLinkedLearner": false,
+      "requiredStage": "",
+      "requiresFreshnessCheck": false,
+      "dynamicContent": false,
+      "requiresPreferenceMatch": [],
+      "requiresAccountAwareness": false,
+      "sensitiveTopics": [],
+      "externalInformation": true,
+      "sourcePriority": 0,
+      "freshnessWindowMinutes": null,
+      "contentType": "",
+      "policyTags": [
+        "reference-only",
+        "no-training-approval",
+        "source-rights-review"
+      ],
+      "requiresExplicitQuery": true,
+      "policy": {
+        "requiresFreshnessCheck": false,
+        "dynamicContent": false,
+        "requiresPreferenceMatch": [],
+        "requiresAccountAwareness": false,
+        "requiresLinkedLearner": false,
+        "requiredStage": "",
+        "sensitiveTopics": [],
+        "externalInformation": true,
+        "highStakesDomain": "",
+        "requiresExplicitQuery": true,
+        "policyTags": [
+          "reference-only",
+          "no-training-approval",
+          "source-rights-review"
+        ]
+      },
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "2802b62a2cf8d37a9010f5fa523ab9d4843907c3"
     },
     {
       "id": "vervenveda.aurora.github.io.aurora-home",
@@ -1021,7 +1662,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "60bfd3d4d9b79bd93922fe81a756aa0271368ddd"
     },
     {
       "id": "vervenveda.aurora.github.io.auraink",
@@ -1093,7 +1736,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "60bfd3d4d9b79bd93922fe81a756aa0271368ddd"
     },
     {
       "id": "vervenveda.aurora.github.io.auraen-tune",
@@ -1165,7 +1810,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "60bfd3d4d9b79bd93922fe81a756aa0271368ddd"
     },
     {
       "id": "vervenveda.aurora.github.io.aurora-inspiration",
@@ -1236,7 +1883,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "60bfd3d4d9b79bd93922fe81a756aa0271368ddd"
     },
     {
       "id": "vervenveda.aurora.github.io.gentle-wake",
@@ -1308,7 +1957,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "60bfd3d4d9b79bd93922fe81a756aa0271368ddd"
     },
     {
       "id": "vervenveda.aurora.github.io.breath-reset",
@@ -1380,7 +2031,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "60bfd3d4d9b79bd93922fe81a756aa0271368ddd"
     },
     {
       "id": "vervenveda.aurora.github.io.breathe-ground",
@@ -1453,7 +2106,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "60bfd3d4d9b79bd93922fe81a756aa0271368ddd"
     },
     {
       "id": "vervenveda.aurora.github.io.color-alchemy",
@@ -1524,7 +2179,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "60bfd3d4d9b79bd93922fe81a756aa0271368ddd"
     },
     {
       "id": "vervenveda.aurora.github.io.creative-odyssey",
@@ -1595,7 +2252,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "60bfd3d4d9b79bd93922fe81a756aa0271368ddd"
     },
     {
       "id": "vervenveda.aurora.github.io.creative-wheel",
@@ -1666,7 +2325,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "60bfd3d4d9b79bd93922fe81a756aa0271368ddd"
     },
     {
       "id": "vervenveda.aurora.github.io.daily-journal",
@@ -1737,7 +2398,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "60bfd3d4d9b79bd93922fe81a756aa0271368ddd"
     },
     {
       "id": "vervenveda.aurora.github.io.daily-spark",
@@ -1809,7 +2472,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "60bfd3d4d9b79bd93922fe81a756aa0271368ddd"
     },
     {
       "id": "vervenveda.aurora.github.io.daily-writing-spark",
@@ -1881,7 +2546,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "60bfd3d4d9b79bd93922fe81a756aa0271368ddd"
     },
     {
       "id": "vervenveda.aurora.github.io.dreamscript",
@@ -1953,7 +2620,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "60bfd3d4d9b79bd93922fe81a756aa0271368ddd"
     },
     {
       "id": "vervenveda.aurora.github.io.evening-ember",
@@ -2025,7 +2694,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "60bfd3d4d9b79bd93922fe81a756aa0271368ddd"
     },
     {
       "id": "vervenveda.aurora.github.io.night-prayer",
@@ -2097,7 +2768,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "60bfd3d4d9b79bd93922fe81a756aa0271368ddd"
     },
     {
       "id": "vervenveda.aurora.github.io.first-hour",
@@ -2169,7 +2842,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "60bfd3d4d9b79bd93922fe81a756aa0271368ddd"
     },
     {
       "id": "vervenveda.aurora.github.io.grounding-suite",
@@ -2241,7 +2916,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "60bfd3d4d9b79bd93922fe81a756aa0271368ddd"
     },
     {
       "id": "vervenveda.aurora.github.io.inspiration-mosaic",
@@ -2312,7 +2989,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "60bfd3d4d9b79bd93922fe81a756aa0271368ddd"
     },
     {
       "id": "vervenveda.aurora.github.io.letter-inner-self",
@@ -2383,7 +3062,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "60bfd3d4d9b79bd93922fe81a756aa0271368ddd"
     },
     {
       "id": "vervenveda.aurora.github.io.loom-dawn",
@@ -2455,7 +3136,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "60bfd3d4d9b79bd93922fe81a756aa0271368ddd"
     },
     {
       "id": "vervenveda.aurora.github.io.morning-muse",
@@ -2526,7 +3209,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "60bfd3d4d9b79bd93922fe81a756aa0271368ddd"
     },
     {
       "id": "vervenveda.aurora.github.io.morning-reflections",
@@ -2597,7 +3282,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "60bfd3d4d9b79bd93922fe81a756aa0271368ddd"
     },
     {
       "id": "vervenveda.aurora.github.io.morning-sanctum",
@@ -2669,7 +3356,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "60bfd3d4d9b79bd93922fe81a756aa0271368ddd"
     },
     {
       "id": "vervenveda.aurora.github.io.niche-venn",
@@ -2741,7 +3430,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "60bfd3d4d9b79bd93922fe81a756aa0271368ddd"
     },
     {
       "id": "vervenveda.aurora.github.io.one-creation",
@@ -2813,7 +3504,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "60bfd3d4d9b79bd93922fe81a756aa0271368ddd"
     },
     {
       "id": "vervenveda.aurora.github.io.song-embedder",
@@ -2885,7 +3578,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "60bfd3d4d9b79bd93922fe81a756aa0271368ddd"
     },
     {
       "id": "vervenveda.aurora.github.io.soulbook",
@@ -2956,7 +3651,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "60bfd3d4d9b79bd93922fe81a756aa0271368ddd"
     },
     {
       "id": "vervenveda.aurora.github.io.spire",
@@ -3028,7 +3725,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "60bfd3d4d9b79bd93922fe81a756aa0271368ddd"
     },
     {
       "id": "vervenveda.aurora.github.io.starlight-jar",
@@ -3100,7 +3799,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "60bfd3d4d9b79bd93922fe81a756aa0271368ddd"
     },
     {
       "id": "vervenveda.aurora.github.io.story-spark",
@@ -3172,7 +3873,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "60bfd3d4d9b79bd93922fe81a756aa0271368ddd"
     },
     {
       "id": "vervenveda.aurora.github.io.tiny-triumphs",
@@ -3243,7 +3946,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "60bfd3d4d9b79bd93922fe81a756aa0271368ddd"
     },
     {
       "id": "vervenveda.aurora.github.io.vintage-spinet",
@@ -3315,7 +4020,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "60bfd3d4d9b79bd93922fe81a756aa0271368ddd"
     },
     {
       "id": "vervenveda.aurora.github.io.sacred-geometry",
@@ -3388,7 +4095,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "60bfd3d4d9b79bd93922fe81a756aa0271368ddd"
     },
     {
       "id": "vervenveda.aurora.github.io.spinspire",
@@ -3459,7 +4168,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "60bfd3d4d9b79bd93922fe81a756aa0271368ddd"
     },
     {
       "id": "vervenveda.aurora.github.io.affirmation-steady",
@@ -3530,7 +4241,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "60bfd3d4d9b79bd93922fe81a756aa0271368ddd"
     },
     {
       "id": "vervenveda.aurora.github.io.affirmation-nurture",
@@ -3601,7 +4314,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "60bfd3d4d9b79bd93922fe81a756aa0271368ddd"
     },
     {
       "id": "vervenveda.aurora.github.io.brain-maze",
@@ -3672,7 +4387,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "60bfd3d4d9b79bd93922fe81a756aa0271368ddd"
     },
     {
       "id": "vervenveda.aurora.github.io.daily-rhythm",
@@ -3744,7 +4461,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "60bfd3d4d9b79bd93922fe81a756aa0271368ddd"
     },
     {
       "id": "vervenveda.aurora.github.io.dual-frequency",
@@ -3816,7 +4535,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "60bfd3d4d9b79bd93922fe81a756aa0271368ddd"
     },
     {
       "id": "vervenveda.aurora.github.io.emotional-weather",
@@ -3887,7 +4608,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "60bfd3d4d9b79bd93922fe81a756aa0271368ddd"
     },
     {
       "id": "vervenveda.aurora.github.io.photo-album",
@@ -3960,7 +4683,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "60bfd3d4d9b79bd93922fe81a756aa0271368ddd"
     },
     {
       "id": "vervenveda.aurora.github.io.quantum-tasks",
@@ -4031,7 +4756,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "60bfd3d4d9b79bd93922fe81a756aa0271368ddd"
     },
     {
       "id": "vervenveda.aurora.github.io.quiet-wins",
@@ -4102,7 +4829,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "60bfd3d4d9b79bd93922fe81a756aa0271368ddd"
     },
     {
       "id": "vervenveda.aurora.github.io.village",
@@ -4174,7 +4903,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "60bfd3d4d9b79bd93922fe81a756aa0271368ddd"
     },
     {
       "id": "vervenveda.bazaarart.github.io.bazaar-art-home",
@@ -4255,7 +4986,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "352d6b5994065390b8cb92e6994a8c08ce37e924"
     },
     {
       "id": "vervenveda.firmament.github.io.firmament-home",
@@ -4334,7 +5067,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "f7582a9a9bb7455c80fc6fb74721597caac3f9a3"
     },
     {
       "id": "vervenveda.homeless.github.io.homeless-services-home",
@@ -4413,7 +5148,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "84a7bc46c72131ea5f478f6acdc6a16dc7166318"
     },
     {
       "id": "vervenveda.khaemenes_academy.github.io.academy-home",
@@ -4486,7 +5223,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "aa0b99897248162f5327e198792e32235ef81448"
     },
     {
       "id": "vervenveda.khaemenes_academy.github.io.student-front-door",
@@ -4561,7 +5300,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "aa0b99897248162f5327e198792e32235ef81448"
     },
     {
       "id": "vervenveda.khaemenes_academy.github.io.family-enrollment",
@@ -4632,7 +5373,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "aa0b99897248162f5327e198792e32235ef81448"
     },
     {
       "id": "vervenveda.khaemenes_academy.github.io.teacher-admin",
@@ -4703,7 +5446,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "aa0b99897248162f5327e198792e32235ef81448"
     },
     {
       "id": "vervenveda.khaemenes_academy.github.io.homeschool-compass",
@@ -4774,7 +5519,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "aa0b99897248162f5327e198792e32235ef81448"
     },
     {
       "id": "vervenveda.khaemenes_academy.github.io.transcript-generator",
@@ -4843,7 +5590,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "aa0b99897248162f5327e198792e32235ef81448"
     },
     {
       "id": "vervenveda.khaemenes_academy.github.io.diploma-generator",
@@ -4912,7 +5661,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "aa0b99897248162f5327e198792e32235ef81448"
     },
     {
       "id": "vervenveda.khaemenes_elementary.github.io.elementary-home",
@@ -4980,7 +5731,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "f07a89b1cfde3d5f544ba81c78d8149e64f233f7"
     },
     {
       "id": "vervenveda.khaemenes_elementary.github.io.grade-01",
@@ -5050,7 +5803,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "f07a89b1cfde3d5f544ba81c78d8149e64f233f7"
     },
     {
       "id": "vervenveda.khaemenes_elementary.github.io.grade-02",
@@ -5120,7 +5875,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "f07a89b1cfde3d5f544ba81c78d8149e64f233f7"
     },
     {
       "id": "vervenveda.khaemenes_elementary.github.io.grade-03",
@@ -5190,7 +5947,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "f07a89b1cfde3d5f544ba81c78d8149e64f233f7"
     },
     {
       "id": "vervenveda.khaemenes_elementary.github.io.grade-04",
@@ -5260,7 +6019,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "f07a89b1cfde3d5f544ba81c78d8149e64f233f7"
     },
     {
       "id": "vervenveda.khaemenes_elementary.github.io.grade-05",
@@ -5330,7 +6091,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "f07a89b1cfde3d5f544ba81c78d8149e64f233f7"
     },
     {
       "id": "vervenveda.khaemenes_elementary.github.io.geometry-game",
@@ -5399,7 +6162,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "f07a89b1cfde3d5f544ba81c78d8149e64f233f7"
     },
     {
       "id": "vervenveda.khaemenes_elementary.github.io.kindness-quest",
@@ -5470,7 +6235,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "f07a89b1cfde3d5f544ba81c78d8149e64f233f7"
     },
     {
       "id": "vervenveda.khaemenes_elementary.github.io.vocabulary-garden",
@@ -5541,7 +6308,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "f07a89b1cfde3d5f544ba81c78d8149e64f233f7"
     },
     {
       "id": "vervenveda.khaemenes_elementary.github.io.weather-portal",
@@ -5613,7 +6382,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "f07a89b1cfde3d5f544ba81c78d8149e64f233f7"
     },
     {
       "id": "vervenveda.khaemenes_elementary.github.io.emotional-garden",
@@ -5684,7 +6455,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "f07a89b1cfde3d5f544ba81c78d8149e64f233f7"
     },
     {
       "id": "vervenveda.khaemenes_elementary.github.io.learn-new-word",
@@ -5752,7 +6525,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "f07a89b1cfde3d5f544ba81c78d8149e64f233f7"
     },
     {
       "id": "vervenveda.khaemenes_elementary.github.io.force-motion-ramp-lab",
@@ -5827,7 +6602,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "f07a89b1cfde3d5f544ba81c78d8149e64f233f7"
     },
     {
       "id": "vervenveda.khaemenes_elementary.github.io.fraction-picnic",
@@ -5897,7 +6674,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "f07a89b1cfde3d5f544ba81c78d8149e64f233f7"
     },
     {
       "id": "vervenveda.khaemenes_elementary.github.io.junior-city-council",
@@ -5969,7 +6748,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "f07a89b1cfde3d5f544ba81c78d8149e64f233f7"
     },
     {
       "id": "vervenveda.khaemenes_elementary.github.io.junior-engineer-studio",
@@ -6041,7 +6822,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "f07a89b1cfde3d5f544ba81c78d8149e64f233f7"
     },
     {
       "id": "vervenveda.khaemenes_elementary.github.io.bazaar-junior-art-studio",
@@ -6113,7 +6896,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "f07a89b1cfde3d5f544ba81c78d8149e64f233f7"
     },
     {
       "id": "vervenveda.khaemenes_elementary.github.io.curiosity-machine",
@@ -6187,7 +6972,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "f07a89b1cfde3d5f544ba81c78d8149e64f233f7"
     },
     {
       "id": "vervenveda.khaemenes_high.github.io.high-home",
@@ -6255,7 +7042,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "36d60f0dd42fb3a7027890e1285ce14df458f638"
     },
     {
       "id": "vervenveda.khaemenes_high.github.io.high-course-directory",
@@ -6323,7 +7112,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "36d60f0dd42fb3a7027890e1285ce14df458f638"
     },
     {
       "id": "vervenveda.khaemenes_high.github.io.grade-09",
@@ -6391,7 +7182,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "36d60f0dd42fb3a7027890e1285ce14df458f638"
     },
     {
       "id": "vervenveda.khaemenes_high.github.io.grade-10",
@@ -6459,7 +7252,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "36d60f0dd42fb3a7027890e1285ce14df458f638"
     },
     {
       "id": "vervenveda.khaemenes_high.github.io.grade-11",
@@ -6527,7 +7322,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "36d60f0dd42fb3a7027890e1285ce14df458f638"
     },
     {
       "id": "vervenveda.khaemenes_high.github.io.grade-12",
@@ -6595,7 +7392,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "36d60f0dd42fb3a7027890e1285ce14df458f638"
     },
     {
       "id": "vervenveda.khaemenes_high.github.io.high-language-arts",
@@ -6665,7 +7464,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "36d60f0dd42fb3a7027890e1285ce14df458f638"
     },
     {
       "id": "vervenveda.khaemenes_high.github.io.english-9",
@@ -6739,7 +7540,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "36d60f0dd42fb3a7027890e1285ce14df458f638"
     },
     {
       "id": "vervenveda.khaemenes_high.github.io.english-10",
@@ -6813,7 +7616,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "36d60f0dd42fb3a7027890e1285ce14df458f638"
     },
     {
       "id": "vervenveda.khaemenes_high.github.io.english-11",
@@ -6887,7 +7692,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "36d60f0dd42fb3a7027890e1285ce14df458f638"
     },
     {
       "id": "vervenveda.khaemenes_high.github.io.english-12",
@@ -6963,7 +7770,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "36d60f0dd42fb3a7027890e1285ce14df458f638"
     },
     {
       "id": "vervenveda.khaemenes_high.github.io.high-mathematics",
@@ -7036,7 +7845,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "36d60f0dd42fb3a7027890e1285ce14df458f638"
     },
     {
       "id": "vervenveda.khaemenes_high.github.io.pre-algebra",
@@ -7110,7 +7921,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "36d60f0dd42fb3a7027890e1285ce14df458f638"
     },
     {
       "id": "vervenveda.khaemenes_high.github.io.algebra-1",
@@ -7186,7 +7999,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "36d60f0dd42fb3a7027890e1285ce14df458f638"
     },
     {
       "id": "vervenveda.khaemenes_high.github.io.geometry",
@@ -7263,7 +8078,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "36d60f0dd42fb3a7027890e1285ce14df458f638"
     },
     {
       "id": "vervenveda.khaemenes_high.github.io.algebra-2",
@@ -7340,7 +8157,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "36d60f0dd42fb3a7027890e1285ce14df458f638"
     },
     {
       "id": "vervenveda.khaemenes_high.github.io.precalculus-trigonometry",
@@ -7415,7 +8234,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "36d60f0dd42fb3a7027890e1285ce14df458f638"
     },
     {
       "id": "vervenveda.khaemenes_high.github.io.calculus-1",
@@ -7490,7 +8311,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "36d60f0dd42fb3a7027890e1285ce14df458f638"
     },
     {
       "id": "vervenveda.khaemenes_high.github.io.high-science",
@@ -7562,7 +8385,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "36d60f0dd42fb3a7027890e1285ce14df458f638"
     },
     {
       "id": "vervenveda.khaemenes_high.github.io.science-integrated-9",
@@ -7639,7 +8464,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "36d60f0dd42fb3a7027890e1285ce14df458f638"
     },
     {
       "id": "vervenveda.khaemenes_high.github.io.science-biology-10",
@@ -7716,7 +8543,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "36d60f0dd42fb3a7027890e1285ce14df458f638"
     },
     {
       "id": "vervenveda.khaemenes_high.github.io.science-chemistry-11",
@@ -7792,7 +8621,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "36d60f0dd42fb3a7027890e1285ce14df458f638"
     },
     {
       "id": "vervenveda.khaemenes_high.github.io.science-physics-12",
@@ -7869,7 +8700,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "36d60f0dd42fb3a7027890e1285ce14df458f638"
     },
     {
       "id": "vervenveda.khaemenes_high.github.io.high-social-studies",
@@ -7940,7 +8773,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "36d60f0dd42fb3a7027890e1285ce14df458f638"
     },
     {
       "id": "vervenveda.khaemenes_high.github.io.global-studies-9",
@@ -8016,7 +8851,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "36d60f0dd42fb3a7027890e1285ce14df458f638"
     },
     {
       "id": "vervenveda.khaemenes_high.github.io.us-history-10",
@@ -8091,7 +8928,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "36d60f0dd42fb3a7027890e1285ce14df458f638"
     },
     {
       "id": "vervenveda.khaemenes_high.github.io.government-economics-11",
@@ -8170,7 +9009,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "36d60f0dd42fb3a7027890e1285ce14df458f638"
     },
     {
       "id": "vervenveda.khaemenes_high.github.io.global-politics-12",
@@ -8247,7 +9088,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "36d60f0dd42fb3a7027890e1285ce14df458f638"
     },
     {
       "id": "vervenveda.khaemenes_high.github.io.personal-finance",
@@ -8323,7 +9166,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "36d60f0dd42fb3a7027890e1285ce14df458f638"
     },
     {
       "id": "vervenveda.khaemenes_high.github.io.high-electives-hall",
@@ -8390,7 +9235,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "36d60f0dd42fb3a7027890e1285ce14df458f638"
     },
     {
       "id": "vervenveda.khaemenes_high.github.io.physical-education-9-12",
@@ -8464,7 +9311,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "36d60f0dd42fb3a7027890e1285ce14df458f638"
     },
     {
       "id": "vervenveda.khaemenes_high.github.io.psychology-101",
@@ -8537,7 +9386,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "36d60f0dd42fb3a7027890e1285ce14df458f638"
     },
     {
       "id": "vervenveda.khaemenes_higher_learning.github.io.higher-home",
@@ -8608,7 +9459,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "8fa8fb5376939a0d156f73031a6740b9a6527656"
     },
     {
       "id": "vervenveda.khaemenes_higher_learning.github.io.higher-math-catalog",
@@ -8680,7 +9533,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "8fa8fb5376939a0d156f73031a6740b9a6527656"
     },
     {
       "id": "vervenveda.khaemenes_higher_learning.github.io.intro-proofs",
@@ -8751,7 +9606,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "8fa8fb5376939a0d156f73031a6740b9a6527656"
     },
     {
       "id": "vervenveda.khaemenes_higher_learning.github.io.linear-algebra",
@@ -8822,7 +9679,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "8fa8fb5376939a0d156f73031a6740b9a6527656"
     },
     {
       "id": "vervenveda.khaemenes_higher_learning.github.io.calculus-ii",
@@ -8893,7 +9752,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "8fa8fb5376939a0d156f73031a6740b9a6527656"
     },
     {
       "id": "vervenveda.khaemenes_higher_learning.github.io.differential-equations",
@@ -8964,7 +9825,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "8fa8fb5376939a0d156f73031a6740b9a6527656"
     },
     {
       "id": "vervenveda.khaemenes_higher_learning.github.io.discrete-math",
@@ -9035,7 +9898,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "8fa8fb5376939a0d156f73031a6740b9a6527656"
     },
     {
       "id": "vervenveda.khaemenes_higher_learning.github.io.abstract-algebra",
@@ -9107,7 +9972,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "8fa8fb5376939a0d156f73031a6740b9a6527656"
     },
     {
       "id": "vervenveda.khaemenes_higher_learning.github.io.statistics",
@@ -9179,7 +10046,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "8fa8fb5376939a0d156f73031a6740b9a6527656"
     },
     {
       "id": "vervenveda.khaemenes_higher_learning.github.io.real-complex-analysis",
@@ -9250,7 +10119,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "8fa8fb5376939a0d156f73031a6740b9a6527656"
     },
     {
       "id": "vervenveda.khaemenes_higher_learning.github.io.topology-geometry",
@@ -9321,7 +10192,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "8fa8fb5376939a0d156f73031a6740b9a6527656"
     },
     {
       "id": "vervenveda.khaemenes_kindergarden.github.io.kindergarten-home",
@@ -9388,7 +10261,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "9a5c9aa06d469be36fe2f4bd3ef1c971b042c6b5"
     },
     {
       "id": "vervenveda.khaemenes_kindergarden.github.io.abc-curriculum",
@@ -9456,7 +10331,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "9a5c9aa06d469be36fe2f4bd3ef1c971b042c6b5"
     },
     {
       "id": "vervenveda.khaemenes_kindergarden.github.io.abc-spelling-soup",
@@ -9524,7 +10401,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "9a5c9aa06d469be36fe2f4bd3ef1c971b042c6b5"
     },
     {
       "id": "vervenveda.khaemenes_kindergarden.github.io.abc-story",
@@ -9592,7 +10471,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "9a5c9aa06d469be36fe2f4bd3ef1c971b042c6b5"
     },
     {
       "id": "vervenveda.khaemenes_kindergarden.github.io.math-curriculum",
@@ -9660,7 +10541,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "9a5c9aa06d469be36fe2f4bd3ef1c971b042c6b5"
     },
     {
       "id": "vervenveda.khaemenes_kindergarden.github.io.numbers-1-12",
@@ -9728,7 +10611,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "9a5c9aa06d469be36fe2f4bd3ef1c971b042c6b5"
     },
     {
       "id": "vervenveda.khaemenes_kindergarden.github.io.spelling-safari",
@@ -9796,7 +10681,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "9a5c9aa06d469be36fe2f4bd3ef1c971b042c6b5"
     },
     {
       "id": "vervenveda.khaemenes_kindergarden.github.io.weather-compass",
@@ -9865,7 +10752,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "9a5c9aa06d469be36fe2f4bd3ef1c971b042c6b5"
     },
     {
       "id": "vervenveda.khaemenes_kindergarden.github.io.pe-curriculum",
@@ -9934,7 +10823,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "9a5c9aa06d469be36fe2f4bd3ef1c971b042c6b5"
     },
     {
       "id": "vervenveda.khaemenes_linguistics.github.io.linguistics-home",
@@ -10005,7 +10896,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "eb0a553a566dc6f79353e1d1453c0c191731d93f"
     },
     {
       "id": "vervenveda.khaemenes_linguistics.github.io.sovereign-interlingual-translator",
@@ -10103,7 +10996,9 @@
           "no-student-text-in-url"
         ]
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "eb0a553a566dc6f79353e1d1453c0c191731d93f"
     },
     {
       "id": "vervenveda.khaemenes_linguistics.github.io.arabic-daily",
@@ -10174,7 +11069,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "eb0a553a566dc6f79353e1d1453c0c191731d93f"
     },
     {
       "id": "vervenveda.khaemenes_linguistics.github.io.arabic-memory",
@@ -10244,7 +11141,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "eb0a553a566dc6f79353e1d1453c0c191731d93f"
     },
     {
       "id": "vervenveda.khaemenes_linguistics.github.io.arabic-numbers",
@@ -10315,7 +11214,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "eb0a553a566dc6f79353e1d1453c0c191731d93f"
     },
     {
       "id": "vervenveda.khaemenes_linguistics.github.io.esl-course",
@@ -10386,7 +11287,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "eb0a553a566dc6f79353e1d1453c0c191731d93f"
     },
     {
       "id": "vervenveda.khaemenes_linguistics.github.io.quran-root-explorer",
@@ -10464,7 +11367,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "eb0a553a566dc6f79353e1d1453c0c191731d93f"
     },
     {
       "id": "vervenveda.khaemenes_linguistics.github.io.formal-five-language-academy",
@@ -10539,7 +11444,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "eb0a553a566dc6f79353e1d1453c0c191731d93f"
     },
     {
       "id": "vervenveda.khaemenes_linguistics.github.io.spanish-learning-world",
@@ -10613,7 +11520,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "eb0a553a566dc6f79353e1d1453c0c191731d93f"
     },
     {
       "id": "vervenveda.khaemenes_linguistics.github.io.french-101-sovereign",
@@ -10688,7 +11597,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "eb0a553a566dc6f79353e1d1453c0c191731d93f"
     },
     {
       "id": "vervenveda.khaemenes_linguistics.github.io.german-learning-hub",
@@ -10762,7 +11673,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "eb0a553a566dc6f79353e1d1453c0c191731d93f"
     },
     {
       "id": "vervenveda.khaemenes_linguistics.github.io.mandarin-learning-world",
@@ -10836,7 +11749,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "eb0a553a566dc6f79353e1d1453c0c191731d93f"
     },
     {
       "id": "vervenveda.khaemenes_linguistics.github.io.japanese-learning-world",
@@ -10910,7 +11825,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "eb0a553a566dc6f79353e1d1453c0c191731d93f"
     },
     {
       "id": "vervenveda.khaemenes_linguistics.github.io.arabic-i",
@@ -10984,7 +11901,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "eb0a553a566dc6f79353e1d1453c0c191731d93f"
     },
     {
       "id": "vervenveda.khaemenes_linguistics.github.io.russian-i",
@@ -11058,7 +11977,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "eb0a553a566dc6f79353e1d1453c0c191731d93f"
     },
     {
       "id": "vervenveda.khaemenes_linguistics.github.io.canonical-sovereign-translator",
@@ -11135,7 +12056,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "eb0a553a566dc6f79353e1d1453c0c191731d93f"
     },
     {
       "id": "vervenveda.khaemenes_linguistics.github.io.french-public-language-directory",
@@ -11205,7 +12128,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "eb0a553a566dc6f79353e1d1453c0c191731d93f"
     },
     {
       "id": "vervenveda.khaemenes_linguistics.github.io.german-public-language-directory",
@@ -11275,7 +12200,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "eb0a553a566dc6f79353e1d1453c0c191731d93f"
     },
     {
       "id": "vervenveda.khaemenes_linguistics.github.io.arabic-public-language-directory",
@@ -11345,7 +12272,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "eb0a553a566dc6f79353e1d1453c0c191731d93f"
     },
     {
       "id": "vervenveda.khaemenes_linguistics.github.io.russian-public-language-directory",
@@ -11415,7 +12344,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "eb0a553a566dc6f79353e1d1453c0c191731d93f"
     },
     {
       "id": "vervenveda.khaemenes_linguistics.github.io.english-esl-public-language-directory",
@@ -11485,7 +12416,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "eb0a553a566dc6f79353e1d1453c0c191731d93f"
     },
     {
       "id": "vervenveda.khaemenes_middle.github.io.middle-home",
@@ -11552,7 +12485,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "bb41df5fb95fc5bf9b047ff3bb3a9d6ecd1492e7"
     },
     {
       "id": "vervenveda.khaemenes_middle.github.io.grade-06",
@@ -11622,7 +12557,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "bb41df5fb95fc5bf9b047ff3bb3a9d6ecd1492e7"
     },
     {
       "id": "vervenveda.khaemenes_middle.github.io.grade-06-language-arts",
@@ -11694,7 +12631,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "bb41df5fb95fc5bf9b047ff3bb3a9d6ecd1492e7"
     },
     {
       "id": "vervenveda.khaemenes_middle.github.io.grade-06-mathematics",
@@ -11764,7 +12703,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "bb41df5fb95fc5bf9b047ff3bb3a9d6ecd1492e7"
     },
     {
       "id": "vervenveda.khaemenes_middle.github.io.grade-06-science",
@@ -11835,7 +12776,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "bb41df5fb95fc5bf9b047ff3bb3a9d6ecd1492e7"
     },
     {
       "id": "vervenveda.khaemenes_middle.github.io.grade-06-social-studies",
@@ -11908,7 +12851,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "bb41df5fb95fc5bf9b047ff3bb3a9d6ecd1492e7"
     },
     {
       "id": "vervenveda.khaemenes_middle.github.io.grade-06-technology-design",
@@ -11982,7 +12927,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "bb41df5fb95fc5bf9b047ff3bb3a9d6ecd1492e7"
     },
     {
       "id": "vervenveda.khaemenes_middle.github.io.grade-06-world-languages",
@@ -12053,7 +13000,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "bb41df5fb95fc5bf9b047ff3bb3a9d6ecd1492e7"
     },
     {
       "id": "vervenveda.khaemenes_middle.github.io.grade-06-health-pe-sel",
@@ -12127,7 +13076,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "bb41df5fb95fc5bf9b047ff3bb3a9d6ecd1492e7"
     },
     {
       "id": "vervenveda.khaemenes_middle.github.io.grade-06-arts-music",
@@ -12200,7 +13151,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "bb41df5fb95fc5bf9b047ff3bb3a9d6ecd1492e7"
     },
     {
       "id": "vervenveda.khaemenes_middle.github.io.grade-06-integrated-projects",
@@ -12274,7 +13227,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "bb41df5fb95fc5bf9b047ff3bb3a9d6ecd1492e7"
     },
     {
       "id": "vervenveda.khaemenes_middle.github.io.grade-07",
@@ -12344,7 +13299,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "bb41df5fb95fc5bf9b047ff3bb3a9d6ecd1492e7"
     },
     {
       "id": "vervenveda.khaemenes_middle.github.io.grade-07-language-arts",
@@ -12416,7 +13373,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "bb41df5fb95fc5bf9b047ff3bb3a9d6ecd1492e7"
     },
     {
       "id": "vervenveda.khaemenes_middle.github.io.grade-07-mathematics",
@@ -12486,7 +13445,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "bb41df5fb95fc5bf9b047ff3bb3a9d6ecd1492e7"
     },
     {
       "id": "vervenveda.khaemenes_middle.github.io.grade-07-science",
@@ -12557,7 +13518,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "bb41df5fb95fc5bf9b047ff3bb3a9d6ecd1492e7"
     },
     {
       "id": "vervenveda.khaemenes_middle.github.io.grade-07-social-studies",
@@ -12630,7 +13593,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "bb41df5fb95fc5bf9b047ff3bb3a9d6ecd1492e7"
     },
     {
       "id": "vervenveda.khaemenes_middle.github.io.grade-07-technology-design",
@@ -12704,7 +13669,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "bb41df5fb95fc5bf9b047ff3bb3a9d6ecd1492e7"
     },
     {
       "id": "vervenveda.khaemenes_middle.github.io.grade-07-world-languages",
@@ -12775,7 +13742,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "bb41df5fb95fc5bf9b047ff3bb3a9d6ecd1492e7"
     },
     {
       "id": "vervenveda.khaemenes_middle.github.io.grade-07-health-pe-sel",
@@ -12849,7 +13818,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "bb41df5fb95fc5bf9b047ff3bb3a9d6ecd1492e7"
     },
     {
       "id": "vervenveda.khaemenes_middle.github.io.grade-07-arts-music",
@@ -12922,7 +13893,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "bb41df5fb95fc5bf9b047ff3bb3a9d6ecd1492e7"
     },
     {
       "id": "vervenveda.khaemenes_middle.github.io.grade-07-integrated-projects",
@@ -12996,7 +13969,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "bb41df5fb95fc5bf9b047ff3bb3a9d6ecd1492e7"
     },
     {
       "id": "vervenveda.khaemenes_middle.github.io.grade-08",
@@ -13066,7 +14041,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "bb41df5fb95fc5bf9b047ff3bb3a9d6ecd1492e7"
     },
     {
       "id": "vervenveda.khaemenes_middle.github.io.grade-08-language-arts",
@@ -13138,7 +14115,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "bb41df5fb95fc5bf9b047ff3bb3a9d6ecd1492e7"
     },
     {
       "id": "vervenveda.khaemenes_middle.github.io.grade-08-mathematics",
@@ -13208,7 +14187,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "bb41df5fb95fc5bf9b047ff3bb3a9d6ecd1492e7"
     },
     {
       "id": "vervenveda.khaemenes_middle.github.io.grade-08-science",
@@ -13279,7 +14260,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "bb41df5fb95fc5bf9b047ff3bb3a9d6ecd1492e7"
     },
     {
       "id": "vervenveda.khaemenes_middle.github.io.grade-08-social-studies",
@@ -13352,7 +14335,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "bb41df5fb95fc5bf9b047ff3bb3a9d6ecd1492e7"
     },
     {
       "id": "vervenveda.khaemenes_middle.github.io.grade-08-technology-design",
@@ -13426,7 +14411,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "bb41df5fb95fc5bf9b047ff3bb3a9d6ecd1492e7"
     },
     {
       "id": "vervenveda.khaemenes_middle.github.io.grade-08-world-languages",
@@ -13497,7 +14484,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "bb41df5fb95fc5bf9b047ff3bb3a9d6ecd1492e7"
     },
     {
       "id": "vervenveda.khaemenes_middle.github.io.grade-08-health-pe-sel",
@@ -13571,7 +14560,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "bb41df5fb95fc5bf9b047ff3bb3a9d6ecd1492e7"
     },
     {
       "id": "vervenveda.khaemenes_middle.github.io.grade-08-arts-music",
@@ -13644,7 +14635,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "bb41df5fb95fc5bf9b047ff3bb3a9d6ecd1492e7"
     },
     {
       "id": "vervenveda.khaemenes_middle.github.io.grade-08-integrated-projects",
@@ -13718,7 +14711,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "bb41df5fb95fc5bf9b047ff3bb3a9d6ecd1492e7"
     },
     {
       "id": "vervenveda.khaemenes_preschool.github.io.preschool-adventure-garden",
@@ -13789,7 +14784,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "59c8a66539c984177e51218205f6182ee729cd68"
     },
     {
       "id": "vervenveda.khaemenes_preschool.github.io.preschool-family-mentor-entry",
@@ -13855,7 +14852,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "59c8a66539c984177e51218205f6182ee729cd68"
     },
     {
       "id": "vervenveda.khaemenes_preschool.github.io.academy-archaemenes-mentor",
@@ -13923,7 +14922,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "59c8a66539c984177e51218205f6182ee729cd68"
     },
     {
       "id": "vervenveda.khaemenes_preschool.github.io.academy-family-profile",
@@ -13989,7 +14990,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "59c8a66539c984177e51218205f6182ee729cd68"
     },
     {
       "id": "vervenveda.medicament-hub.github.io.medicament-home",
@@ -14068,7 +15071,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "7ce84b3aa5a6fa89e4a7d69c9f4f30cd94b93264"
     },
     {
       "id": "vervenveda.medicament-hub.github.io.medicament-high-school-health",
@@ -14147,7 +15152,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "7ce84b3aa5a6fa89e4a7d69c9f4f30cd94b93264"
     },
     {
       "id": "vervenveda.medicament-hub.github.io.medicament-pe",
@@ -14226,7 +15233,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "7ce84b3aa5a6fa89e4a7d69c9f4f30cd94b93264"
     },
     {
       "id": "vervenveda.medicament-hub.github.io.medicament-pe-core",
@@ -14301,7 +15310,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "7ce84b3aa5a6fa89e4a7d69c9f4f30cd94b93264"
     },
     {
       "id": "vervenveda.medicament-hub.github.io.medicament-pe-reader",
@@ -14374,7 +15385,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "7ce84b3aa5a6fa89e4a7d69c9f4f30cd94b93264"
     },
     {
       "id": "vervenveda.medicament-hub.github.io.medicament-health",
@@ -14451,7 +15464,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "7ce84b3aa5a6fa89e4a7d69c9f4f30cd94b93264"
     },
     {
       "id": "vervenveda.medicament-hub.github.io.medicament-health-09",
@@ -14525,7 +15540,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "7ce84b3aa5a6fa89e4a7d69c9f4f30cd94b93264"
     },
     {
       "id": "vervenveda.medicament-hub.github.io.medicament-health-10",
@@ -14599,7 +15616,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "7ce84b3aa5a6fa89e4a7d69c9f4f30cd94b93264"
     },
     {
       "id": "vervenveda.medicament-hub.github.io.medicament-health-11",
@@ -14673,7 +15692,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "7ce84b3aa5a6fa89e4a7d69c9f4f30cd94b93264"
     },
     {
       "id": "vervenveda.medicament-hub.github.io.medicament-health-12",
@@ -14747,7 +15768,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "7ce84b3aa5a6fa89e4a7d69c9f4f30cd94b93264"
     },
     {
       "id": "vervenveda.onenationforall.github.io.one-nation-home",
@@ -14819,7 +15842,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "c8231ce4bbe4f8d8048774a282ff30db2a5aec10"
     },
     {
       "id": "vervenveda.onenationforall.github.io.elementary-kids-vote",
@@ -14888,7 +15913,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "c8231ce4bbe4f8d8048774a282ff30db2a5aec10"
     },
     {
       "id": "vervenveda.onenationforall.github.io.middle-voting-portal",
@@ -14956,7 +15983,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "c8231ce4bbe4f8d8048774a282ff30db2a5aec10"
     },
     {
       "id": "vervenveda.onenationforall.github.io.high-voter-portal",
@@ -15024,7 +16053,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "c8231ce4bbe4f8d8048774a282ff30db2a5aec10"
     },
     {
       "id": "vervenveda.onenationforall.github.io.us-voter-hub",
@@ -15095,7 +16126,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "c8231ce4bbe4f8d8048774a282ff30db2a5aec10"
     },
     {
       "id": "vervenveda.onenationforall.github.io.florida-citizen-connect",
@@ -15166,7 +16199,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "c8231ce4bbe4f8d8048774a282ff30db2a5aec10"
     },
     {
       "id": "vervenveda.onenationforall.github.io.global-voter-portal",
@@ -15238,7 +16273,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "c8231ce4bbe4f8d8048774a282ff30db2a5aec10"
     },
     {
       "id": "vervenveda.plera.github.io.plera-search-home",
@@ -15310,7 +16347,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "e32858b04daf1a6f99abaffc22bfaf50981aef03"
     },
     {
       "id": "vervenveda.plera.github.io.search-gate",
@@ -15382,7 +16421,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "e32858b04daf1a6f99abaffc22bfaf50981aef03"
     },
     {
       "id": "vervenveda.plera.github.io.search-pro",
@@ -15453,7 +16494,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "e32858b04daf1a6f99abaffc22bfaf50981aef03"
     },
     {
       "id": "vervenveda.plera.github.io.insurance-gate",
@@ -15521,7 +16564,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "e32858b04daf1a6f99abaffc22bfaf50981aef03"
     },
     {
       "id": "vervenveda.plera.github.io.shopping-gate",
@@ -15589,7 +16634,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "e32858b04daf1a6f99abaffc22bfaf50981aef03"
     },
     {
       "id": "vervenveda.plerasearch.github.io.plera-search-home",
@@ -15661,7 +16708,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "e32858b04daf1a6f99abaffc22bfaf50981aef03"
     },
     {
       "id": "vervenveda.plerasearch.github.io.search-gate",
@@ -15733,7 +16782,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "e32858b04daf1a6f99abaffc22bfaf50981aef03"
     },
     {
       "id": "vervenveda.plerasearch.github.io.search-pro",
@@ -15804,7 +16855,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "e32858b04daf1a6f99abaffc22bfaf50981aef03"
     },
     {
       "id": "vervenveda.plerasearch.github.io.insurance-gate",
@@ -15872,7 +16925,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "e32858b04daf1a6f99abaffc22bfaf50981aef03"
     },
     {
       "id": "vervenveda.plerasearch.github.io.shopping-gate",
@@ -15940,7 +16995,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "e32858b04daf1a6f99abaffc22bfaf50981aef03"
     },
     {
       "id": "vervenveda.proresource_hub.github.io.proresources-home",
@@ -16010,7 +17067,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "c4cd76fc47142a61e4a8c6511eccbd3d483de874"
     },
     {
       "id": "vervenveda.proresource_hub.github.io.daily-spark",
@@ -16081,7 +17140,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "c4cd76fc47142a61e4a8c6511eccbd3d483de874"
     },
     {
       "id": "vervenveda.proresource_hub.github.io.khae-clean",
@@ -16151,7 +17212,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "c4cd76fc47142a61e4a8c6511eccbd3d483de874"
     },
     {
       "id": "vervenveda.proresource_hub.github.io.khae-zip",
@@ -16220,7 +17283,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "c4cd76fc47142a61e4a8c6511eccbd3d483de874"
     },
     {
       "id": "vervenveda.proresource_hub.github.io.ohmic-cad",
@@ -16292,7 +17357,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "c4cd76fc47142a61e4a8c6511eccbd3d483de874"
     },
     {
       "id": "vervenveda.proresource_hub.github.io.prose",
@@ -16364,7 +17431,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "c4cd76fc47142a61e4a8c6511eccbd3d483de874"
     },
     {
       "id": "vervenveda.proresource_hub.github.io.plera-search-gate",
@@ -16434,7 +17503,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "c4cd76fc47142a61e4a8c6511eccbd3d483de874"
     },
     {
       "id": "vervenveda.proresource_hub.github.io.scientific-calculator",
@@ -16505,7 +17576,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "c4cd76fc47142a61e4a8c6511eccbd3d483de874"
     },
     {
       "id": "vervenveda.river_to_road.github.io.river-to-road-home",
@@ -16587,7 +17660,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "46be1a6c8a56abbbb8465d4caf4110f395d6c596"
     },
     {
       "id": "vervenveda.solanar.github.io.solanar-home",
@@ -16669,7 +17744,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "d6b869a50ac88dfc03b1d65c3ad2e8a31b9b5e47"
     },
     {
       "id": "vervenveda.theverifier.github.io.verifier-home",
@@ -16743,7 +17820,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "a704ba9afa307e2ae8a5a97b094f5c8bea080885"
     },
     {
       "id": "vervenveda.theverifier.github.io.daily-top-30",
@@ -16820,7 +17899,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "a704ba9afa307e2ae8a5a97b094f5c8bea080885"
     },
     {
       "id": "vervenveda.theverifier.github.io.global-source-directory",
@@ -16896,7 +17977,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "a704ba9afa307e2ae8a5a97b094f5c8bea080885"
     },
     {
       "id": "vervenveda.theverifier.github.io.young-readers-newsroom",
@@ -16970,7 +18053,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "a704ba9afa307e2ae8a5a97b094f5c8bea080885"
     },
     {
       "id": "vervenveda.theverifier.github.io.education-news",
@@ -17043,7 +18128,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "a704ba9afa307e2ae8a5a97b094f5c8bea080885"
     },
     {
       "id": "vervenveda.theverifier.github.io.eco-pulse",
@@ -17116,7 +18203,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "a704ba9afa307e2ae8a5a97b094f5c8bea080885"
     },
     {
       "id": "vervenveda.theverifier.github.io.interactive-news",
@@ -17190,7 +18279,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "a704ba9afa307e2ae8a5a97b094f5c8bea080885"
     },
     {
       "id": "vervenveda.theverifier.github.io.live-research-news",
@@ -17266,7 +18357,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "a704ba9afa307e2ae8a5a97b094f5c8bea080885"
     },
     {
       "id": "vervenveda.veterans.github.io.veterans-home",
@@ -17344,7 +18437,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "e67c3ad0ee7a5366cc4abedb7f03bcc07d4de29c"
     },
     {
       "id": "vervenveda.veterans.github.io.veterans-career-mission",
@@ -17417,7 +18512,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "e67c3ad0ee7a5366cc4abedb7f03bcc07d4de29c"
     },
     {
       "id": "vervenveda.veterans.github.io.veterans-skills-translation",
@@ -17493,7 +18590,9 @@
           "do-not-enter-classified-or-sensitive-information"
         ]
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "e67c3ad0ee7a5366cc4abedb7f03bcc07d4de29c"
     },
     {
       "id": "vervenveda.veterans.github.io.veterans-employment",
@@ -17566,7 +18665,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "e67c3ad0ee7a5366cc4abedb7f03bcc07d4de29c"
     },
     {
       "id": "vervenveda.veterans.github.io.veterans-education-training",
@@ -17639,7 +18740,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "e67c3ad0ee7a5366cc4abedb7f03bcc07d4de29c"
     },
     {
       "id": "vervenveda.veterans.github.io.veterans-entrepreneurship",
@@ -17712,7 +18815,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "e67c3ad0ee7a5366cc4abedb7f03bcc07d4de29c"
     },
     {
       "id": "vervenveda.veterans.github.io.veterans-official-resources",
@@ -17786,7 +18891,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "e67c3ad0ee7a5366cc4abedb7f03bcc07d4de29c"
     },
     {
       "id": "artist1970.noema-ai.github.io.noema-home",
@@ -17865,7 +18972,9 @@
         "requiresExplicitQuery": false,
         "policyTags": []
       },
-      "manifestPath": "mentor-manifest.json"
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "f8b45061411f391ec53e306607ab5bbf3e360890"
     }
   ]
 }
