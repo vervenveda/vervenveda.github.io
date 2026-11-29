@@ -1,4 +1,4 @@
-/* Khaemenes Mathematics Engine · Universal Bootstrap v1.0.0
+/* Khaemenes Mathematics Engine · Universal Bootstrap v1.1.0
    Canonical ownership guard and context contract.
    Rendering adapters may extend this object; no duplicate engine may mount. */
 (()=>{"use strict";
@@ -32,8 +32,8 @@ let landingToolsPromise=null;
 function ensureLandingTools(context){
  const path=location.pathname;
  if(context.assessmentMode||context.closedBook||context.unitId||context.lessonId||
- !/\/courses\/mathematics\/(pre-algebra|algebra-1|geometry|algebra-2)\/(?:index2?\.html)?$/i.test(path))return;
- if(document.getElementById("vnvClassToolsToolbar")||landingToolsPromise)return;
+ !/\/courses\/mathematics\/(pre-algebra|algebra-1|geometry|algebra-2)\/(?:index\.html)?$/i.test(path))return;
+ if(document.getElementById("vnvClassToolsToolbar")||landingToolsPromise||[...document.scripts].some(s=>s.src.includes("vnv-class-tools-toolbar.js")))return;
  const load=(src,fragment)=>new Promise((resolve,reject)=>{
   const existing=[...document.scripts].find(s=>s.src.includes(fragment));
   if(existing){reject(Error("Existing toolbar owner will finish mounting"));return;}
@@ -41,7 +41,7 @@ function ensureLandingTools(context){
   s.onload=resolve;s.onerror=()=>reject(Error("Unable to load "+fragment));document.head.append(s);
  });
  landingToolsPromise=(async()=>{
-  if(!window.KhaemenesClassToolsConfigV1)await load("https://vervenveda.com/Khaemenes_High.github.io/courses/mathematics/assets/math-landing-class-tools-v1.js?v=20261129-index2","math-landing-class-tools-v1.js");
+  if(!window.KhaemenesClassToolsConfigV1)await load("https://vervenveda.com/Khaemenes_High.github.io/courses/mathematics/assets/math-landing-class-tools-v1.js?v=20261129-canonical-entrance","math-landing-class-tools-v1.js");
   if(!window.KhaemenesClassToolsConfigV1)throw Error("Mathematics landing tools configuration unavailable");
   if(window.VNVClassToolsToolbar){if(!window.VNVClassToolsToolbar.isMounted())await window.VNVClassToolsToolbar.mount();}
   else await load("https://vervenveda.com/assets/vnv-class-tools-toolbar.js?v=1.6.1","vnv-class-tools-toolbar.js");
