@@ -4,7 +4,7 @@
 (()=>{"use strict";
 if(window.KhaemenesMathEngine)return;
 
-const VERSION="1.0.0";
+const VERSION="1.1.0";
 const ROOT_SELECTOR='[data-khaemenes-math-engine],#khaemenesMathWorkspace';
 
 function normalizeContext(input={}){
@@ -27,6 +27,26 @@ function findRoot(){
   return document.querySelector(ROOT_SELECTOR);
 }
 
+// Navigation-only companion: retain existing lesson and assessment tool owners.
+let landingToolsPromise=null;
+function ensureLandingTools(context){
+ const path=location.pathname;
+ if(context.assessmentMode||context.closedBook||context.unitId||context.lessonId||
+ !/\/courses\/mathematics\/(pre-algebra|algebra-1|geometry|algebra-2)\/(?:index2?\.html)?$/i.test(path))return;
+ if(document.getElementById("vnvClassToolsToolbar")||landingToolsPromise)return;
+ const load=(src,fragment)=>new Promise((resolve,reject)=>{
+  const existing=[...document.scripts].find(s=>s.src.includes(fragment));
+  if(existing){reject(Error("Existing toolbar owner will finish mounting"));return;}
+  const s=document.createElement("script");s.src=src;s.async=false;
+  s.onload=resolve;s.onerror=()=>reject(Error("Unable to load "+fragment));document.head.append(s);
+ });
+ landingToolsPromise=(async()=>{
+  if(!window.KhaemenesClassToolsConfigV1)await load("https://vervenveda.com/Khaemenes_High.github.io/courses/mathematics/assets/math-landing-class-tools-v1.js?v=20261129-index2","math-landing-class-tools-v1.js");
+  if(!window.KhaemenesClassToolsConfigV1)throw Error("Mathematics landing tools configuration unavailable");
+  if(window.VNVClassToolsToolbar){if(!window.VNVClassToolsToolbar.isMounted())await window.VNVClassToolsToolbar.mount();}
+  else await load("https://vervenveda.com/assets/vnv-class-tools-toolbar.js?v=1.6.1","vnv-class-tools-toolbar.js");
+ })().catch(error=>console.warn("Optional Mathematics landing tools:",error.message));
+}
 function mount(input={}){
   const root=findRoot();
   if(!root)return {ok:false,reason:"missing-root"};
@@ -41,6 +61,7 @@ function mount(input={}){
   const context=normalizeContext(input);
   window.KhaemenesMathContext=context;
   root.dispatchEvent(new CustomEvent("khaemenes:math-engine-mounted",{bubbles:true,detail:context}));
+  ensureLandingTools(context);
   return {ok:true,root,context};
 }
 
