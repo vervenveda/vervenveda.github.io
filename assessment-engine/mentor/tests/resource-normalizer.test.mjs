@@ -80,3 +80,38 @@ test("learning, authority, learner-boundary, and high-stakes metadata survive no
   assert.equal(normalized.policy.requiredStage, "high");
   assert.equal(normalized.recommendable, true);
 });
+
+const baseRepo={owner:"vervenveda",name:"fixture",fullName:"vervenveda/fixture",classification:"educational"};
+const baseManifest={sourceId:"fixture",classification:"educational",mentorSearchable:true};
+const baseResource={id:"reference",url:"https://example.invalid/reference",mentorEligible:true};
+test("restricted repository boundaries cannot be overridden",()=>{
+ for(const classification of ["admin-only","restricted","archived"]){
+  const r=normalizeMentorResource({...baseResource,classification:"educational"},{...baseRepo,classification},baseManifest);
+  assert.equal(r.classification,classification);
+  assert.equal(r.recommendable,false);
+ }
+});
+test("campaign classification survives ordinary resource labels",()=>{
+ const r=normalizeMentorResource({...baseResource,classification:"educational"},{...baseRepo,classification:"campaign"},baseManifest);
+ assert.equal(r.classification,"campaign");
+ assert.equal(r.explicitAdultOptIn,false);
+});
+test("restricted manifest cannot be overridden by resource classification",()=>{
+ const r=normalizeMentorResource({...baseResource,classification:"educational"},baseRepo,{...baseManifest,classification:"restricted"});
+ assert.equal(r.recommendable,false);
+});
+test("unsafe URLs and unknown classifications are withheld",()=>{
+ for(const url of ["http://example.invalid","javascript:alert(1)","https://user@example.invalid/","https://example.invalid:8443/","not a url"]){
+  assert.equal(normalizeMentorResource({...baseResource,url},baseRepo,baseManifest).recommendable,false);
+ }
+ assert.equal(normalizeMentorResource({...baseResource,classification:"unknown-type"},baseRepo,baseManifest).recommendable,false);
+});
+test("archived and disabled sources cannot be recommended",()=>{
+ for(const flag of ["archived","disabled"])
+  assert.equal(normalizeMentorResource(baseResource,{...baseRepo,[flag]:true},baseManifest).recommendable,false);
+});
+test("discoverable resources never self-authorize training",()=>{
+ const r=normalizeMentorResource({...baseResource,trainingEligible:true},baseRepo,{...baseManifest,trainingEligible:true});
+ assert.equal(r.recommendable,true);
+ assert.equal(r.trainingEligible,false);
+});
