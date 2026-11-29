@@ -26,12 +26,17 @@ export function normalizeMentorResource(resource, repoRecord, manifest, index = 
   const repoName = String(repoRecord?.name || "repository").toLowerCase();
   const id = localId.includes(":") ? localId : `${owner}.${repoName}.${localId}`;
 
-  const classification = String(
-    resource?.classification ||
-    manifest?.classification ||
-    repoRecord?.classification ||
-    "unclassified"
-  );
+  const restricted = new Set(["admin-only", "restricted", "archived", "campaign"]);
+  const boundaries = [repoRecord?.classification, manifest?.classification, resource?.classification];
+  const classification = boundaries.find(value => restricted.has(value)) ||
+    String(resource?.classification || manifest?.classification || repoRecord?.classification || "unclassified");
+  const url = String(resource?.url || manifest?.homepage || repoRecord?.homepage || repoRecord?.htmlUrl || "");
+  let safeUrl = false;
+  try {
+    const parsed = new URL(url);
+    safeUrl = parsed.protocol === "https:" && !parsed.username && !parsed.password && !parsed.port;
+  } catch {}
+  const knownClass = ["educational","creative-cultural","wellness","research-information","civic","professional-practical","campaign","curricular","learning-game"].includes(classification);
 
   const resourceRoles = cleanArray(resource?.roles?.length ? resource.roles : manifest?.roles);
   const requiresPreferenceMatch = cleanArray(resource?.requiresPreferenceMatch);
@@ -67,7 +72,7 @@ export function normalizeMentorResource(resource, repoRecord, manifest, index = 
     id,
     title: String(resource?.title || manifest?.name || repoRecord?.name || "Resource"),
     description: String(resource?.description || ""),
-    url: String(resource?.url || manifest?.homepage || repoRecord?.homepage || repoRecord?.htmlUrl || ""),
+    url,
     sourceId: String(manifest?.sourceId || `github:${repoRecord?.fullName?.toLowerCase?.() || "unknown"}`),
     repository: String(repoRecord?.fullName || manifest?.repository || ""),
     classification,
@@ -81,6 +86,8 @@ export function normalizeMentorResource(resource, repoRecord, manifest, index = 
     featured: booleanValue(resource?.featured),
     mentorEligible: resource?.mentorEligible !== false,
     recommendable:
+      safeUrl && knownClass &&
+      repoRecord?.archived !== true && repoRecord?.disabled !== true &&
       manifest?.mentorSearchable === true &&
       resource?.mentorEligible !== false &&
       !["admin-only", "restricted", "unclassified", "archived"].includes(classification),
@@ -127,6 +134,8 @@ export function normalizeMentorResource(resource, repoRecord, manifest, index = 
       policyTags
     },
 
+    // Discovery is not a training rights decision or authenticated content provenance.
+    trainingEligible: false,
     manifestPath: "mentor-manifest.json"
   };
 
