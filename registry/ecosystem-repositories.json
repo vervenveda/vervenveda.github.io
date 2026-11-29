@@ -1,7 +1,7 @@
 {
   "version": 2,
-  "generatedAt": "2026-11-29T07:20:48.717Z",
-  "sourceLatestRepositoryTimestamp": "2026-11-29T06:33:29Z",
+  "generatedAt": "2026-11-29T20:28:03.793Z",
+  "sourceLatestRepositoryTimestamp": "2026-11-29T20:10:17Z",
   "accounts": [
     "vervenveda",
     "JenniferPearl2028",
@@ -448,7 +448,7 @@
       "hasPages": true,
       "createdAt": "2026-07-22T18:59:55Z",
       "updatedAt": "2026-11-11T22:36:17Z",
-      "pushedAt": "2026-11-29T06:33:29Z",
+      "pushedAt": "2026-11-29T20:10:17Z",
       "discoveryStatus": "manifested",
       "classification": "educational",
       "confidence": 1,
@@ -987,7 +987,7 @@
       "hasPages": true,
       "createdAt": "2026-07-18T22:34:19Z",
       "updatedAt": "2026-11-14T11:22:10Z",
-      "pushedAt": "2026-11-28T20:35:05Z",
+      "pushedAt": "2026-11-29T17:44:10Z",
       "discoveryStatus": "discovered",
       "classification": "unclassified",
       "confidence": 0.25,
