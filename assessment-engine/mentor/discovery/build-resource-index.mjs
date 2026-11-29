@@ -58,7 +58,7 @@ for (const repoRecord of repositories) {
       resourceCount: listed.length
     };
 
-    if (manifest.classification && repoRecord.classification !== "admin-only") {
+    if (manifest.classification && !["admin-only", "restricted", "archived", "campaign"].includes(repoRecord.classification)) {
       repoRecord.classification = String(manifest.classification);
       repoRecord.confidence = 1;
     }
@@ -66,6 +66,12 @@ for (const repoRecord of repositories) {
     const normalizedResources = listed.map((resource, index) =>
       normalizeMentorResource(resource, repoRecord, manifest, index)
     );
+    const seen = new Set(resources.map(resource => resource.id));
+    for (const resource of normalizedResources) {
+      if (seen.has(resource.id)) throw new Error("Duplicate resource identifier");
+      seen.add(resource.id);
+      resource.manifestSha = result.sha;
+    }
     resources.push(...normalizedResources);
 
     repoRecord.recommendable = normalizedResources.some(
