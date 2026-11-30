@@ -1,14 +1,14 @@
 {
   "version": 2,
-  "generatedAt": "2026-11-29T14:13:15Z",
+  "generatedAt": "2026-11-30T16:53:10Z",
   "policy": "Read-only GitHub public navigation audit. STOS dormant/excluded. Findings are candidates for review, not automatic deletions.",
   "summary": {
     "repositoryCount": 41,
     "failedRepositoryCount": 0,
-    "htmlCount": 13477,
+    "htmlCount": 13482,
     "brokenLocalLinkCount": 491,
-    "rootOrphanHtmlCount": 7872,
-    "unreferencedHtmlCount": 1994,
+    "rootOrphanHtmlCount": 7876,
+    "unreferencedHtmlCount": 1998,
     "duplicateGroupCount": 0,
     "versionSiblingGroupCount": 5,
     "intentionalSiblingGroupCount": 6,
@@ -1363,11 +1363,11 @@
     },
     {
       "repository": "vervenveda/Khaemenes_High.github.io",
-      "htmlCount": 3782,
+      "htmlCount": 3787,
       "brokenLocalLinkCount": 28,
-      "rootReachableHtmlCount": 2428,
-      "rootOrphanHtmlCount": 1331,
-      "unreferencedHtmlCount": 582,
+      "rootReachableHtmlCount": 2429,
+      "rootOrphanHtmlCount": 1335,
+      "unreferencedHtmlCount": 586,
       "duplicateGroupCount": 0,
       "versionSiblingGroupCount": 5,
       "intentionalSiblingGroupCount": 6,
@@ -1599,6 +1599,7 @@
         "courses/language-arts/english-9/rubrics/speaking.html",
         "courses/language-arts/grades/grade-09/language-arts/index.html",
         "courses/mathematics/algebra-1/HIGH_SCHOOL_PROFILE_SNIPPET.html",
+        "courses/mathematics/algebra-1/index2.html",
         "courses/mathematics/algebra-1/instructional-repair-pack/resource-studio/index.html",
         "courses/mathematics/algebra-1/instructional-repair-pack/resource-studio/units-02-04-challenge.html",
         "courses/mathematics/algebra-1/instructional-repair-pack/resource-studio/units-02-04.html",
@@ -1650,8 +1651,7 @@
         "courses/mathematics/algebra-1/units/unit-03/teacher-guide.html",
         "courses/mathematics/algebra-1/units/unit-04/assessment/mastery-check.html",
         "courses/mathematics/algebra-1/units/unit-04/boss-battle.html",
-        "courses/mathematics/algebra-1/units/unit-04/lessons/lesson-02-one-step-multi-step-linear-inequalities.html",
-        "courses/mathematics/algebra-1/units/unit-04/lessons/lesson-03-negative-multipliers-sign-reversal.html"
+        "courses/mathematics/algebra-1/units/unit-04/lessons/lesson-02-one-step-multi-step-linear-inequalities.html"
       ],
       "unreferencedPages": [
         "assets/Learn-a-new-word.html",
@@ -1673,6 +1673,7 @@
         "courses/language-arts/english-9/grades/grade-09/index.html",
         "courses/language-arts/english-9/rubrics/index.html",
         "courses/mathematics/algebra-1/HIGH_SCHOOL_PROFILE_SNIPPET.html",
+        "courses/mathematics/algebra-1/index2.html",
         "courses/mathematics/algebra-1/practice/core.html",
         "courses/mathematics/algebra-1/practice/extended.html",
         "courses/mathematics/algebra-1/practice/foundation.html",
@@ -1732,8 +1733,7 @@
         "courses/mathematics/algebra-1/units/unit-05/projects/index.html",
         "courses/mathematics/algebra-1/units/unit-05/teacher-guide.html",
         "courses/mathematics/algebra-1/units/unit-06/assessment/mastery-check.html",
-        "courses/mathematics/algebra-1/units/unit-06/boss-battle.html",
-        "courses/mathematics/algebra-1/units/unit-06/lessons/lesson-03-slope-intercept-form.html"
+        "courses/mathematics/algebra-1/units/unit-06/boss-battle.html"
       ],
       "duplicateGroups": [],
       "versionSiblingGroups": [
