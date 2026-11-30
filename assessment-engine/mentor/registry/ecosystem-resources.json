@@ -1,7 +1,7 @@
 {
   "version": 2,
-  "generatedAt": "2026-11-29T22:37:03.405Z",
-  "sourceLatestRepositoryTimestamp": "2026-11-29T22:36:52Z",
+  "generatedAt": "2026-11-30T08:12:54.932Z",
+  "sourceLatestRepositoryTimestamp": "2026-11-30T00:47:03Z",
   "resources": [
     {
       "id": "vervenveda.333.github.io.333-gateway",
@@ -18360,6 +18360,385 @@
       "trainingEligible": false,
       "manifestPath": "mentor-manifest.json",
       "manifestSha": "a704ba9afa307e2ae8a5a97b094f5c8bea080885"
+    },
+    {
+      "id": "vervenveda.the_refrain.github.io.music-house",
+      "title": "The Refrain",
+      "description": "Source-owned educational or creative reference doorway; content, safety, rights and readiness require separate review.",
+      "url": "https://vervenveda.com/the_refrain.github.io/index.html",
+      "sourceId": "verve.refrain",
+      "repository": "vervenveda/the_refrain.github.io",
+      "classification": "creative-cultural",
+      "audiences": [
+        "higher-learning",
+        "adult",
+        "parent"
+      ],
+      "roles": [
+        "parent",
+        "educator"
+      ],
+      "domains": [
+        "music",
+        "composition",
+        "practice"
+      ],
+      "skills": [],
+      "tags": [
+        "music",
+        "composition",
+        "practice"
+      ],
+      "minutes": null,
+      "energy": "",
+      "featured": false,
+      "mentorEligible": true,
+      "recommendable": true,
+      "explicitAdultOptIn": false,
+      "resourceType": "reference-doorway",
+      "learningValue": "",
+      "curricularWeight": "",
+      "learningObjectives": [],
+      "subjects": [],
+      "highStakesDomain": "",
+      "inventoryAuthority": "source-owned-reference-doorways",
+      "requiresLinkedLearner": false,
+      "requiredStage": "",
+      "requiresFreshnessCheck": false,
+      "dynamicContent": false,
+      "requiresPreferenceMatch": [],
+      "requiresAccountAwareness": false,
+      "sensitiveTopics": [],
+      "externalInformation": false,
+      "sourcePriority": 0,
+      "freshnessWindowMinutes": null,
+      "contentType": "",
+      "policyTags": [
+        "reference-only",
+        "no-training-approval"
+      ],
+      "requiresExplicitQuery": true,
+      "policy": {
+        "requiresFreshnessCheck": false,
+        "dynamicContent": false,
+        "requiresPreferenceMatch": [],
+        "requiresAccountAwareness": false,
+        "requiresLinkedLearner": false,
+        "requiredStage": "",
+        "sensitiveTopics": [],
+        "externalInformation": false,
+        "highStakesDomain": "",
+        "requiresExplicitQuery": true,
+        "policyTags": [
+          "reference-only",
+          "no-training-approval"
+        ]
+      },
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "708b22996c2983cced0146e65da7443de4fd5676"
+    },
+    {
+      "id": "vervenveda.the_refrain.github.io.staff",
+      "title": "The Staff",
+      "description": "Source-owned educational or creative reference doorway; content, safety, rights and readiness require separate review.",
+      "url": "https://vervenveda.com/the_refrain.github.io/apps/the-staff_index.html",
+      "sourceId": "verve.refrain",
+      "repository": "vervenveda/the_refrain.github.io",
+      "classification": "creative-cultural",
+      "audiences": [
+        "higher-learning",
+        "adult",
+        "parent"
+      ],
+      "roles": [
+        "parent",
+        "educator"
+      ],
+      "domains": [
+        "music notation",
+        "composition"
+      ],
+      "skills": [],
+      "tags": [
+        "music notation",
+        "composition"
+      ],
+      "minutes": null,
+      "energy": "",
+      "featured": false,
+      "mentorEligible": true,
+      "recommendable": true,
+      "explicitAdultOptIn": false,
+      "resourceType": "reference-doorway",
+      "learningValue": "",
+      "curricularWeight": "",
+      "learningObjectives": [],
+      "subjects": [],
+      "highStakesDomain": "",
+      "inventoryAuthority": "source-owned-reference-doorways",
+      "requiresLinkedLearner": false,
+      "requiredStage": "",
+      "requiresFreshnessCheck": false,
+      "dynamicContent": false,
+      "requiresPreferenceMatch": [],
+      "requiresAccountAwareness": false,
+      "sensitiveTopics": [],
+      "externalInformation": false,
+      "sourcePriority": 0,
+      "freshnessWindowMinutes": null,
+      "contentType": "",
+      "policyTags": [
+        "reference-only",
+        "no-training-approval"
+      ],
+      "requiresExplicitQuery": true,
+      "policy": {
+        "requiresFreshnessCheck": false,
+        "dynamicContent": false,
+        "requiresPreferenceMatch": [],
+        "requiresAccountAwareness": false,
+        "requiresLinkedLearner": false,
+        "requiredStage": "",
+        "sensitiveTopics": [],
+        "externalInformation": false,
+        "highStakesDomain": "",
+        "requiresExplicitQuery": true,
+        "policyTags": [
+          "reference-only",
+          "no-training-approval"
+        ]
+      },
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "708b22996c2983cced0146e65da7443de4fd5676"
+    },
+    {
+      "id": "vervenveda.the_refrain.github.io.keyboard",
+      "title": "Harmony’s Haven",
+      "description": "Source-owned educational or creative reference doorway; content, safety, rights and readiness require separate review.",
+      "url": "https://vervenveda.com/the_refrain.github.io/apps/pro-keyboard_index.html",
+      "sourceId": "verve.refrain",
+      "repository": "vervenveda/the_refrain.github.io",
+      "classification": "creative-cultural",
+      "audiences": [
+        "higher-learning",
+        "adult",
+        "parent"
+      ],
+      "roles": [
+        "parent",
+        "educator"
+      ],
+      "domains": [
+        "keyboard",
+        "scales",
+        "music practice"
+      ],
+      "skills": [],
+      "tags": [
+        "keyboard",
+        "scales",
+        "music practice"
+      ],
+      "minutes": null,
+      "energy": "",
+      "featured": false,
+      "mentorEligible": true,
+      "recommendable": true,
+      "explicitAdultOptIn": false,
+      "resourceType": "reference-doorway",
+      "learningValue": "",
+      "curricularWeight": "",
+      "learningObjectives": [],
+      "subjects": [],
+      "highStakesDomain": "",
+      "inventoryAuthority": "source-owned-reference-doorways",
+      "requiresLinkedLearner": false,
+      "requiredStage": "",
+      "requiresFreshnessCheck": false,
+      "dynamicContent": false,
+      "requiresPreferenceMatch": [],
+      "requiresAccountAwareness": false,
+      "sensitiveTopics": [],
+      "externalInformation": false,
+      "sourcePriority": 0,
+      "freshnessWindowMinutes": null,
+      "contentType": "",
+      "policyTags": [
+        "reference-only",
+        "no-training-approval"
+      ],
+      "requiresExplicitQuery": true,
+      "policy": {
+        "requiresFreshnessCheck": false,
+        "dynamicContent": false,
+        "requiresPreferenceMatch": [],
+        "requiresAccountAwareness": false,
+        "requiresLinkedLearner": false,
+        "requiredStage": "",
+        "sensitiveTopics": [],
+        "externalInformation": false,
+        "highStakesDomain": "",
+        "requiresExplicitQuery": true,
+        "policyTags": [
+          "reference-only",
+          "no-training-approval"
+        ]
+      },
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "708b22996c2983cced0146e65da7443de4fd5676"
+    },
+    {
+      "id": "vervenveda.the_refrain.github.io.little-composer",
+      "title": "Little Composer Studio",
+      "description": "Source-owned educational or creative reference doorway; content, safety, rights and readiness require separate review.",
+      "url": "https://vervenveda.com/the_refrain.github.io/apps/composer_studio_index.html",
+      "sourceId": "verve.refrain",
+      "repository": "vervenveda/the_refrain.github.io",
+      "classification": "creative-cultural",
+      "audiences": [
+        "higher-learning",
+        "adult",
+        "parent"
+      ],
+      "roles": [
+        "parent",
+        "educator"
+      ],
+      "domains": [
+        "composition",
+        "music learning"
+      ],
+      "skills": [],
+      "tags": [
+        "composition",
+        "music learning"
+      ],
+      "minutes": null,
+      "energy": "",
+      "featured": false,
+      "mentorEligible": true,
+      "recommendable": true,
+      "explicitAdultOptIn": false,
+      "resourceType": "reference-doorway",
+      "learningValue": "",
+      "curricularWeight": "",
+      "learningObjectives": [],
+      "subjects": [],
+      "highStakesDomain": "",
+      "inventoryAuthority": "source-owned-reference-doorways",
+      "requiresLinkedLearner": false,
+      "requiredStage": "",
+      "requiresFreshnessCheck": false,
+      "dynamicContent": false,
+      "requiresPreferenceMatch": [],
+      "requiresAccountAwareness": false,
+      "sensitiveTopics": [],
+      "externalInformation": false,
+      "sourcePriority": 0,
+      "freshnessWindowMinutes": null,
+      "contentType": "",
+      "policyTags": [
+        "reference-only",
+        "no-training-approval"
+      ],
+      "requiresExplicitQuery": true,
+      "policy": {
+        "requiresFreshnessCheck": false,
+        "dynamicContent": false,
+        "requiresPreferenceMatch": [],
+        "requiresAccountAwareness": false,
+        "requiresLinkedLearner": false,
+        "requiredStage": "",
+        "sensitiveTopics": [],
+        "externalInformation": false,
+        "highStakesDomain": "",
+        "requiresExplicitQuery": true,
+        "policyTags": [
+          "reference-only",
+          "no-training-approval"
+        ]
+      },
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "708b22996c2983cced0146e65da7443de4fd5676"
+    },
+    {
+      "id": "vervenveda.the_refrain.github.io.music-hall",
+      "title": "ARSHIF Music Hall",
+      "description": "Source-owned educational or creative reference doorway; content, safety, rights and readiness require separate review.",
+      "url": "https://vervenveda.com/the_refrain.github.io/apps/ARSHIF_Music_Hall_Resources_Updated_index.html",
+      "sourceId": "verve.refrain",
+      "repository": "vervenveda/the_refrain.github.io",
+      "classification": "creative-cultural",
+      "audiences": [
+        "higher-learning",
+        "adult",
+        "parent"
+      ],
+      "roles": [
+        "parent",
+        "educator"
+      ],
+      "domains": [
+        "music research",
+        "music theory"
+      ],
+      "skills": [],
+      "tags": [
+        "music research",
+        "music theory"
+      ],
+      "minutes": null,
+      "energy": "",
+      "featured": false,
+      "mentorEligible": true,
+      "recommendable": true,
+      "explicitAdultOptIn": false,
+      "resourceType": "reference-doorway",
+      "learningValue": "",
+      "curricularWeight": "",
+      "learningObjectives": [],
+      "subjects": [],
+      "highStakesDomain": "",
+      "inventoryAuthority": "source-owned-reference-doorways",
+      "requiresLinkedLearner": false,
+      "requiredStage": "",
+      "requiresFreshnessCheck": false,
+      "dynamicContent": false,
+      "requiresPreferenceMatch": [],
+      "requiresAccountAwareness": false,
+      "sensitiveTopics": [],
+      "externalInformation": false,
+      "sourcePriority": 0,
+      "freshnessWindowMinutes": null,
+      "contentType": "",
+      "policyTags": [
+        "reference-only",
+        "no-training-approval"
+      ],
+      "requiresExplicitQuery": true,
+      "policy": {
+        "requiresFreshnessCheck": false,
+        "dynamicContent": false,
+        "requiresPreferenceMatch": [],
+        "requiresAccountAwareness": false,
+        "requiresLinkedLearner": false,
+        "requiredStage": "",
+        "sensitiveTopics": [],
+        "externalInformation": false,
+        "highStakesDomain": "",
+        "requiresExplicitQuery": true,
+        "policyTags": [
+          "reference-only",
+          "no-training-approval"
+        ]
+      },
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "708b22996c2983cced0146e65da7443de4fd5676"
     },
     {
       "id": "vervenveda.veterans.github.io.veterans-home",
