@@ -30,3 +30,11 @@ test("Khaemenes repository is recognized as educational", () => {
   });
   assert.equal(result.classification, "educational");
 });
+
+import { eligiblePublicRepository } from "../discovery/repository-discovery.js";
+test("backend Chancellor is excluded from public repository discovery",()=>{
+ for(const full_name of ["artist1970/noema-ai.github.io","Artist1970/NOEMA-AI.github.io"])
+  assert.equal(eligiblePublicRepository({full_name,private:false}),false);
+ assert.equal(eligiblePublicRepository({full_name:"artist1970/NAIB.github.io",private:false}),true);
+ assert.equal(eligiblePublicRepository({full_name:"artist1970/private-fixture",private:true}),false);
+});
