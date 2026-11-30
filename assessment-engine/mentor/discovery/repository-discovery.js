@@ -10,6 +10,12 @@ function headers(token) {
   return result;
 }
 
+// Founder-designated private governance is excluded even if hosting remains public.
+export function eligiblePublicRepository(repo) {
+  return typeof repo?.full_name === "string" && repo.private !== true &&
+    repo.full_name.toLowerCase() !== "artist1970/noema-ai.github.io";
+}
+
 async function listPublicRepos(login, token) {
   const all = [];
   for (let page = 1; page <= 10; page++) {
@@ -17,7 +23,7 @@ async function listPublicRepos(login, token) {
     const response = await fetch(url, { headers: headers(token) });
     if (!response.ok) throw new Error(`Repository discovery failed for ${login}: ${response.status}`);
     const batch = await response.json();
-    all.push(...batch.filter(repo => repo.private !== true));
+    all.push(...batch.filter(eligiblePublicRepository));
     if (batch.length < 100) break;
   }
   return all;
