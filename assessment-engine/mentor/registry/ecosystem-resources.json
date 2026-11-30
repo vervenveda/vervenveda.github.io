@@ -1,7 +1,7 @@
 {
   "version": 2,
-  "generatedAt": "2026-11-30T08:12:54.932Z",
-  "sourceLatestRepositoryTimestamp": "2026-11-30T00:47:03Z",
+  "generatedAt": "2026-11-30T17:00:06.104Z",
+  "sourceLatestRepositoryTimestamp": "2026-11-30T16:59:53Z",
   "resources": [
     {
       "id": "vervenveda.333.github.io.333-gateway",
@@ -5666,6 +5666,308 @@
       "manifestSha": "aa0b99897248162f5327e198792e32235ef81448"
     },
     {
+      "id": "vervenveda.khaemenes_academy_life_skills.github.io.course-outlines",
+      "title": "Life Skills Course Outlines",
+      "description": "Source-owned educational or creative reference doorway; content, safety, rights and readiness require separate review.",
+      "url": "https://vervenveda.com/Khaemenes_Academy_Life_Skills.github.io/courses/index.html",
+      "sourceId": "khaemenes.life-skills",
+      "repository": "vervenveda/Khaemenes_Academy_Life_Skills.github.io",
+      "classification": "educational",
+      "audiences": [
+        "higher-learning",
+        "adult",
+        "parent"
+      ],
+      "roles": [
+        "parent",
+        "educator"
+      ],
+      "domains": [
+        "life skills",
+        "practical independence"
+      ],
+      "skills": [],
+      "tags": [
+        "life skills",
+        "practical independence"
+      ],
+      "minutes": null,
+      "energy": "",
+      "featured": false,
+      "mentorEligible": true,
+      "recommendable": true,
+      "explicitAdultOptIn": false,
+      "resourceType": "reference-doorway",
+      "learningValue": "",
+      "curricularWeight": "",
+      "learningObjectives": [],
+      "subjects": [],
+      "highStakesDomain": "",
+      "inventoryAuthority": "source-owned-reference-doorways",
+      "requiresLinkedLearner": false,
+      "requiredStage": "",
+      "requiresFreshnessCheck": false,
+      "dynamicContent": false,
+      "requiresPreferenceMatch": [],
+      "requiresAccountAwareness": false,
+      "sensitiveTopics": [],
+      "externalInformation": false,
+      "sourcePriority": 0,
+      "freshnessWindowMinutes": null,
+      "contentType": "",
+      "policyTags": [
+        "reference-only",
+        "no-training-approval"
+      ],
+      "requiresExplicitQuery": true,
+      "policy": {
+        "requiresFreshnessCheck": false,
+        "dynamicContent": false,
+        "requiresPreferenceMatch": [],
+        "requiresAccountAwareness": false,
+        "requiresLinkedLearner": false,
+        "requiredStage": "",
+        "sensitiveTopics": [],
+        "externalInformation": false,
+        "highStakesDomain": "",
+        "requiresExplicitQuery": true,
+        "policyTags": [
+          "reference-only",
+          "no-training-approval"
+        ]
+      },
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "1c05907cdf10f83eefa82ddc926c6cf1c31b5d64"
+    },
+    {
+      "id": "vervenveda.khaemenes_academy_life_skills.github.io.preschool-catalog",
+      "title": "Preschool Life Skills",
+      "description": "Source-owned educational or creative reference doorway; content, safety, rights and readiness require separate review.",
+      "url": "https://vervenveda.com/Khaemenes_Academy_Life_Skills.github.io/courses/preschool/index.html",
+      "sourceId": "khaemenes.life-skills",
+      "repository": "vervenveda/Khaemenes_Academy_Life_Skills.github.io",
+      "classification": "educational",
+      "audiences": [
+        "higher-learning",
+        "adult",
+        "parent"
+      ],
+      "roles": [
+        "parent",
+        "educator"
+      ],
+      "domains": [
+        "preschool",
+        "life skills"
+      ],
+      "skills": [],
+      "tags": [
+        "preschool",
+        "life skills"
+      ],
+      "minutes": null,
+      "energy": "",
+      "featured": false,
+      "mentorEligible": true,
+      "recommendable": true,
+      "explicitAdultOptIn": false,
+      "resourceType": "reference-doorway",
+      "learningValue": "",
+      "curricularWeight": "",
+      "learningObjectives": [],
+      "subjects": [],
+      "highStakesDomain": "",
+      "inventoryAuthority": "source-owned-reference-doorways",
+      "requiresLinkedLearner": false,
+      "requiredStage": "",
+      "requiresFreshnessCheck": false,
+      "dynamicContent": false,
+      "requiresPreferenceMatch": [],
+      "requiresAccountAwareness": false,
+      "sensitiveTopics": [],
+      "externalInformation": false,
+      "sourcePriority": 0,
+      "freshnessWindowMinutes": null,
+      "contentType": "",
+      "policyTags": [
+        "reference-only",
+        "no-training-approval"
+      ],
+      "requiresExplicitQuery": true,
+      "policy": {
+        "requiresFreshnessCheck": false,
+        "dynamicContent": false,
+        "requiresPreferenceMatch": [],
+        "requiresAccountAwareness": false,
+        "requiresLinkedLearner": false,
+        "requiredStage": "",
+        "sensitiveTopics": [],
+        "externalInformation": false,
+        "highStakesDomain": "",
+        "requiresExplicitQuery": true,
+        "policyTags": [
+          "reference-only",
+          "no-training-approval"
+        ]
+      },
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "1c05907cdf10f83eefa82ddc926c6cf1c31b5d64"
+    },
+    {
+      "id": "vervenveda.khaemenes_academy_life_skills.github.io.kindergarten-catalog",
+      "title": "Kindergarten Life Skills",
+      "description": "Source-owned educational or creative reference doorway; content, safety, rights and readiness require separate review.",
+      "url": "https://vervenveda.com/Khaemenes_Academy_Life_Skills.github.io/courses/kindergarten/index.html",
+      "sourceId": "khaemenes.life-skills",
+      "repository": "vervenveda/Khaemenes_Academy_Life_Skills.github.io",
+      "classification": "educational",
+      "audiences": [
+        "higher-learning",
+        "adult",
+        "parent"
+      ],
+      "roles": [
+        "parent",
+        "educator"
+      ],
+      "domains": [
+        "kindergarten",
+        "life skills"
+      ],
+      "skills": [],
+      "tags": [
+        "kindergarten",
+        "life skills"
+      ],
+      "minutes": null,
+      "energy": "",
+      "featured": false,
+      "mentorEligible": true,
+      "recommendable": true,
+      "explicitAdultOptIn": false,
+      "resourceType": "reference-doorway",
+      "learningValue": "",
+      "curricularWeight": "",
+      "learningObjectives": [],
+      "subjects": [],
+      "highStakesDomain": "",
+      "inventoryAuthority": "source-owned-reference-doorways",
+      "requiresLinkedLearner": false,
+      "requiredStage": "",
+      "requiresFreshnessCheck": false,
+      "dynamicContent": false,
+      "requiresPreferenceMatch": [],
+      "requiresAccountAwareness": false,
+      "sensitiveTopics": [],
+      "externalInformation": false,
+      "sourcePriority": 0,
+      "freshnessWindowMinutes": null,
+      "contentType": "",
+      "policyTags": [
+        "reference-only",
+        "no-training-approval"
+      ],
+      "requiresExplicitQuery": true,
+      "policy": {
+        "requiresFreshnessCheck": false,
+        "dynamicContent": false,
+        "requiresPreferenceMatch": [],
+        "requiresAccountAwareness": false,
+        "requiresLinkedLearner": false,
+        "requiredStage": "",
+        "sensitiveTopics": [],
+        "externalInformation": false,
+        "highStakesDomain": "",
+        "requiresExplicitQuery": true,
+        "policyTags": [
+          "reference-only",
+          "no-training-approval"
+        ]
+      },
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "1c05907cdf10f83eefa82ddc926c6cf1c31b5d64"
+    },
+    {
+      "id": "vervenveda.khaemenes_academy_life_skills.github.io.culinary-pathway",
+      "title": "Culinary Arts & Food Independence",
+      "description": "Source-owned educational or creative reference doorway; content, safety, rights and readiness require separate review.",
+      "url": "https://vervenveda.com/Khaemenes_Academy_Life_Skills.github.io/courses/culinary-independence/index.html",
+      "sourceId": "khaemenes.life-skills",
+      "repository": "vervenveda/Khaemenes_Academy_Life_Skills.github.io",
+      "classification": "educational",
+      "audiences": [
+        "higher-learning",
+        "adult",
+        "parent"
+      ],
+      "roles": [
+        "parent",
+        "educator"
+      ],
+      "domains": [
+        "culinary education",
+        "food independence"
+      ],
+      "skills": [],
+      "tags": [
+        "culinary education",
+        "food independence"
+      ],
+      "minutes": null,
+      "energy": "",
+      "featured": false,
+      "mentorEligible": true,
+      "recommendable": true,
+      "explicitAdultOptIn": false,
+      "resourceType": "reference-doorway",
+      "learningValue": "",
+      "curricularWeight": "",
+      "learningObjectives": [],
+      "subjects": [],
+      "highStakesDomain": "",
+      "inventoryAuthority": "source-owned-reference-doorways",
+      "requiresLinkedLearner": false,
+      "requiredStage": "",
+      "requiresFreshnessCheck": false,
+      "dynamicContent": false,
+      "requiresPreferenceMatch": [],
+      "requiresAccountAwareness": false,
+      "sensitiveTopics": [],
+      "externalInformation": false,
+      "sourcePriority": 0,
+      "freshnessWindowMinutes": null,
+      "contentType": "",
+      "policyTags": [
+        "reference-only",
+        "no-training-approval",
+        "supervision-required"
+      ],
+      "requiresExplicitQuery": true,
+      "policy": {
+        "requiresFreshnessCheck": false,
+        "dynamicContent": false,
+        "requiresPreferenceMatch": [],
+        "requiresAccountAwareness": false,
+        "requiresLinkedLearner": false,
+        "requiredStage": "",
+        "sensitiveTopics": [],
+        "externalInformation": false,
+        "highStakesDomain": "",
+        "requiresExplicitQuery": true,
+        "policyTags": [
+          "reference-only",
+          "no-training-approval",
+          "supervision-required"
+        ]
+      },
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "1c05907cdf10f83eefa82ddc926c6cf1c31b5d64"
+    },
+    {
       "id": "vervenveda.khaemenes_elementary.github.io.elementary-home",
       "title": "Khaemenes Elementary",
       "description": "Grades 1–5 learning hub with student and family pathways, progress tools, and grade navigation.",
@@ -10195,6 +10497,535 @@
       "trainingEligible": false,
       "manifestPath": "mentor-manifest.json",
       "manifestSha": "8fa8fb5376939a0d156f73031a6740b9a6527656"
+    },
+    {
+      "id": "vervenveda.khaemenes_hl_associates-level.github.io.shared-core",
+      "title": "Shared Collegiate Core",
+      "description": "Source-owned educational or creative reference doorway; content, safety, rights and readiness require separate review.",
+      "url": "https://vervenveda.com/Khaemenes_HL_Associates-Level.github.io/courses/core/index.html",
+      "sourceId": "khaemenes.associates",
+      "repository": "vervenveda/Khaemenes_HL_Associates-Level.github.io",
+      "classification": "educational",
+      "audiences": [
+        "higher-learning",
+        "adult",
+        "parent"
+      ],
+      "roles": [
+        "parent",
+        "educator"
+      ],
+      "domains": [
+        "higher learning",
+        "shared core"
+      ],
+      "skills": [],
+      "tags": [
+        "higher learning",
+        "shared core"
+      ],
+      "minutes": null,
+      "energy": "",
+      "featured": false,
+      "mentorEligible": true,
+      "recommendable": true,
+      "explicitAdultOptIn": false,
+      "resourceType": "reference-doorway",
+      "learningValue": "",
+      "curricularWeight": "",
+      "learningObjectives": [],
+      "subjects": [],
+      "highStakesDomain": "",
+      "inventoryAuthority": "source-owned-reference-doorways",
+      "requiresLinkedLearner": false,
+      "requiredStage": "",
+      "requiresFreshnessCheck": false,
+      "dynamicContent": false,
+      "requiresPreferenceMatch": [],
+      "requiresAccountAwareness": false,
+      "sensitiveTopics": [],
+      "externalInformation": false,
+      "sourcePriority": 0,
+      "freshnessWindowMinutes": null,
+      "contentType": "",
+      "policyTags": [
+        "reference-only",
+        "no-training-approval"
+      ],
+      "requiresExplicitQuery": true,
+      "policy": {
+        "requiresFreshnessCheck": false,
+        "dynamicContent": false,
+        "requiresPreferenceMatch": [],
+        "requiresAccountAwareness": false,
+        "requiresLinkedLearner": false,
+        "requiredStage": "",
+        "sensitiveTopics": [],
+        "externalInformation": false,
+        "highStakesDomain": "",
+        "requiresExplicitQuery": true,
+        "policyTags": [
+          "reference-only",
+          "no-training-approval"
+        ]
+      },
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "6c24e86e67d29c7bd8c7c24a5dd90449f45bbec7"
+    },
+    {
+      "id": "vervenveda.khaemenes_hl_associates-level.github.io.arts",
+      "title": "Arts, Studio Practice & Creative Enterprise",
+      "description": "Source-owned educational or creative reference doorway; content, safety, rights and readiness require separate review.",
+      "url": "https://vervenveda.com/Khaemenes_HL_Associates-Level.github.io/programs/arts/index.html",
+      "sourceId": "khaemenes.associates",
+      "repository": "vervenveda/Khaemenes_HL_Associates-Level.github.io",
+      "classification": "educational",
+      "audiences": [
+        "higher-learning",
+        "adult",
+        "parent"
+      ],
+      "roles": [
+        "parent",
+        "educator"
+      ],
+      "domains": [
+        "art",
+        "creative enterprise"
+      ],
+      "skills": [],
+      "tags": [
+        "art",
+        "creative enterprise"
+      ],
+      "minutes": null,
+      "energy": "",
+      "featured": false,
+      "mentorEligible": true,
+      "recommendable": true,
+      "explicitAdultOptIn": false,
+      "resourceType": "reference-doorway",
+      "learningValue": "",
+      "curricularWeight": "",
+      "learningObjectives": [],
+      "subjects": [],
+      "highStakesDomain": "",
+      "inventoryAuthority": "source-owned-reference-doorways",
+      "requiresLinkedLearner": false,
+      "requiredStage": "",
+      "requiresFreshnessCheck": false,
+      "dynamicContent": false,
+      "requiresPreferenceMatch": [],
+      "requiresAccountAwareness": false,
+      "sensitiveTopics": [],
+      "externalInformation": false,
+      "sourcePriority": 0,
+      "freshnessWindowMinutes": null,
+      "contentType": "",
+      "policyTags": [
+        "reference-only",
+        "no-training-approval"
+      ],
+      "requiresExplicitQuery": true,
+      "policy": {
+        "requiresFreshnessCheck": false,
+        "dynamicContent": false,
+        "requiresPreferenceMatch": [],
+        "requiresAccountAwareness": false,
+        "requiresLinkedLearner": false,
+        "requiredStage": "",
+        "sensitiveTopics": [],
+        "externalInformation": false,
+        "highStakesDomain": "",
+        "requiresExplicitQuery": true,
+        "policyTags": [
+          "reference-only",
+          "no-training-approval"
+        ]
+      },
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "6c24e86e67d29c7bd8c7c24a5dd90449f45bbec7"
+    },
+    {
+      "id": "vervenveda.khaemenes_hl_associates-level.github.io.academic-language",
+      "title": "Academic Language, Research & College Communication",
+      "description": "Source-owned educational or creative reference doorway; content, safety, rights and readiness require separate review.",
+      "url": "https://vervenveda.com/Khaemenes_HL_Associates-Level.github.io/courses/core/academic-language-research/index.html",
+      "sourceId": "khaemenes.associates",
+      "repository": "vervenveda/Khaemenes_HL_Associates-Level.github.io",
+      "classification": "educational",
+      "audiences": [
+        "higher-learning",
+        "adult",
+        "parent"
+      ],
+      "roles": [
+        "parent",
+        "educator"
+      ],
+      "domains": [
+        "academic writing",
+        "research"
+      ],
+      "skills": [],
+      "tags": [
+        "academic writing",
+        "research"
+      ],
+      "minutes": null,
+      "energy": "",
+      "featured": false,
+      "mentorEligible": true,
+      "recommendable": true,
+      "explicitAdultOptIn": false,
+      "resourceType": "reference-doorway",
+      "learningValue": "",
+      "curricularWeight": "",
+      "learningObjectives": [],
+      "subjects": [],
+      "highStakesDomain": "",
+      "inventoryAuthority": "source-owned-reference-doorways",
+      "requiresLinkedLearner": false,
+      "requiredStage": "",
+      "requiresFreshnessCheck": false,
+      "dynamicContent": false,
+      "requiresPreferenceMatch": [],
+      "requiresAccountAwareness": false,
+      "sensitiveTopics": [],
+      "externalInformation": false,
+      "sourcePriority": 0,
+      "freshnessWindowMinutes": null,
+      "contentType": "",
+      "policyTags": [
+        "reference-only",
+        "no-training-approval"
+      ],
+      "requiresExplicitQuery": true,
+      "policy": {
+        "requiresFreshnessCheck": false,
+        "dynamicContent": false,
+        "requiresPreferenceMatch": [],
+        "requiresAccountAwareness": false,
+        "requiresLinkedLearner": false,
+        "requiredStage": "",
+        "sensitiveTopics": [],
+        "externalInformation": false,
+        "highStakesDomain": "",
+        "requiresExplicitQuery": true,
+        "policyTags": [
+          "reference-only",
+          "no-training-approval"
+        ]
+      },
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "6c24e86e67d29c7bd8c7c24a5dd90449f45bbec7"
+    },
+    {
+      "id": "vervenveda.khaemenes_hl_associates-level.github.io.critical-thinking",
+      "title": "Critical Thinking, Logic & Evidence",
+      "description": "Source-owned educational or creative reference doorway; content, safety, rights and readiness require separate review.",
+      "url": "https://vervenveda.com/Khaemenes_HL_Associates-Level.github.io/courses/core/critical-thinking-evidence/index.html",
+      "sourceId": "khaemenes.associates",
+      "repository": "vervenveda/Khaemenes_HL_Associates-Level.github.io",
+      "classification": "educational",
+      "audiences": [
+        "higher-learning",
+        "adult",
+        "parent"
+      ],
+      "roles": [
+        "parent",
+        "educator"
+      ],
+      "domains": [
+        "logic",
+        "evidence",
+        "critical thinking"
+      ],
+      "skills": [],
+      "tags": [
+        "logic",
+        "evidence",
+        "critical thinking"
+      ],
+      "minutes": null,
+      "energy": "",
+      "featured": false,
+      "mentorEligible": true,
+      "recommendable": true,
+      "explicitAdultOptIn": false,
+      "resourceType": "reference-doorway",
+      "learningValue": "",
+      "curricularWeight": "",
+      "learningObjectives": [],
+      "subjects": [],
+      "highStakesDomain": "",
+      "inventoryAuthority": "source-owned-reference-doorways",
+      "requiresLinkedLearner": false,
+      "requiredStage": "",
+      "requiresFreshnessCheck": false,
+      "dynamicContent": false,
+      "requiresPreferenceMatch": [],
+      "requiresAccountAwareness": false,
+      "sensitiveTopics": [],
+      "externalInformation": false,
+      "sourcePriority": 0,
+      "freshnessWindowMinutes": null,
+      "contentType": "",
+      "policyTags": [
+        "reference-only",
+        "no-training-approval"
+      ],
+      "requiresExplicitQuery": true,
+      "policy": {
+        "requiresFreshnessCheck": false,
+        "dynamicContent": false,
+        "requiresPreferenceMatch": [],
+        "requiresAccountAwareness": false,
+        "requiresLinkedLearner": false,
+        "requiredStage": "",
+        "sensitiveTopics": [],
+        "externalInformation": false,
+        "highStakesDomain": "",
+        "requiresExplicitQuery": true,
+        "policyTags": [
+          "reference-only",
+          "no-training-approval"
+        ]
+      },
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "6c24e86e67d29c7bd8c7c24a5dd90449f45bbec7"
+    },
+    {
+      "id": "vervenveda.khaemenes_hl_associates-level.github.io.quantitative-reasoning",
+      "title": "Quantitative Reasoning & Statistics",
+      "description": "Source-owned educational or creative reference doorway; content, safety, rights and readiness require separate review.",
+      "url": "https://vervenveda.com/Khaemenes_HL_Associates-Level.github.io/courses/core/quantitative-reasoning/index.html",
+      "sourceId": "khaemenes.associates",
+      "repository": "vervenveda/Khaemenes_HL_Associates-Level.github.io",
+      "classification": "educational",
+      "audiences": [
+        "higher-learning",
+        "adult",
+        "parent"
+      ],
+      "roles": [
+        "parent",
+        "educator"
+      ],
+      "domains": [
+        "statistics",
+        "probability"
+      ],
+      "skills": [],
+      "tags": [
+        "statistics",
+        "probability"
+      ],
+      "minutes": null,
+      "energy": "",
+      "featured": false,
+      "mentorEligible": true,
+      "recommendable": true,
+      "explicitAdultOptIn": false,
+      "resourceType": "reference-doorway",
+      "learningValue": "",
+      "curricularWeight": "",
+      "learningObjectives": [],
+      "subjects": [],
+      "highStakesDomain": "",
+      "inventoryAuthority": "source-owned-reference-doorways",
+      "requiresLinkedLearner": false,
+      "requiredStage": "",
+      "requiresFreshnessCheck": false,
+      "dynamicContent": false,
+      "requiresPreferenceMatch": [],
+      "requiresAccountAwareness": false,
+      "sensitiveTopics": [],
+      "externalInformation": false,
+      "sourcePriority": 0,
+      "freshnessWindowMinutes": null,
+      "contentType": "",
+      "policyTags": [
+        "reference-only",
+        "no-training-approval"
+      ],
+      "requiresExplicitQuery": true,
+      "policy": {
+        "requiresFreshnessCheck": false,
+        "dynamicContent": false,
+        "requiresPreferenceMatch": [],
+        "requiresAccountAwareness": false,
+        "requiresLinkedLearner": false,
+        "requiredStage": "",
+        "sensitiveTopics": [],
+        "externalInformation": false,
+        "highStakesDomain": "",
+        "requiresExplicitQuery": true,
+        "policyTags": [
+          "reference-only",
+          "no-training-approval"
+        ]
+      },
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "6c24e86e67d29c7bd8c7c24a5dd90449f45bbec7"
+    },
+    {
+      "id": "vervenveda.khaemenes_hl_associates-level.github.io.digital-literacy",
+      "title": "Digital Literacy, Information Verification & Research Tools",
+      "description": "Source-owned educational or creative reference doorway; content, safety, rights and readiness require separate review.",
+      "url": "https://vervenveda.com/Khaemenes_HL_Associates-Level.github.io/courses/core/digital-information-literacy/index.html",
+      "sourceId": "khaemenes.associates",
+      "repository": "vervenveda/Khaemenes_HL_Associates-Level.github.io",
+      "classification": "educational",
+      "audiences": [
+        "higher-learning",
+        "adult",
+        "parent"
+      ],
+      "roles": [
+        "parent",
+        "educator"
+      ],
+      "domains": [
+        "digital literacy",
+        "information verification"
+      ],
+      "skills": [],
+      "tags": [
+        "digital literacy",
+        "information verification"
+      ],
+      "minutes": null,
+      "energy": "",
+      "featured": false,
+      "mentorEligible": true,
+      "recommendable": true,
+      "explicitAdultOptIn": false,
+      "resourceType": "reference-doorway",
+      "learningValue": "",
+      "curricularWeight": "",
+      "learningObjectives": [],
+      "subjects": [],
+      "highStakesDomain": "",
+      "inventoryAuthority": "source-owned-reference-doorways",
+      "requiresLinkedLearner": false,
+      "requiredStage": "",
+      "requiresFreshnessCheck": false,
+      "dynamicContent": false,
+      "requiresPreferenceMatch": [],
+      "requiresAccountAwareness": false,
+      "sensitiveTopics": [],
+      "externalInformation": false,
+      "sourcePriority": 0,
+      "freshnessWindowMinutes": null,
+      "contentType": "",
+      "policyTags": [
+        "reference-only",
+        "no-training-approval"
+      ],
+      "requiresExplicitQuery": true,
+      "policy": {
+        "requiresFreshnessCheck": false,
+        "dynamicContent": false,
+        "requiresPreferenceMatch": [],
+        "requiresAccountAwareness": false,
+        "requiresLinkedLearner": false,
+        "requiredStage": "",
+        "sensitiveTopics": [],
+        "externalInformation": false,
+        "highStakesDomain": "",
+        "requiresExplicitQuery": true,
+        "policyTags": [
+          "reference-only",
+          "no-training-approval"
+        ]
+      },
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "6c24e86e67d29c7bd8c7c24a5dd90449f45bbec7"
+    },
+    {
+      "id": "vervenveda.khaemenes_hl_associates-level.github.io.world-humanities",
+      "title": "World Humanities, Culture & Ethical Inquiry",
+      "description": "Source-owned educational or creative reference doorway; content, safety, rights and readiness require separate review.",
+      "url": "https://vervenveda.com/Khaemenes_HL_Associates-Level.github.io/courses/core/world-humanities/index.html",
+      "sourceId": "khaemenes.associates",
+      "repository": "vervenveda/Khaemenes_HL_Associates-Level.github.io",
+      "classification": "educational",
+      "audiences": [
+        "higher-learning",
+        "adult",
+        "parent"
+      ],
+      "roles": [
+        "parent",
+        "educator"
+      ],
+      "domains": [
+        "humanities",
+        "culture",
+        "ethics"
+      ],
+      "skills": [],
+      "tags": [
+        "humanities",
+        "culture",
+        "ethics"
+      ],
+      "minutes": null,
+      "energy": "",
+      "featured": false,
+      "mentorEligible": true,
+      "recommendable": true,
+      "explicitAdultOptIn": false,
+      "resourceType": "reference-doorway",
+      "learningValue": "",
+      "curricularWeight": "",
+      "learningObjectives": [],
+      "subjects": [],
+      "highStakesDomain": "",
+      "inventoryAuthority": "source-owned-reference-doorways",
+      "requiresLinkedLearner": false,
+      "requiredStage": "",
+      "requiresFreshnessCheck": false,
+      "dynamicContent": false,
+      "requiresPreferenceMatch": [],
+      "requiresAccountAwareness": false,
+      "sensitiveTopics": [],
+      "externalInformation": false,
+      "sourcePriority": 0,
+      "freshnessWindowMinutes": null,
+      "contentType": "",
+      "policyTags": [
+        "reference-only",
+        "no-training-approval"
+      ],
+      "requiresExplicitQuery": true,
+      "policy": {
+        "requiresFreshnessCheck": false,
+        "dynamicContent": false,
+        "requiresPreferenceMatch": [],
+        "requiresAccountAwareness": false,
+        "requiresLinkedLearner": false,
+        "requiredStage": "",
+        "sensitiveTopics": [],
+        "externalInformation": false,
+        "highStakesDomain": "",
+        "requiresExplicitQuery": true,
+        "policyTags": [
+          "reference-only",
+          "no-training-approval"
+        ]
+      },
+      "trainingEligible": false,
+      "manifestPath": "mentor-manifest.json",
+      "manifestSha": "6c24e86e67d29c7bd8c7c24a5dd90449f45bbec7"
     },
     {
       "id": "vervenveda.khaemenes_kindergarden.github.io.kindergarten-home",
@@ -19273,87 +20104,6 @@
       "trainingEligible": false,
       "manifestPath": "mentor-manifest.json",
       "manifestSha": "e67c3ad0ee7a5366cc4abedb7f03bcc07d4de29c"
-    },
-    {
-      "id": "artist1970.noema-ai.github.io.noema-home",
-      "title": "NOEMA — Sovereign Adult Intelligence",
-      "description": "Adult AI presence for planning, family guidance, learning, research, creative work, practical tools, and specialist Verve N Veda modules.",
-      "url": "https://artist1970.github.io/noema-ai.github.io/",
-      "sourceId": "artist1970.noema",
-      "repository": "artist1970/noema-ai.github.io",
-      "classification": "professional-practical",
-      "audiences": [
-        "higher-learning",
-        "adult",
-        "parent"
-      ],
-      "roles": [
-        "student",
-        "parent",
-        "educator"
-      ],
-      "domains": [
-        "adult-learning",
-        "family",
-        "research",
-        "creative-work",
-        "professional"
-      ],
-      "skills": [
-        "resource-navigation",
-        "planning",
-        "decision-support",
-        "creative-direction"
-      ],
-      "tags": [
-        "noema",
-        "adult-ai",
-        "family-guide",
-        "orchestration",
-        "sovereign-intelligence"
-      ],
-      "minutes": null,
-      "energy": "",
-      "featured": true,
-      "mentorEligible": true,
-      "recommendable": true,
-      "explicitAdultOptIn": false,
-      "resourceType": "",
-      "learningValue": "",
-      "curricularWeight": "",
-      "learningObjectives": [],
-      "subjects": [],
-      "highStakesDomain": "",
-      "inventoryAuthority": "",
-      "requiresLinkedLearner": false,
-      "requiredStage": "",
-      "requiresFreshnessCheck": false,
-      "dynamicContent": false,
-      "requiresPreferenceMatch": [],
-      "requiresAccountAwareness": false,
-      "sensitiveTopics": [],
-      "externalInformation": false,
-      "sourcePriority": 0,
-      "freshnessWindowMinutes": null,
-      "contentType": "",
-      "policyTags": [],
-      "requiresExplicitQuery": false,
-      "policy": {
-        "requiresFreshnessCheck": false,
-        "dynamicContent": false,
-        "requiresPreferenceMatch": [],
-        "requiresAccountAwareness": false,
-        "requiresLinkedLearner": false,
-        "requiredStage": "",
-        "sensitiveTopics": [],
-        "externalInformation": false,
-        "highStakesDomain": "",
-        "requiresExplicitQuery": false,
-        "policyTags": []
-      },
-      "trainingEligible": false,
-      "manifestPath": "mentor-manifest.json",
-      "manifestSha": "f8b45061411f391ec53e306607ab5bbf3e360890"
     }
   ]
 }
