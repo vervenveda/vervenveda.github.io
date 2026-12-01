@@ -1,4 +1,4 @@
-/* Verve N Veda · Universal Class Tools Toolbar v1.6.1
+/* Verve N Veda · Universal Class Tools Toolbar v1.6.3
    Canonical lower-left learning-tools companion to vnv-ecosystem-toolbar.js.
    Idempotent. Directory-backed. Navigation only; no grading/mastery mutations. */
 (()=>{
@@ -213,6 +213,12 @@ function installStyle(){
   'html:root body #vnvClassToolsToolbar #vnvClassToolsToggle{box-sizing:border-box!important;display:grid!important;place-items:center!important;align-self:flex-start!important;float:none!important;margin:0!important;width:72px!important;min-width:72px!important;max-width:72px!important;height:44px!important;min-height:44px!important;max-height:44px!important;padding:4px!important;border:1px solid #b48b45!important;border-radius:7px!important;background:#202724!important;color:#fffdf3!important;font:400 16px/1.2 Nunito,Arial,sans-serif!important}',
   'html:root body #vnvClassToolsToolbar #vnvClassToolsPanel{box-sizing:border-box!important;width:100%!important;margin:0!important}',
   '@media(max-width:380px){html:root body #vnvClassToolsToolbar{left:8px!important;bottom:8px!important}}',
+  'html:root body #vnvClassToolsToolbar #vnvClassToolsPanel{padding:7px!important;border:1px solid rgba(180,139,69,.48)!important;border-radius:7px!important;background:rgba(255,253,248,.97)!important;max-height:min(60dvh,420px);overflow:auto;overscroll-behavior:contain}',
+  'html:root body #vnvClassToolsToolbar #vnvClassToolsPanel .vct-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:5px!important;margin:0!important}',
+  'html:root body #vnvClassToolsToolbar #vnvClassToolsPanel .vct-grid[data-vct-columns="2"]{grid-template-columns:repeat(2,minmax(0,1fr))!important;width:calc((100% - 5px)*2/3)!important}',
+  'html:root body #vnvClassToolsToolbar #vnvClassToolsPanel .vct-grid+.vct-grid{margin-top:5px!important}',
+  'html:root body #vnvClassToolsToolbar #vnvClassToolsPanel .vct-grid .vct-tool{box-sizing:border-box!important;display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;min-width:0!important;height:44px!important;min-height:44px!important;max-height:44px!important;padding:4px!important;white-space:nowrap!important;overflow:hidden!important;text-align:center!important;border-radius:7px!important;letter-spacing:0!important}',
+  'html:root body #vnvClassToolsToolbar #vnvClassToolsPanel .vct-grid .vct-tool strong{display:block!important;max-width:100%!important;min-width:0!important;overflow:hidden!important;text-overflow:ellipsis!important;font:400 16px/1.2 Nunito,Arial,sans-serif!important;letter-spacing:0!important}',
   '@media print{html:root body #vnvClassToolsToolbar{display:none!important}}'
  ].join("");
  (document.head||document.documentElement).append(s);
@@ -262,9 +268,22 @@ async function renderLessonMaterials(root,c,mats){
   const note=document.createElement("p");note.textContent="No additional ProReSources companion is registered for this lesson.";box.append(note);
  }
 }
+function compactLabel(t){
+ const raw=String(t.shortLabel||t.label||"Tool").trim();
+ const dictionary={languages:"Lang",linguistics:"Ling",electives:"Elect",learning:"Learn",research:"Study",creative:"Create",calculator:"Calc",instructions:"Guide",materials:"Study",translate:"Lang",translator:"Lang",vocabulary:"Vocab",assessment:"Quiz",assessments:"Quiz",resources:"Tools",portfolio:"Work",schedule:"Plan",directory:"Index",profile:"Profile",student:"Student",teacher:"Teach",enrollment:"Enroll",settings:"Setup",games:"Games",offline:"Offline",support:"Support",updates:"Updates",parent:"Parent"};
+ const words=raw.match(/[\p{L}\p{N}]+/gu)||[];
+ const word=words[0]||"Tool";
+ return dictionary[raw.toLowerCase()]||dictionary[word.toLowerCase()]||(Array.from(word).length<=7?word:"Tool");
+}
+function gridHTML(tools){
+ const groups=[];
+ // Use three columns for complete six-tool sets, two for even remainders.
+ for(let i=0;i<tools.length;i+=6){const part=tools.slice(i,i+6);groups.push('<div class="vct-grid" data-vct-columns="'+(part.length===6?3:2)+'">'+part.map((t,j)=>toolHTML(t,i+j)).join("")+'</div>');}
+ return groups.join("");
+}
 async function resolvedTools(c){
  const out=[];
- for(const tool of (c.tools||[]).slice(0,12)){
+ for(const tool of (c.tools||[])){
   const copy={...tool};
   if(copy.type==="ecosystem-link"){
    copy.href=await resolveEcosystemId(copy.ecosystemId,copy.fallbackHref);
@@ -272,18 +291,24 @@ async function resolvedTools(c){
   }
   out.push(copy);
  }
+ // Six tiles per full grid. A final partial grid uses two columns; an odd
+ // count receives one functional Help tile, never an empty or duplicate tile.
+ if(out.length%2)out.push({type:"grid-help",label:"Guide",sub:"View the complete tool names and instructions"});
  return out;
 }
 function toolHTML(t,i){
- const body='<strong>'+esc(t.label||"Tool")+'</strong><span>'+esc(t.sub||"")+'</span>';
- if(t.type==="link")return '<a class="vct-tool" href="'+esc(t.href||"#")+'">'+body+'</a>';
- if(t.type==="lesson-games")return '<button class="vct-tool" type="button" data-vct-lesson-games="'+i+'">'+body+'</button>';
- if(t.type==="materials")return '<button class="vct-tool" type="button" data-vct-materials>'+body+'</button>';
- if(t.type==="notes")return '<button class="vct-tool" type="button" data-vct-notes>'+body+'</button>';
- if(t.type==="help")return '<button class="vct-tool" type="button" data-vct-help>'+body+'</button>';
- if(t.type==="translator")return '<button class="vct-tool" type="button" data-vct-translator>'+body+'</button>';
- if(t.type==="ecosystem-list")return '<button class="vct-tool" type="button" data-vct-list="'+i+'">'+body+'</button>';
- return '<button class="vct-tool" type="button" data-vct-action="'+esc(t.action||"")+'">'+body+'</button>';
+ const full=String(t.label||"Tool"), short=compactLabel(t);
+ const attrs=' aria-label="'+esc(full+(t.sub?" — "+t.sub:""))+'" title="'+esc(full)+'"';
+ const body='<strong>'+esc(short)+'</strong><span>'+esc(t.sub||"")+'</span>';
+ if(t.type==="grid-help")return '<button class="vct-tool"'+attrs+' type="button" data-vct-grid-help>'+body+'</button>';
+ if(t.type==="link")return '<a class="vct-tool"'+attrs+' href="'+esc(t.href||"#")+'">'+body+'</a>';
+ if(t.type==="lesson-games")return '<button class="vct-tool"'+attrs+' type="button" data-vct-lesson-games="'+i+'">'+body+'</button>';
+ if(t.type==="materials")return '<button class="vct-tool"'+attrs+' type="button" data-vct-materials>'+body+'</button>';
+ if(t.type==="notes")return '<button class="vct-tool"'+attrs+' type="button" data-vct-notes>'+body+'</button>';
+ if(t.type==="help")return '<button class="vct-tool"'+attrs+' type="button" data-vct-help>'+body+'</button>';
+ if(t.type==="translator")return '<button class="vct-tool"'+attrs+' type="button" data-vct-translator>'+body+'</button>';
+ if(t.type==="ecosystem-list")return '<button class="vct-tool"'+attrs+' type="button" data-vct-list="'+i+'">'+body+'</button>';
+ return '<button class="vct-tool"'+attrs+' type="button" data-vct-action="'+esc(t.action||"")+'">'+body+'</button>';
 }
 function pop(title,intro,attrs=""){
  return '<div class="vct-pop" '+attrs+' hidden><h2>'+esc(title)+'</h2><p>'+esc(intro||"")+'</p><div class="vct-links"></div></div>';
@@ -299,7 +324,8 @@ async function mount(){
  const root=document.createElement("aside");root.id=ROOT_ID;root.dataset.vnvClassToolsConfig=String(c.id||"custom");root.setAttribute("aria-label",c.ariaLabel||"Class tools");
  root.innerHTML='<button id="vnvClassToolsToggle" type="button" aria-expanded="false" aria-controls="vnvClassToolsPanel">'+esc(c.toggleLabel||"Tools")+'</button>'+
   '<section id="vnvClassToolsPanel" hidden aria-label="'+esc(c.ariaLabel||"Class tools")+' menu">'+
-   '<div class="vct-grid">'+tools.map(toolHTML).join("")+'</div>'+
+   gridHTML(tools)+
+   '<div class="vct-pop" data-vct-grid-help-panel hidden><h2>Tool Guide</h2><p>These shortcuts are specific to this page.</p><ul>'+tools.filter(t=>t.type!=="grid-help").map(t=>'<li>'+esc(compactLabel(t))+' — '+esc(t.label||"Tool")+(t.sub?' · '+esc(t.sub):'')+'</li>').join("")+'</ul></div>'+
    pop("Lesson Games","Games matched to the mathematics lesson you are currently studying.",'data-vct-lesson-games-panel')+
    pop(c.materials?.title||"Learning Materials",c.materials?.intro||"Open the materials that match your class.",'data-vct-materials-panel')+
    '<div class="vct-pop" data-vct-help-panel hidden><h2>'+esc(c.help?.title||"How Class Tools Work")+'</h2>'+(c.help?.paragraphs||[]).map(p=>'<p>'+String(p)+'</p>').join("")+'</div>'+
@@ -330,6 +356,7 @@ async function mount(){
   p.querySelector("p").textContent="Unit "+Number(match.context.unit)+" · Lesson "+Number(match.context.lesson)+" · matched practice";
   p.hidden=false;
  },{signal:controller.signal}));
+ root.querySelector("[data-vct-grid-help]")?.addEventListener("click",()=>{const p=root.querySelector("[data-vct-grid-help-panel]");const open=p.hidden;hidePops();p.hidden=!open},{signal:controller.signal});
  root.querySelector("[data-vct-materials]")?.addEventListener("click",()=>{const p=root.querySelector("[data-vct-materials-panel]");const open=p.hidden;hidePops();p.hidden=!open},{signal:controller.signal});
  root.querySelector("[data-vct-help]")?.addEventListener("click",()=>{const p=root.querySelector("[data-vct-help-panel]");const open=p.hidden;hidePops();p.hidden=!open},{signal:controller.signal});
  root.querySelector("[data-vct-translator]")?.addEventListener("click",()=>{
@@ -364,7 +391,7 @@ async function mount(){
  return true;
 }
 function unmount(){if(controller)controller.abort();document.getElementById(ROOT_ID)?.remove();document.documentElement.dataset.vnvClassTools="unmounted";}
-const api=Object.freeze({version:"1.6.2",mount,unmount,isMounted,directory,mathematicsArchive,matchingLessonGames,matchingLessonResources});
+const api=Object.freeze({version:"1.6.3",mount,unmount,isMounted,directory,mathematicsArchive,matchingLessonGames,matchingLessonResources});
 window[API_KEY]=api;window[LEGACY_API_KEY]=api;
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",()=>void mount(),{once:true});
 else void mount();
