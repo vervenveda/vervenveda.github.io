@@ -308,7 +308,7 @@ for(const legacy of ["khaeLandingUtilityDock","khaemenesHomeUtilityDock"]){
  toggleStyle.textContent=`
  html:root body #vnvEcosystemUtilityDock[data-vnv-collapsed="true"]{display:none!important}
  html:root body #vnvEcosystemDockToggle{position:fixed!important;right:max(12px,env(safe-area-inset-right))!important;bottom:calc(max(12px,env(safe-area-inset-bottom)) + var(--vnv-ecosystem-dock-height,112px) + 3px)!important;z-index:2147482501!important;box-sizing:border-box!important;width:32px!important;height:32px!important;min-width:32px!important;min-height:32px!important;padding:0!important;display:grid!important;place-items:center!important;border:1px solid #b48b45!important;border-radius:7px!important;background:#202724!important;color:#fffdf3!important;font:400 24px/1 Arial,sans-serif!important;cursor:pointer!important}
- html:root body #vnvEcosystemDockToggle[aria-expanded="false"]{bottom:max(12px,env(safe-area-inset-bottom))!important;width:auto!important;min-width:44px!important;min-height:44px!important;padding:4px 9px!important;font:400 16px/1.2 Nunito,Arial,sans-serif!important}
+ html:root body #vnvEcosystemDockToggle[aria-expanded="false"]{bottom:max(12px,env(safe-area-inset-bottom))!important;width:72px!important;min-width:72px!important;height:44px!important;min-height:44px!important;padding:4px!important;font:400 16px/1.2 Nunito,Arial,sans-serif!important}
  html:root body #vnvEcosystemDockToggle:focus-visible{outline:3px solid #b48b45!important;outline-offset:2px!important}
  html:root body:has(dialog[open], [role="dialog"][aria-modal="true"].open, [role="dialog"][aria-modal="true"][data-open="true"], [aria-hidden="false"] > [role="dialog"][aria-modal="true"]) #vnvEcosystemDockToggle{visibility:hidden!important;pointer-events:none!important}
  @media(max-width:380px){html:root body #vnvEcosystemDockToggle{right:8px!important;bottom:calc(8px + var(--vnv-ecosystem-dock-height,112px) + 3px)!important}html:root body #vnvEcosystemDockToggle[aria-expanded="false"]{bottom:8px!important}}
@@ -320,7 +320,7 @@ for(const legacy of ["khaeLandingUtilityDock","khaemenesHomeUtilityDock"]){
   dock.dataset.vnvCollapsed=String(collapsed);
   dockToggle.setAttribute("aria-expanded",String(!collapsed));
   dockToggle.setAttribute("aria-label",collapsed?"Open ecosystem toolbar":"Close ecosystem toolbar");
-  dockToggle.textContent=collapsed?"Ecosystem":"×";
+  dockToggle.textContent=collapsed?"Tools":"×";
   syncDockHeight();
  });
  document.body.append(dock,dockToggle,dialog,profileDialog);mounted=true;
