@@ -209,7 +209,11 @@ function installStyle(){
   '#vnvClassToolsToolbar[data-vnv-class-tools-config="elementary"] .vct-grid .vct-tool strong{font:400 16px/1.2 "Brandon Grotesque","Avenir Next",Arial,sans-serif!important;color:#f4f0e7!important;white-space:nowrap!important}',
   '#vnvClassToolsToolbar[data-vnv-class-tools-config="elementary"] .vct-grid .vct-tool span{display:none!important}',
   '#vnvClassToolsToolbar[data-vnv-class-tools-config="elementary"] .vct-grid .vct-tool:hover,#vnvClassToolsToolbar[data-vnv-class-tools-config="elementary"] .vct-grid .vct-tool:focus-visible{background:linear-gradient(180deg,#3d4240,#2b302e)!important;color:#fff!important;transform:translateY(-1px)}',
-  '@media print{#vnvClassToolsToolbar{display:none!important}}'
+  'html:root body #vnvClassToolsToolbar{position:fixed!important;inset:auto auto max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))!important;margin:0!important;padding:0!important;box-sizing:border-box!important;text-align:left!important;display:flex!important;flex-direction:column-reverse!important;align-items:flex-start!important;gap:6px!important}',
+  'html:root body #vnvClassToolsToolbar #vnvClassToolsToggle{box-sizing:border-box!important;display:grid!important;place-items:center!important;align-self:flex-start!important;float:none!important;margin:0!important;width:72px!important;min-width:72px!important;max-width:72px!important;height:44px!important;min-height:44px!important;max-height:44px!important;padding:4px!important;border:1px solid #b48b45!important;border-radius:7px!important;background:#202724!important;color:#fffdf3!important;font:400 16px/1.2 Nunito,Arial,sans-serif!important}',
+  'html:root body #vnvClassToolsToolbar #vnvClassToolsPanel{box-sizing:border-box!important;width:100%!important;margin:0!important}',
+  '@media(max-width:380px){html:root body #vnvClassToolsToolbar{left:8px!important;bottom:8px!important}}',
+  '@media print{html:root body #vnvClassToolsToolbar{display:none!important}}'
  ].join("");
  (document.head||document.documentElement).append(s);
 }
@@ -360,7 +364,7 @@ async function mount(){
  return true;
 }
 function unmount(){if(controller)controller.abort();document.getElementById(ROOT_ID)?.remove();document.documentElement.dataset.vnvClassTools="unmounted";}
-const api=Object.freeze({version:"1.6.1",mount,unmount,isMounted,directory,mathematicsArchive,matchingLessonGames,matchingLessonResources});
+const api=Object.freeze({version:"1.6.2",mount,unmount,isMounted,directory,mathematicsArchive,matchingLessonGames,matchingLessonResources});
 window[API_KEY]=api;window[LEGACY_API_KEY]=api;
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",()=>void mount(),{once:true});
 else void mount();
