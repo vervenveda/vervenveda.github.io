@@ -1,6 +1,6 @@
 {
   "version": 4,
-  "generatedAt": "2026-11-30T08:59:50Z",
+  "generatedAt": "2026-12-01T03:11:22Z",
   "policy": "Automatically synchronized public HTML from approved Verve N Veda repositories; private/admin/backups/STOS/diagnostic/offline/helper/legacy surfaces excluded. New repositories require explicit ecosystem approval.",
   "part": "a",
   "pages": [
@@ -33301,6 +33301,14 @@
       "source": "Khaemenes Academy High School"
     },
     {
+      "title": "Unit 00",
+      "url": "https://vervenveda.github.io/Khaemenes_High.github.io/courses/mathematics/geometry/units/unit-00/",
+      "repo": "Khaemenes_High.github.io",
+      "path": "courses/mathematics/geometry/units/unit-00/index.html",
+      "category": "education",
+      "source": "Khaemenes Academy High School"
+    },
+    {
       "title": "Mastery Check",
       "url": "https://vervenveda.github.io/Khaemenes_High.github.io/courses/mathematics/geometry/units/unit-01/assessment/mastery-check.html",
       "repo": "Khaemenes_High.github.io",
@@ -34861,6 +34869,14 @@
       "source": "Khaemenes Academy High School"
     },
     {
+      "title": "Lesson Preview",
+      "url": "https://vervenveda.github.io/Khaemenes_High.github.io/courses/mathematics/lesson-preview.html",
+      "repo": "Khaemenes_High.github.io",
+      "path": "courses/mathematics/lesson-preview.html",
+      "category": "education",
+      "source": "Khaemenes Academy High School"
+    },
+    {
       "title": "Materials Viewer",
       "url": "https://vervenveda.github.io/Khaemenes_High.github.io/courses/mathematics/materials-viewer/",
       "repo": "Khaemenes_High.github.io",
@@ -34961,6 +34977,14 @@
       "url": "https://vervenveda.github.io/Khaemenes_High.github.io/courses/mathematics/pre-algebra/units/unit-00/",
       "repo": "Khaemenes_High.github.io",
       "path": "courses/mathematics/pre-algebra/units/unit-00/index.html",
+      "category": "education",
+      "source": "Khaemenes Academy High School"
+    },
+    {
+      "title": "Index2",
+      "url": "https://vervenveda.github.io/Khaemenes_High.github.io/courses/mathematics/pre-algebra/units/unit-00/index2.html",
+      "repo": "Khaemenes_High.github.io",
+      "path": "courses/mathematics/pre-algebra/units/unit-00/index2.html",
       "category": "education",
       "source": "Khaemenes Academy High School"
     },
@@ -48865,14 +48889,6 @@
       "url": "https://vervenveda.github.io/Khaemenes_High.github.io/courses/social-studies/grade-10/week-35/teacher-guide.html",
       "repo": "Khaemenes_High.github.io",
       "path": "courses/social-studies/grade-10/week-35/teacher-guide.html",
-      "category": "education",
-      "source": "Khaemenes Academy High School"
-    },
-    {
-      "title": "Student Packet",
-      "url": "https://vervenveda.github.io/Khaemenes_High.github.io/courses/social-studies/grade-10/week-36/student-packet.html",
-      "repo": "Khaemenes_High.github.io",
-      "path": "courses/social-studies/grade-10/week-36/student-packet.html",
       "category": "education",
       "source": "Khaemenes Academy High School"
     }
