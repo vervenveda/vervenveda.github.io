@@ -1,6 +1,6 @@
 # Verve N Veda Public Navigation Audit
 
-Generated: 2026-11-30T16:53:10Z
+Generated: 2026-12-01T23:50:04Z
 
 STOS remains dormant and is excluded from this audit. No files are deleted or renamed automatically.
 
@@ -8,10 +8,10 @@ STOS remains dormant and is excluded from this audit. No files are deleted or re
 
 - Repositories audited: 41
 - Repository audit failures: 0
-- HTML files inspected: 13482
-- Broken local link references: 491
-- HTML pages not reachable from repository root index: 7876
-- HTML pages with no incoming in-repository link: 1998
+- HTML files inspected: 13485
+- Broken local link references: 490
+- HTML pages not reachable from repository root index: 7835
+- HTML pages with no incoming in-repository link: 1965
 - Exact duplicate groups: 0
 - Version/sibling groups requiring review: 5
 - Intentional semantic sibling groups: 6
@@ -22,7 +22,7 @@ STOS remains dormant and is excluded from this audit. No files are deleted or re
 
 - **vervenveda/Khaemenes_HL_Associates-Level.github.io** — broken 399; unreferenced 27; exact duplicates 0; version siblings 0.
 - **vervenveda/Khaemenes_Elementary.github.io** — broken 47; unreferenced 592; exact duplicates 0; version siblings 0.
-- **vervenveda/Khaemenes_High.github.io** — broken 28; unreferenced 586; exact duplicates 0; version siblings 5.
+- **vervenveda/Khaemenes_High.github.io** — broken 27; unreferenced 553; exact duplicates 0; version siblings 5.
 - **vervenveda/Khaemenes_Middle.github.io** — broken 8; unreferenced 38; exact duplicates 0; version siblings 0.
 - **vervenveda/bazaarart.github.io** — broken 5; unreferenced 12; exact duplicates 0; version siblings 0.
 - **artist1970/Archaemenes.github.io** — broken 3; unreferenced 1; exact duplicates 0; version siblings 0.
