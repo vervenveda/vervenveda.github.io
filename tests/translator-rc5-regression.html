@@ -1,0 +1,31 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>Translator synthetic regression</title><script>
+if(!["localhost","127.0.0.1","[::1]"].includes(location.hostname))throw Error("Local test origin required");
+</script></head><body><header><div data-i18n-language-test-slot data-vnv-language-slot data-i18n-ignore></div></header><main><p id="multiline" data-i18n-public> Synthetic
+ multiline phrase </p><p id="known" data-i18n-public>Courses</p><p id="unknown" data-i18n-public>Unlisted synthetic sentence.</p><p id="private" data-private data-i18n-public>Unlisted synthetic sentence.</p><p id="dynamic">Unlisted synthetic sentence.</p><button id="run" data-i18n-ignore>Run synthetic regression</button><pre id="result" data-i18n-ignore></pre></main><script>
+if(["localhost","127.0.0.1","[::1]"].includes(location.hostname)){
+window.VNV_TRANSLATION_OFFLINE_ONLY=true;window.Translator=undefined;window.fetch=()=>Promise.reject(Error("External network blocked"));
+window.VNV_I18N_PAGE_PACK={"Synthetic multiline phrase":{fr:"Phrase synthétique"}};
+const script=document.createElement("script");script.src="../assets/vnv-language.js";script.onload=()=>{
+document.getElementById("run").addEventListener("click",async()=>{
+const results=[],assert=(name,ok)=>results.push({name,ok:!!ok}),api=window.VNVLanguage,el=id=>document.getElementById(id);
+api.setLanguage("fr");await Promise.resolve();
+assert("embedded singleton",document.querySelectorAll("#vnv-language-switch").length===1&&document.querySelector("[data-vnv-language-slot] #vnv-language-switch"));
+assert("multiline rendering",el("multiline").textContent.trim()==="Phrase synthétique");
+api.setLanguage("en");assert("English restoration",el("multiline").textContent.includes("multiline phrase"));
+api.setLanguage("fr");await Promise.resolve();
+const row={from:"en",to:"fr",source:"Unlisted synthetic sentence.",translation:"Phrase inconnue.",provider:"mymemory",status:"unreviewed-page-translation",sourceType:"public-rendered-text"};
+const pack={schema:"vnv-public-phrase-pack-v1",reviewStatus:"unreviewed",entries:[row]};
+assert("pack accepted",api.importPublicVocabularyPack(pack).ok);
+assert("eligible public translated",el("unknown").textContent==="Phrase inconnue.");
+assert("private excluded",el("private").textContent===row.source);
+assert("unmarked excluded",el("dynamic").textContent===row.source);
+await Promise.resolve();
+assert("session import not retained",!JSON.parse(localStorage.getItem("vnv_page_dictionary_candidates_v1")||"{}")["fr|"+row.source]);
+assert("conflict withheld",api.importPublicVocabularyPack({...pack,entries:[{...row,translation:"Autre phrase."}]}).conflicts===1&&el("unknown").textContent===row.source);
+assert("invalid pack rejected",!api.importPublicVocabularyPack({...pack,entries:[{...row,source:"private@example.org"}]}).ok);
+assert("no external requests",api.independenceMetrics().providerSession.myMemoryRequests===0);
+document.querySelector(".vnv-pack-control").click();assert("pack dialog opens",!!document.querySelector("#vnv-public-pack-dialog[open]"));document.querySelector("#vnv-public-pack-dialog").close();
+api.setLanguage("en");el("result").textContent=JSON.stringify(results,null,2);document.body.dataset.regression=results.every(r=>r.ok)?"PASS":"FAIL";
+},{once:true});};document.head.append(script);
+}else document.getElementById("result").textContent="Run on a disposable localhost origin only.";
+</script></body></html>
