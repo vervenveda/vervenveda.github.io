@@ -5,7 +5,7 @@
  * Content remains English when no verified translation is available. */
 (()=>{"use strict";
 if(window.VNVLanguage)return;
-const RELEASE="20261202-universal-rc2";
+const RELEASE="20261202-universal-rc3";
 const CODES=["en","es","fr","ar","zh","de","ru","pt","hi","ja","ko","it","bn"];
 // Optional repo/page-specific audited language pack. No learner records or runtime data included.
 const PAGE_PACK=window.VNV_I18N_PAGE_PACK||{};
@@ -85,7 +85,7 @@ function rememberPagePair(source,translated,element,field="text"){
  if(seen.has(signature))return;
  seen.add(signature);
  const category=lexicalCategory(a),evidence=translationEvidence(a,true);
- const provider=evidence==="machine-or-browser-cache"?(draftProviders.get(cacheKey(a,lang))||"machine-unspecified"):evidence;
+ const provider=evidence==="machine-or-browser-cache"?(retainedPublicDraft(a)===b?"retained-public-draft":draftProviders.get(cacheKey(a,lang))||"machine-unspecified"):evidence;
  const domain=candidateDomain(element),page=location.pathname.slice(0,220);
  const row={source:a,translation:b,from:"en",to:lang,kind:category==="word"?"word-candidate":"contextual-phrase",category,domain,status:"unreviewed-page-translation",page,sourceType:"public-rendered-text",field,evidence,provider,savedAt:new Date().toISOString(),occurrences:1};
  const pendingKey=JSON.stringify([k,b,domain,field,provider]);
@@ -131,6 +131,21 @@ function flushPageCandidates(){
 }
 function vocabularyCaptureStatus(){return {...candidateStats,pending:candidatePending.size,limit:PAGE_PAIRS_MAX,maxAlternatives:PAGE_VARIANTS_MAX}}
 function shouldTranslateText(src){return /[\p{L}]/u.test(src) && src.length>=2}
+function sourceDictionaryDraft(source,hit){
+ if(!hit||hit.verified!==false||typeof hit.translation!=="string"||!hit.translation.trim())return null;
+ if(!["sovereign-preschool-dictionary","sovereign-campus-draft"].includes(hit.source))return null;
+ if(hit.source==="sovereign-preschool-dictionary"&&!/^[\p{L}\p{M}’'-]+$/u.test(source))return null;
+ return hit.translation;
+}
+function retainedPublicDraft(source){
+ try{
+  const rows=JSON.parse(localStorage.getItem(PAGE_PAIRS_KEY)||"{}"),row=rows?.[lang+"|"+source];
+  if(!row||row.source!==source||row.from!=="en"||row.to!==lang||row.status!=="unreviewed-page-translation"||row.sourceType!=="public-rendered-text"||row.conflict||row.alternatives?.length)return null;
+  if(!["mymemory","browser-translator","curated-public-copy","locally-reviewed","unreviewed-source-draft","composed-interface"].includes(row.provider))return null;
+  if(typeof row.translation!=="string"||!row.translation.trim()||row.translation.length>4000||sensitiveCandidate(source)||sensitiveCandidate(row.translation))return null;
+  return row.translation;
+ }catch{return null}
+}
 function translationEvidence(source,allowDraft=false){
  if(lang==="en")return "source-language";
  const hit=window.KhaemenesSovereignTranslate?.lookupLocal?.({from:"en",to:lang,text:source});
@@ -138,7 +153,8 @@ function translationEvidence(source,allowDraft=false){
  const idx=CODES.indexOf(lang),row=MAP.get(source);
  if(PAGE_PACK[source]?.[lang]||EXPANDED_PHRASES[source]?.[lang]||(row&&idx<7&&row[idx])||(idx>=7&&EXTENDED[source]?.[idx-7])||TITLE_TRANSLATIONS[source]?.[lang]||REVIEWED_PUBLIC_COPY[source]?.[lang])return "curated-public-copy";
  if(/^Open (.+)$/.test(source)&&EXPANDED_PHRASES.Open?.[lang]&&translate(source))return "composed-interface";
- if(allowDraft&&cachedTranslation(source,lang))return "machine-or-browser-cache";
+ if(allowDraft&&!CURATED_ONLY&&sourceDictionaryDraft(source,hit))return "unreviewed-source-draft";
+ if(allowDraft&&!CURATED_ONLY&&(retainedPublicDraft(source)||cachedTranslation(source,lang)))return "machine-or-browser-cache";
  return "untranslated";
 }
 function coverage(){
@@ -305,7 +321,8 @@ function translate(s,allowDraft=false){
   const match=source.match(/^Open (.+)$/);
   if(match&&EXPANDED_PHRASES.Open?.[lang])return EXPANDED_PHRASES.Open[lang]+" "+(translate(match[1])||match[1]);
  }
- return allowDraft?cachedTranslation(source,lang):null;
+ if(!allowDraft||CURATED_ONLY)return null;
+ return sourceDictionaryDraft(source,sovereign)||retainedPublicDraft(source)||cachedTranslation(source,lang)||null;
 }
 function ignored(el){
  return !!(el&&el.closest("script,style,noscript,svg,math,code,pre,textarea,select,option,form,[lang]:not(html):not([lang=en]),[contenteditable],#adminGate,[data-private],[data-student],[data-learner],[data-i18n-ignore],[data-account],[data-i18n-no-online],[data-vnv-no-dictionary],[autocomplete],dialog,[role='dialog'],.world-ribbon,.phrase-main,.phrase-translation,.phrase-language"));
