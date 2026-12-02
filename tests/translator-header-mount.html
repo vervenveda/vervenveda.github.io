@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Translator mount regression fixture</title>
+<style>body{margin:0;font:16px/1.5 system-ui;color:#243038;background:#fffdf8}.site-header{display:block;background:#292827;color:#fffdf8;padding:12px}.header-inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto) 44px;align-items:center;gap:8px}.site-header button{height:33px}main{padding:24px}#results{white-space:pre-wrap;padding:16px}#controls{padding:16px}button{font:inherit;padding:7px 12px}</style>
+<script>
+// Synthetic fixture only. No real content or external translation requests.
+Object.defineProperty(window,"Translator",{value:undefined,configurable:true});
+window.confirm=()=>false;
+window.fetch=()=>Promise.reject(new Error("Network blocked by regression fixture"));
+</script></head><body>
+<header class="site-header"><div class="header-inner"><span>Verve N Veda — test fixture</span><div id="slotHost"></div><button type="button" aria-label="Menu">☰</button></div></header>
+<main><h1 id="welcome">Welcome Home</h1><p id="courses">Courses</p><p data-i18n-ignore id="untouched">Courses</p><a id="route" href="../index.html">Explore</a></main>
+<section id="controls" data-i18n-ignore><button id="run" type="button">Run comparison</button><pre id="results" role="status">Ready</pre></section>
+<script src="../assets/vnv-language.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded",()=>{
+ const output=document.getElementById("results"),run=document.getElementById("run");
+ run.addEventListener("click",async()=>{
+ run.disabled=true;const rows=[];const assert=(name,pass)=>rows.push({name,pass:!!pass});
+ const api=window.VNVLanguage;const wrap=document.getElementById("vnv-language-switch"),select=document.getElementById("vnv-language-select");
+ if(!api||!wrap||!select){output.textContent="FAIL: translator did not initialize";return}
+ const originalHref=document.getElementById("route").getAttribute("href");
+ const tick=()=>new Promise(resolve=>setTimeout(resolve,50));
+ const choose=async lang=>{select.value=lang;select.dispatchEvent(new Event("change",{bubbles:true}));await tick()};
+ const check=async mode=>{await choose("fr");assert(mode+" French heading",document.getElementById("welcome").textContent==="Bienvenue");assert(mode+" French body",document.getElementById("courses").textContent==="Cours");assert(mode+" language state",api.getLanguage()==="fr"&&document.documentElement.lang==="fr");assert(mode+" protected text",document.getElementById("untouched").textContent==="Courses");assert(mode+" route intact",document.getElementById("route").getAttribute("href")===originalHref);await choose("en");assert(mode+" restore English",document.getElementById("welcome").textContent==="Welcome Home"&&document.getElementById("courses").textContent==="Courses")};
+ try{
+ assert("standalone fallback present",wrap.parentElement.id==="vnv-language-rail");await check("standalone");
+ const slot=document.getElementById("slotHost");slot.setAttribute("data-vnv-language-slot","");slot.setAttribute("data-i18n-ignore","");
+ document.dispatchEvent(new CustomEvent("vnv:header-ready"));await tick();
+ assert("same control moved",slot.contains(wrap)&&document.getElementById("vnv-language-select")===select);assert("one selector",document.querySelectorAll("#vnv-language-select").length===1);
+ await check("embedded");document.dispatchEvent(new CustomEvent("vnv:header-ready"));assert("repeat mount idempotent",slot.contains(wrap)&&document.querySelectorAll("#vnv-language-switch").length===1);
+ assert("13 language options",select.options.length===13);
+ const geometry={slotWidth:slot.clientWidth,controlWidth:wrap.clientWidth,scrollWidth:wrap.scrollWidth,overflow:wrap.scrollWidth>wrap.clientWidth};
+ output.textContent=JSON.stringify({passed:rows.filter(x=>x.pass).length,total:rows.length,rows,geometry},null,2);
+ }catch(e){output.textContent="FAIL: "+e.message}finally{run.disabled=false}
+ },{once:true});
+},{once:true});
+</script></body></html>
