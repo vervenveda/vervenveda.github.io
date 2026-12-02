@@ -4,7 +4,13 @@
  * Page-local learner responses and admin inputs are excluded from remote translation.
  * Content remains English when no verified translation is available. */
 (()=>{"use strict";
+if(window.VNVLanguage)return;
+const RELEASE="20261202-universal-rc1";
 const CODES=["en","es","fr","ar","zh","de","ru","pt","hi","ja","ko","it","bn"];
+// Optional repo/page-specific audited language pack. No learner records or runtime data included.
+const PAGE_PACK=window.VNV_I18N_PAGE_PACK||{};
+const OFFLINE_ONLY=window.VNV_TRANSLATION_OFFLINE_ONLY===true;
+const CURATED_ONLY=window.VNV_TRANSLATION_CURATED_ONLY===true;
 const ROWS=[["Explore","Explorar","Explorer","استكشف","探索","Entdecken","Исследовать"],["Halls","Salas","Salles","القاعات","展馆","Hallen","Залы"],["Matrix","Matriz","Matrice","المصفوفة","矩阵","Matrix","Матрица"],["Civic","Cívica","Civique","المدنية","公民","Bürgerwesen","Гражданское"],["Promise","Compromiso","Engagement","الوعد","承诺","Versprechen","Обещание"],["Donate","Donar","Faire un don","تبرع","捐助","Spenden","Пожертвовать"],["News","Noticias","Actualités","الأخبار","新闻","Nachrichten","Новости"],["Weather","Clima","Météo","الطقس","天气","Wetter","Погода"],["Creative","Creatividad","Créativité","الإبداع","创意","Kreatives","Творчество"],["Professional","Profesional","Professionnel","المهني","专业","Berufliches","Профессиональное"],["Education","Educación","Éducation","التعليم","教育","Bildung","Образование"],["Games","Juegos","Jeux","الألعاب","游戏","Spiele","Игры"],["Earth","Tierra","Terre","الأرض","地球","Erde","Земля"],["Health","Salud","Santé","الصحة","健康","Gesundheit","Здоровье"],["Connect","Conectar","Connexion","تواصل","连接","Verbinden","Связь"],["Finance","Finanzas","Finance","المالية","金融","Finanzen","Финансы"],["Research","Investigación","Recherche","البحث","研究","Forschung","Исследования"],["Knowledge","Conocimiento","Connaissances","المعرفة","知识","Wissen","Знания"],["Public Service","Servicio público","Service public","الخدمة العامة","公共服务","Öffentlicher Dienst","Общественная служба"],["Creative & Professional","Creativo y profesional","Créativité et métiers","الإبداع والمهن","创意与专业","Kreatives und Berufliches","Творчество и профессии"],["Gateways","Portales","Portails","البوابات","门户","Portale","Порталы"],["Pages","Páginas","Pages","الصفحات","页面","Seiten","Страницы"],["Apps","Aplicaciones","Applications","التطبيقات","应用","Apps","Приложения"],["Tools","Herramientas","Outils","الأدوات","工具","Werkzeuge","Инструменты"],["Courses","Cursos","Cours","الدورات","课程","Kurse","Курсы"],["Resources","Recursos","Ressources","الموارد","资源","Ressourcen","Ресурсы"],["Portals","Portales","Portails","البوابات","门户","Portale","Порталы"],["Workshops","Talleres","Ateliers","ورش العمل","工作坊","Workshops","Мастер-классы"],["Studios","Estudios","Studios","الاستوديوهات","工作室","Studios","Студии"],["Assessments","Evaluaciones","Évaluations","التقييمات","测评","Bewertungen","Оценивания"],["Mentors & Guides","Mentores y guías","Mentors et guides","الموجهون والمرشدون","导师与指南","Mentoren und Begleiter","Наставники и гиды"],["Explore the Ecosystem","Explorar el ecosistema","Explorer l'écosystème","استكشف المنظومة","探索生态系统","Ökosystem entdecken","Исследовать экосистему"],["Discover the Halls","Descubrir las salas","Découvrir les salles","اكتشف القاعات","发现各展馆","Hallen entdecken","Открыть залы"],["Open 333 Network","Abrir la red 333","Ouvrir le réseau 333","افتح شبكة 333","打开 333 网络","333-Netzwerk öffnen","Открыть сеть 333"],["Scroll to Explore","Desplázate para explorar","Défiler pour explorer","مرّر للاستكشاف","滚动探索","Zum Entdecken scrollen","Листайте для знакомства"],["Featured Sites","Sitios destacados","Sites à découvrir","المواقع المميزة","精选网站","Ausgewählte Seiten","Избранные сайты"],["Choose a doorway or browse its complete resources.","Elige una entrada o explora todos sus recursos.","Choisissez un portail ou parcourez toutes ses ressources.","اختر بوابة أو تصفح مواردها الكاملة.","选择入口或浏览全部资源。","Wählen Sie einen Zugang oder erkunden Sie alle Ressourcen.","Выберите раздел или изучите все его ресурсы."],["The Four Great Halls","Las cuatro grandes salas","Les quatre grandes salles","القاعات الأربع الكبرى","四大展馆","Die vier großen Hallen","Четыре главных зала"],["Many public resources. One organized home.","Muchos recursos públicos. Un espacio organizado.","De nombreuses ressources publiques. Un espace organisé.","موارد عامة كثيرة في مكان واحد منظم.","众多公共资源，汇于一处。","Viele öffentliche Ressourcen. Ein geordnetes Zuhause.","Множество открытых ресурсов. Единая система."],["Featured Public Destinations","Destinos públicos destacados","Destinations publiques à découvrir","وجهات عامة مميزة","精选公共站点","Ausgewählte öffentliche Angebote","Избранные общественные ресурсы"],["Featured across Verve N Veda","Destacado en Verve N Veda","À découvrir dans Verve N Veda","مميز عبر فيرف إن فيدا","Verve N Veda 精选","Vorgestellt bei Verve N Veda","Рекомендуем в Verve N Veda"],["Discover the ecosystem","Descubre el ecosistema","Découvrez l'écosystème","اكتشف المنظومة","发现生态系统","Entdecken Sie das Ökosystem","Откройте экосистему"],["Open in ecosystem viewer","Abrir en el visor","Ouvrir dans la visionneuse","افتح في عارض المنظومة","在站点查看器中打开","Im Ökosystem-Betrachter öffnen","Открыть в просмотрщике"],["Pause","Pausar","Pause","إيقاف مؤقت","暂停","Pause","Пауза"],["Resume","Reanudar","Reprendre","استئناف","继续","Fortsetzen","Продолжить"],["Print","Imprimir","Imprimer","طباعة","打印","Drucken","Печать"],["Verve N Veda Directory","Directorio Verve N Veda","Annuaire Verve N Veda","دليل فيرف إن فيدا","Verve N Veda 目录","Verve N Veda Verzeichnis","Каталог Verve N Veda"],["Search the complete directory","Buscar en el directorio completo","Rechercher dans tout l'annuaire","ابحث في الدليل الكامل","搜索完整目录","Gesamtes Verzeichnis durchsuchen","Поиск по всему каталогу"],["Search education, law, weather, art, veterans…","Buscar educación, derecho, clima, arte, veteranos…","Rechercher éducation, droit, météo, art, anciens combattants…","ابحث عن التعليم والقانون والطقس والفن والمحاربين القدامى…","搜索教育、法律、天气、艺术、退伍军人…","Bildung, Recht, Wetter, Kunst, Veteranen suchen…","Поиск: образование, право, погода, искусство, ветераны…"],["The Verve N Veda Promise","El compromiso de Verve N Veda","L'engagement de Verve N Veda","وعد فيرف إن فيدا","Verve N Veda 的承诺","Das Verve N Veda Versprechen","Обещание Verve N Veda"],["Welcome Home","Bienvenidos","Bienvenue","أهلاً بكم","欢迎","Willkommen","Добро пожаловать"],["Support Independent Creation","Apoya la creación independiente","Soutenir la création indépendante","ادعم الإبداع المستقل","支持独立创作","Unabhängige Kreativität unterstützen","Поддержать независимое творчество"],["Accounts","Cuentas","Comptes","الحسابات","账户","Konten","Аккаунты"],["Find My School","Encontrar mi escuela","Trouver mon école","ابحث عن مدرستي","寻找学校","Meine Schule finden","Найти школу"],["Academy Services","Servicios de la Academia","Services de l'Académie","خدمات الأكاديمية","学院服务","Akademie-Dienste","Услуги Академии"],["Beta Program","Programa beta","Programme bêta","البرنامج التجريبي","测试计划","Beta-Programm","Бета-программа"],["Help Desk","Centro de ayuda","Centre d'aide","مركز المساعدة","帮助中心","Hilfezentrum","Служба помощи"],["Front Desk","Recepción","Accueil","الاستقبال","服务台","Empfang","Приёмная"],["Schools","Escuelas","Écoles","المدارس","学校","Schulen","Школы"],["Services","Servicios","Services","الخدمات","服务","Dienste","Услуги"],["Beta","Beta","Bêta","تجريبي","测试版","Beta","Бета"],["Help","Ayuda","Aide","مساعدة","帮助","Hilfe","Помощь"],["Student Entry","Acceso de estudiantes","Accès élève","دخول الطالب","学生入口","Schülerzugang","Вход ученика"],["Create / Manage Account","Crear o gestionar cuenta","Créer ou gérer un compte","إنشاء أو إدارة حساب","创建或管理账户","Konto erstellen oder verwalten","Создать или управлять аккаунтом"],["What do you need today?","¿Qué necesitas hoy?","De quoi avez-vous besoin aujourd'hui ?","ما الذي تحتاجه اليوم؟","今天需要什么帮助？","Was brauchen Sie heute?","Что вам нужно сегодня?"],["One calm path through the front desk.","Un camino claro desde la recepción.","Un parcours serein depuis l'accueil.","مسار واضح عبر مكتب الاستقبال.","从服务台开始的清晰路径。","Ein klarer Weg durch den Empfang.","Понятный путь через приёмную."],["Go directly to the learning stage you need.","Ve directamente a la etapa educativa que necesitas.","Accédez directement au niveau d'études souhaité.","انتقل مباشرة إلى المرحلة التعليمية التي تحتاجها.","直达所需学习阶段。","Direkt zur passenden Lernstufe.","Перейдите сразу к нужной ступени обучения."],["Common questions, direct answers.","Preguntas frecuentes, respuestas claras.","Questions fréquentes, réponses directes.","أسئلة شائعة وإجابات مباشرة.","常见问题，直接解答。","Häufige Fragen, klare Antworten.","Частые вопросы, прямые ответы."],["Preschool","Preescolar","Maternelle","مرحلة ما قبل المدرسة","学前班","Vorschule","Дошкольное обучение"],["Kinder Garden","Jardín de infancia","Jardin d'enfants","رياض الأطفال","幼儿园","Kindergarten","Детский сад"],["Elementary","Primaria","École primaire","الابتدائية","小学","Grundschule","Начальная школа"],["Middle School","Escuela intermedia","Collège","المرحلة المتوسطة","初中","Mittelstufe","Средняя школа"],["High School","Secundaria superior","Lycée","المرحلة الثانوية","高中","Oberstufe","Старшая школа"],["Higher Learning","Educación superior","Enseignement supérieur","التعليم العالي","高等教育","Höhere Bildung","Высшее образование"],["Linguistics","Lingüística","Linguistique","اللغويات","语言学","Linguistik","Лингвистика"],["Student","Estudiante","Élève","طالب","学生","Lernende","Ученик"],["Family","Familia","Famille","الأسرة","家庭","Familie","Семья"],["Family / Parent","Familia / Padres","Famille / Parents","الأسرة / الوالدين","家庭／家长","Familie / Eltern","Семья / Родители"],["Teacher / Faculty","Docentes","Enseignants","المعلمون","教师","Lehrkräfte","Преподаватели"],["Adult Scholar","Estudiante adulto","Apprenant adulte","متعلم بالغ","成人学员","Erwachsene Lernende","Взрослый учащийся"],["Account","Cuenta","Compte","الحساب","账户","Konto","Аккаунт"],["School","Escuela","École","المدرسة","学校","Schule","Школа"],["Learning","Aprendizaje","Apprentissage","التعلم","学习","Lernen","Обучение"],["Records","Expedientes","Dossiers","السجلات","记录","Unterlagen","Документы"],["Academy Compass","Guía de la Academia","Boussole de l'Académie","بوصلة الأكاديمية","学院导航","Akademie-Kompass","Навигатор Академии"],["Open Student Portal","Abrir portal del estudiante","Ouvrir l'espace élève","افتح بوابة الطالب","打开学生门户","Schülerportal öffnen","Открыть портал ученика"],["Open Family Portal","Abrir portal familiar","Ouvrir l'espace famille","افتح بوابة الأسرة","打开家庭门户","Familienportal öffnen","Открыть семейный портал"],["Teacher Administration","Administración docente","Administration pédagogique","إدارة المعلمين","教师管理","Lehrerverwaltung","Управление преподавателями"],["Adult Learning","Aprendizaje para adultos","Formation des adultes","تعليم الكبار","成人学习","Erwachsenenbildung","Образование взрослых"],["Open Preschool","Abrir preescolar","Ouvrir la maternelle","افتح ما قبل المدرسة","打开学前班","Vorschule öffnen","Открыть дошкольное обучение"],["Open Kindergarten","Abrir jardín de infancia","Ouvrir le jardin d'enfants","افتح الروضة","打开幼儿园","Kindergarten öffnen","Открыть детский сад"],["Open Elementary","Abrir primaria","Ouvrir l'école primaire","افتح الابتدائية","打开小学","Grundschule öffnen","Открыть начальную школу"],["Open Middle School","Abrir escuela intermedia","Ouvrir le collège","افتح المرحلة المتوسطة","打开初中","Mittelstufe öffnen","Открыть среднюю школу"],["Open High School","Abrir secundaria","Ouvrir le lycée","افتح الثانوية","打开高中","Oberstufe öffnen","Открыть старшую школу"],["Open Higher Learning","Abrir educación superior","Ouvrir l'enseignement supérieur","افتح التعليم العالي","打开高等教育","Höhere Bildung öffnen","Открыть высшее образование"],["Open Linguistics","Abrir lingüística","Ouvrir linguistique","افتح اللغويات","打开语言学","Linguistik öffnen","Открыть лингвистику"],["Open Help Desk →","Abrir centro de ayuda →","Ouvrir l'aide →","افتح مركز المساعدة ←","打开帮助中心 →","Hilfe öffnen →","Открыть помощь →"],["Join Beta Testing →","Participar en pruebas beta →","Rejoindre le programme bêta →","انضم للاختبار التجريبي ←","加入测试 →","Am Betatest teilnehmen →","Участвовать в бета-тесте →"],["Placement & Pathways","Asignación y trayectorias","Placement et parcours","التسكين والمسارات","分班与学习路径","Einstufung und Lernwege","Распределение и траектории"],["Records & Reports","Expedientes e informes","Dossiers et rapports","السجلات والتقارير","记录与报告","Unterlagen und Berichte","Документы и отчёты"],["Help & Orientation","Ayuda y orientación","Aide et orientation","المساعدة والإرشاد","帮助与指引","Hilfe und Orientierung","Помощь и ориентация"],["Beta & Improvement","Pruebas y mejoras","Tests et améliorations","الاختبار والتحسين","测试与改进","Beta und Verbesserung","Тестирование и улучшения"]];
 const POLYGLOT_ROWS=[["Language Apps","Aplicaciones de idiomas","Applications linguistiques","تطبيقات اللغات","语言应用","Sprach-Apps","Языковые приложения"],["Voice Studio","Estudio de voz","Studio vocal","استوديو الصوت","语音工作室","Sprachstudio","Голосовая студия"],["World Atlas","Atlas mundial","Atlas mondial","الأطلس العالمي","世界图集","Weltatlas","Мировой атлас"],["The World in Words","El mundo en palabras","Le monde en mots","العالم بالكلمات","语言中的世界","Die Welt in Worten","Мир в словах"],["Formal Academy","Academia formal","Académie des langues","الأكاديمية النظامية","正式学院","Sprachakademie","Языковая академия"],["Arabic Suite","Estudio de árabe","Atelier d'arabe","مجموعة العربية","阿拉伯语学习","Arabisch-Lernwelt","Арабский комплекс"],["German Studio","Estudio de alemán","Atelier d'allemand","استوديو الألمانية","德语工作室","Deutschstudio","Студия немецкого"],["Russian Studio","Estudio de ruso","Atelier de russe","استوديو الروسية","俄语工作室","Russischstudio","Студия русского"],["Language Tools","Herramientas lingüísticas","Outils linguistiques","أدوات اللغات","语言工具","Sprachwerkzeuge","Языковые инструменты"],["Enter Five-Language Academy","Entrar a la Academia de cinco idiomas","Entrer dans l'Académie des cinq langues","ادخل أكاديمية اللغات الخمس","进入五语学院","Fünf-Sprachen-Akademie öffnen","Войти в Академию пяти языков"],["Choose a voice","Elegir una voz","Choisir une voix","اختر صوتًا","选择语音","Stimme wählen","Выбрать голос"],["Begin with a greeting.","Comienza con un saludo.","Commencez par une salutation.","ابدأ بتحية.","从问候语开始。","Beginne mit einer Begrüßung.","Начните с приветствия."],["Hear phrase","Escuchar frase","Écouter la phrase","استمع للعبارة","播放短语","Satz anhören","Прослушать фразу"],["Next phrase","Siguiente frase","Phrase suivante","العبارة التالية","下一句","Nächster Satz","Следующая фраза"],["Formal Language Academy","Academia de idiomas","Académie des langues","أكاديمية اللغات","语言学院","Sprachakademie","Языковая академия"],["Open the Academy","Abrir la Academia","Ouvrir l'Académie","افتح الأكاديمية","打开学院","Akademie öffnen","Открыть Академию"],["Language Studios & Tools","Estudios y herramientas lingüísticas","Ateliers et outils linguistiques","استوديوهات وأدوات اللغات","语言工作室与工具","Sprachstudios und Werkzeuge","Языковые студии и инструменты"],["Clear","Limpiar","Effacer","مسح","清除","Löschen","Очистить"],["Hear practice text","Escuchar texto de práctica","Écouter le texte","استمع إلى نص التدريب","朗读练习文本","Übungstext anhören","Прослушать учебный текст"],["Stop speech","Detener audio","Arrêter la lecture","أوقف النطق","停止朗读","Sprachausgabe stoppen","Остановить речь"],["Use browser default","Usar voz predeterminada","Utiliser la voix par défaut","استخدم الصوت الافتراضي","使用浏览器默认语音","Browserstandard verwenden","По умолчанию"],["Listening","Comprensión auditiva","Écoute","الاستماع","听力","Hören","Аудирование"],["Speaking","Expresión oral","Expression orale","التحدث","口语","Sprechen","Говорение"],["Reading","Lectura","Lecture","القراءة","阅读","Lesen","Чтение"],["Writing","Escritura","Écriture","الكتابة","写作","Schreiben","Письмо"],["Mediation","Mediación","Médiation","الوساطة اللغوية","语言调解","Sprachmittlung","Медиация"],["Translation","Traducción","Traduction","الترجمة","翻译","Übersetzung","Перевод"],["Culture","Cultura","Culture","الثقافة","文化","Kultur","Культура"],["Formal Study","Estudios formales","Études structurées","الدراسة النظامية","正式学习","Formales Lernen","Формальное обучение"],["Local Studios","Estudios locales","Ateliers locaux","استوديوهات محلية","本地工作室","Lokale Studios","Локальные студии"],["Campus & Support","Campus y ayuda","Campus et assistance","الحرم والدعم","校园与支持","Campus und Hilfe","Кампус и поддержка"],["Return to Top","Volver arriba","Retour en haut","العودة للأعلى","返回顶部","Nach oben","Наверх"],["Connected Learning Matrix","Red de aprendizaje conectado","Réseau d'apprentissage connecté","شبكة التعلم المتصل","互联学习矩阵","Vernetzte Lernmatrix","Матрица взаимосвязанного обучения"],["Support Polyglot","Apoyar Polyglot","Soutenir Polyglot","ادعم بوليغلوت","支持 Polyglot","Polyglot unterstützen","Поддержать Polyglot"],["Open Academy","Abrir Academia","Ouvrir l'Académie","افتح الأكاديمية","打开学院","Akademie öffnen","Открыть Академию"],["Open Field Lab","Abrir laboratorio de campo","Ouvrir le laboratoire de terrain","افتح المختبر الميداني","打开实地实验室","Feldlabor öffnen","Открыть полевую лабораторию"],["Open PROSE","Abrir PROSE","Ouvrir PROSE","افتح PROSE","打开 PROSE","PROSE öffnen","Открыть PROSE"],["Open ARSHIF","Abrir ARSHIF","Ouvrir ARSHIF","افتح أرشيف","打开 ARSHIF","ARSHIF öffnen","Открыть ARSHIF"],["Switch color theme","Cambiar tema visual","Changer le thème","بدّل المظهر","切换主题","Farbschema wechseln","Сменить тему"],["Open navigation","Abrir navegación","Ouvrir la navigation","افتح التنقل","打开导航","Navigation öffnen","Открыть навигацию"],["Search language apps","Buscar aplicaciones de idiomas","Rechercher les applications","ابحث عن تطبيقات اللغات","搜索语言应用","Sprach-Apps suchen","Поиск языковых приложений"],["Language filter","Filtro de idioma","Filtre de langue","مرشح اللغة","语言筛选","Sprachfilter","Фильтр языка"],["Voice","Voz","Voix","الصوت","语音","Stimme","Голос"],["Practice text","Texto de práctica","Texte d'entraînement","نص التدريب","练习文本","Übungstext","Текст для практики"],["Speech rate","Velocidad de voz","Débit de parole","سرعة النطق","语速","Sprechtempo","Темп речи"],["Voice pitch","Tono de voz","Hauteur de voix","طبقة الصوت","音高","Tonhöhe","Высота голоса"],["All available languages","Todos los idiomas disponibles","Toutes les langues disponibles","جميع اللغات المتاحة","所有可用语言","Alle verfügbaren Sprachen","Все доступные языки"],["Browser default voice","Voz predeterminada","Voix par défaut","الصوت الافتراضي","浏览器默认语音","Browser-Standardstimme","Голос браузера по умолчанию"],["Primary navigation","Navegación principal","Navigation principale","التنقل الرئيسي","主导航","Hauptnavigation","Основная навигация"],["Quick access","Acceso rápido","Accès rapide","وصول سريع","快速访问","Schnellzugriff","Быстрый доступ"]];
 for(const row of POLYGLOT_ROWS){if(!ROWS.some(existing=>existing[0]===row[0]))ROWS.push(row)}
@@ -20,15 +26,27 @@ const original=new WeakMap(),lastRendered=new WeakMap(),attributeBase=new WeakMa
 const titleState={source:document.title,rendered:null};
 let coverageScheduled=false;
 /* Translation coverage engine: static and dynamically inserted public UI only. */
-const LANG_CACHE_KEY="vnv_translated_phrases_v2";
+// Historical draft storage is left untouched, but no longer read or written by this engine.
 const SESSION_TRANSLATION_KEY="vnv_public_translation_consent_v1";
-let translationsCache={};
-try{translationsCache=JSON.parse(localStorage.getItem(LANG_CACHE_KEY)||"{}")||{}}catch{}
-let translationBusy=false,translationStop=false;
+let translationsCache=Object.create(null);
+let translationBusy=false,translationStop=false,translationGeneration=0;
+const publicSources=new WeakMap();
+const PAGE_PRIVATE_SELECTOR="form,[contenteditable],[data-private],[data-learner],[data-student],[data-account],[data-i18n-no-online],#adminGate,[autocomplete],dialog,[role='dialog'],[data-vnv-no-dictionary]";
+function capturePublicSources(){
+ for(const el of document.querySelectorAll("[data-i18n-public]")){
+  if(el.children.length||el.closest(PAGE_PRIVATE_SELECTOR)||ignored(el))continue;
+  const sources={text:normalize(el.textContent)};
+  for(const key of ["placeholder","aria-label","title","alt"])if(el.hasAttribute(key))sources[key]=normalize(el.getAttribute(key));
+  publicSources.set(el,sources);
+ }
+}
+function eligiblePublicSource(el,source,key="text"){
+ return !!(el?.isConnected&&el.hasAttribute("data-i18n-public")&&!el.children.length&&!el.closest(PAGE_PRIVATE_SELECTOR)&&!ignored(el)&&publicSources.get(el)?.[key]===normalize(source));
+}
 function getConsent(){try{return sessionStorage.getItem(SESSION_TRANSLATION_KEY)}catch{return null}}
 function setConsent(v){try{sessionStorage.setItem(SESSION_TRANSLATION_KEY,v)}catch{}}
 function requestOnlineConsent(){
- const answer=window.confirm("Complete this public page's untranslated text with MyMemory? Only public page text is sent to the translation service. Learner answers, account data and private workspaces are excluded. Cancel keeps this page offline.");
+ const answer=window.confirm("Translate explicitly marked static public interface text with MyMemory? Unmarked or dynamically changed text, learner answers, account data and private workspaces are excluded. Draft translations remain in this page's memory only. Cancel keeps this page offline.");
  setConsent(answer?"yes":"no");return answer;
 }
 function cacheKey(src,code){return code+"|"+src}
@@ -36,21 +54,12 @@ function cachedTranslation(src,code){return translationsCache[cacheKey(src,code)
 function cacheTranslation(src,code,value){
  if(!value||!value.trim())return;
  translationsCache[cacheKey(src,code)]=value;
- const all=Object.entries(translationsCache);if(all.length>1600)translationsCache=Object.fromEntries(all.slice(-1200));
- try{localStorage.setItem(LANG_CACHE_KEY,JSON.stringify(translationsCache))}catch{}
+ const all=Object.entries(translationsCache);if(all.length>600)translationsCache=Object.assign(Object.create(null),Object.fromEntries(all.slice(-400)));
 }
-/* Public-page translation memory: browser-local dictionary candidates only.
- * Never harvest form fields, editable text, account/learner areas, or private surfaces.
- * Sentence matches are contextual examples, not inferred word translations. */
 const PAGE_PAIRS_KEY="vnv_page_dictionary_candidates_v1";
 const PAGE_PAIRS_MAX=900;
-const PAGE_PRIVATE_SELECTOR="form,[contenteditable],[data-private],[data-learner],[data-student],[data-account],[data-i18n-no-online],#adminGate,[autocomplete],dialog,[role='dialog'],[data-vnv-no-dictionary]";
-function publicDictionarySurface(el){
- if(!el||el.closest(PAGE_PRIVATE_SELECTOR)||ignored(el))return false;
- return !!el.closest("main,header,nav,footer,[role='main']");
-}
 function rememberPagePair(source,translated,element){
- if(lang==="en"||!publicDictionarySurface(element))return;
+ if(lang==="en"||!eligiblePublicSource(element,source))return;
  const a=normalize(source),b=normalize(translated);
  if(a.length<2||b.length<2||a===b||a.length>280||b.length>280)return;
  // Static/public prose only: never retain emails, identifiers, URL strings, or user text.
@@ -61,39 +70,37 @@ function rememberPagePair(source,translated,element){
   const rows=JSON.parse(localStorage.getItem(PAGE_PAIRS_KEY)||"{}");
   const safe=rows&&typeof rows==="object"&&!Array.isArray(rows)?rows:{};
   // Do not churn storage for an unchanged saved pair.
-  if(safe[k]?.translation===b)return;
-  delete safe[k];
+  if(safe[k])return; // Preserve existing candidates and conflicting prior decisions.
+  
   safe[k]={source:a,translation:b,from:"en",to:lang,
    kind:word?"word-candidate":"contextual-phrase",
    status:"unreviewed-page-translation",page:location.pathname.slice(0,220),
    sourceType:"public-rendered-text",savedAt:new Date().toISOString()};
-  const keys=Object.keys(safe);
-  for(const stale of keys.slice(0,Math.max(0,keys.length-PAGE_PAIRS_MAX)))delete safe[stale];
+  if(Object.keys(safe).length>PAGE_PAIRS_MAX)return; // Never evict historical records.
   localStorage.setItem(PAGE_PAIRS_KEY,JSON.stringify(safe));
  }catch{/* No storage permission or quota: translation remains usable. */}
 }
 function shouldTranslateText(src){return /[\p{L}]/u.test(src) && src.length>=2}
-function translationEvidence(source){
+function translationEvidence(source,allowDraft=false){
  if(lang==="en")return "source-language";
  const hit=window.KhaemenesSovereignTranslate?.lookupLocal?.({from:"en",to:lang,text:source});
  if(hit?.verified===true&&hit.translation)return "locally-reviewed";
  const idx=CODES.indexOf(lang),row=MAP.get(source);
- if(EXPANDED_PHRASES[source]?.[lang]||(row&&idx<7&&row[idx])||(idx>=7&&EXTENDED[source]?.[idx-7])||TITLE_TRANSLATIONS[source]?.[lang]||REVIEWED_PUBLIC_COPY[source]?.[lang])return "curated-public-copy";
+ if(PAGE_PACK[source]?.[lang]||EXPANDED_PHRASES[source]?.[lang]||(row&&idx<7&&row[idx])||(idx>=7&&EXTENDED[source]?.[idx-7])||TITLE_TRANSLATIONS[source]?.[lang]||REVIEWED_PUBLIC_COPY[source]?.[lang])return "curated-public-copy";
  if(/^Open (.+)$/.test(source)&&EXPANDED_PHRASES.Open?.[lang]&&translate(source))return "composed-interface";
- if(hit?.translation)return "unreviewed-source-draft";
- if(cachedTranslation(source,lang))return "machine-or-browser-cache";
+ if(allowDraft&&cachedTranslation(source,lang))return "machine-or-browser-cache";
  return "untranslated";
 }
 function coverage(){
  const missing=new Set();let total=0,covered=0;
  const evidence={"source-language":0,"locally-reviewed":0,"curated-public-copy":0,"composed-interface":0,"unreviewed-source-draft":0,"machine-or-browser-cache":0,"untranslated":0};
- function count(source){const type=translationEvidence(source);total++;evidence[type]++;if(type==="untranslated")missing.add(source);else covered++;}
+ function count(source,eligible){const type=translationEvidence(source,eligible);total++;evidence[type]++;if(type==="untranslated"){if(eligible)missing.add(source)}else covered++;}
 
  const walk=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;
  while((n=walk.nextNode())){if(!n.parentElement||ignored(n.parentElement))continue;
   const source=normalize(original.get(n)===undefined?n.nodeValue:original.get(n));
   if(!shouldTranslateText(source))continue;
-  count(source);
+  count(source,eligiblePublicSource(n.parentElement,source));
  }
  for(const el of document.querySelectorAll("[placeholder],[aria-label],[title],[alt]")){
   if(ignored(el))continue;
@@ -101,13 +108,13 @@ function coverage(){
   for(const key of ["placeholder","aria-label","title","alt"]){
    const source=normalize(attrs[key]??el.getAttribute(key)??"");
    if(!shouldTranslateText(source))continue;
-   count(source);
+   count(source,eligiblePublicSource(el,source,key));
   }
  }
  if(shouldTranslateText(titleState.source)){
-  total++;if(lang==="en"||translate(titleState.source))covered++;else missing.add(titleState.source);
+  total++;if(lang==="en"||translate(titleState.source))covered++;
  }
- return {language:lang,total,translated:covered,missing:missing.size,evidence,coverageMeaning:"Source-string lookup categories; not independent human accuracy verification.",samples:[...missing].slice(0,20),untranslated:[...missing]};
+ return {language:lang,total,translated:covered,missing:missing.size,evidence,coverageMeaning:"Source-string lookup categories; missing list and samples contain only explicitly marked static public phrases, not private or dynamic content.",samples:[...missing].slice(0,20),untranslated:[...missing]};
 }
 function updateCoverage(){
  const c=coverage(),labels=CONTROL_LABELS[lang]||CONTROL_LABELS.en;
@@ -145,6 +152,8 @@ function addCoverageControl(wrap){
  audit.setAttribute("data-i18n-ignore","");
  audit.title="Export missing visible public page phrases as JSON";
  audit.addEventListener("click",exportTranslationAudit);
+ if(OFFLINE_ONLY){btn.title="Translate using an installed on-device browser model only";btn.textContent="On-device translation"}
+ if(CURATED_ONLY)btn.hidden=true;
  wrap.append(progress,btn,audit);
 }
 async function localTranslator(target){
@@ -175,37 +184,40 @@ async function onlineTranslate(src,target){
 }
 function updateProgress(msg){for(const el of document.querySelectorAll("[data-vnv-coverage]"))el.textContent=msg}
 async function completeMissingTranslations(){
- if(lang==="en"||translationBusy)return;
- const target=lang;translationBusy=true;translationStop=false;
+ if(lang==="en"||translationBusy||CURATED_ONLY)return;
+ const target=lang,generation=translationGeneration;translationBusy=true;translationStop=false;
  document.querySelectorAll(".vnv-translate-complete").forEach(b=>{b.disabled=true;b.textContent=(CONTROL_LABELS[lang]||CONTROL_LABELS.en)[2]});
  try{
-  const originals=new Set();const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let node;
+  const originals=new Map();const add=(text,el,key)=>{if(eligiblePublicSource(el,text,key)&&shouldTranslateText(text)&&!translate(text,true)){const items=originals.get(text)||[];items.push({el,key});originals.set(text,items)}};const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let node;
   while((node=walker.nextNode())){
    if(!node.parentElement||ignored(node.parentElement)||node.parentElement.closest("#adminGate,form,[data-private],[data-learner],[data-student],[data-account],[data-i18n-no-online]"))continue;
    const text=normalize(original.get(node)??node.nodeValue);
-   if(shouldTranslateText(text)&&!translate(text))originals.add(text);
+   add(text,node.parentElement,"text");
   }
   for(const el of document.querySelectorAll("[placeholder],[aria-label],[title],[alt]")){
    if(ignored(el)||el.closest("#adminGate,form,[data-private],[data-learner],[data-student],[data-account],[data-i18n-no-online]"))continue;
    const attrs=attributeBase.get(el)||{};
    for(const key of ["placeholder","aria-label","title","alt"]){
     const text=normalize(attrs[key]??el.getAttribute(key)??"");
-    if(shouldTranslateText(text)&&!translate(text))originals.add(text);
+    add(text,el,key);
    }
   }
-  if(shouldTranslateText(titleState.source)&&!translate(titleState.source))originals.add(titleState.source);
-  const remaining=[...originals];if(!remaining.length){updateCoverage();return}
+  const remaining=[...originals.keys()];if(!remaining.length){updateProgress("No eligible untranslated static public phrases on this page.");return}
   let machine=await localTranslator(target),useOnline=false;
   if(!machine){
+   if(OFFLINE_ONLY){updateProgress("This Academy Hall protects learner records: only built-in and on-device translations are available.");return}
    const approved=getConsent()==="yes"||requestOnlineConsent();
    if(!approved){updateProgress("Offline translations only · online translation declined");return}
    useOnline=true;
   }
   let done=0,failed=0;
   for(const text of remaining){
-   if(target!==lang||translationStop)break;
+   if(target!==lang||translationStop||generation!==translationGeneration)break;
+   const stillPublic=()=>originals.get(text).some(({el,key})=>eligiblePublicSource(el,text,key)&&normalize(key==="text"?el.textContent:el.getAttribute(key))===text);
+   if(!stillPublic())continue;
    try{
     const value=useOnline?await onlineTranslate(text,target):await machine.translate(text);
+    if(target!==lang||translationStop||generation!==translationGeneration||!stillPublic())break;
     if(value&&value.trim()&&normalize(value)!==text)cacheTranslation(text,target,value.trim());
     else failed++;
    }catch{failed++}
@@ -224,13 +236,14 @@ const params=new URLSearchParams(location.search);
 const urlLang=params.get(PARAM);
 let lang=CODES.includes(urlLang)?urlLang:(CODES.includes(readPref())?readPref():"en");
 if(urlLang&&CODES.includes(urlLang))storePref(lang);
-function translate(s){
+function translate(s,allowDraft=false){
  const source=normalize(s),idx=CODES.indexOf(lang);
  if(idx===0)return source;
  // Reuse the canonical sovereign Interlingual library. A genuinely reviewed
  // browser-local pair outranks public draft interface translations.
  const sovereign=window.KhaemenesSovereignTranslate?.lookupLocal?.({from:"en",to:lang,text:source});
  if(sovereign?.verified===true&&sovereign.translation)return sovereign.translation;
+ if(PAGE_PACK[source]?.[lang])return PAGE_PACK[source][lang];
  if(EXPANDED_PHRASES[source]?.[lang])return EXPANDED_PHRASES[source][lang];
  const row=MAP.get(source);
  if(row&&idx<7&&row[idx])return row[idx];
@@ -242,10 +255,10 @@ function translate(s){
   const match=source.match(/^Open (.+)$/);
   if(match&&EXPANDED_PHRASES.Open?.[lang])return EXPANDED_PHRASES.Open[lang]+" "+(translate(match[1])||match[1]);
  }
- return (sovereign?.translation||cachedTranslation(source,lang));
+ return allowDraft?cachedTranslation(source,lang):null;
 }
 function ignored(el){
- return !!(el&&el.closest("script,style,noscript,svg,math,code,pre,textarea,select,option,[contenteditable],#adminGate,[data-i18n-ignore],.world-ribbon,.phrase-main,.phrase-translation,.phrase-language"));
+ return !!(el&&el.closest("script,style,noscript,svg,math,code,pre,textarea,select,option,form,[lang]:not(html):not([lang=en]),[contenteditable],#adminGate,[data-private],[data-student],[data-learner],[data-i18n-ignore],[data-account],[data-i18n-no-online],[data-vnv-no-dictionary],[autocomplete],dialog,[role='dialog'],.world-ribbon,.phrase-main,.phrase-translation,.phrase-language"));
 }
 function textTranslate(n){
  const parent=n.parentElement;
@@ -253,7 +266,7 @@ function textTranslate(n){
  let base=original.get(n);
  if(base===undefined||n.nodeValue!==lastRendered.get(n)){base=n.nodeValue;original.set(n,base)}
  const phrase=normalize(base);if(!phrase)return;
- const replacement=translate(phrase);
+ const replacement=translate(phrase,eligiblePublicSource(parent,phrase));
  const value=replacement?base.replace(phrase,replacement):base;
  if(replacement&&lang!=="en"&&replacement!==phrase)rememberPagePair(phrase,replacement,parent);
  if(n.nodeValue!==value)n.nodeValue=value;
@@ -266,7 +279,7 @@ function attrsTranslate(el){
  for(const key of ["placeholder","aria-label","title","alt"]){
   const current=el.getAttribute(key);if(current===null)continue;
   if(!(key in base)||current!==recent[key])base[key]=current;
-  const replacement=translate(base[key]),next=replacement||base[key];
+  const replacement=translate(base[key],eligiblePublicSource(el,base[key],key)),next=replacement||base[key];
   if(current!==next)el.setAttribute(key,next);
   recent[key]=next;
  }
@@ -639,11 +652,12 @@ function updateLabel(){
  document.querySelectorAll('#vnv-language-switch label,#vnv-language-switch-drawer label').forEach(lab=>lab.textContent=META[lang][1]+":");
  for(const name of ["vnv-language-select","vnv-language-select-drawer"]){const sel=document.getElementById(name);if(sel)sel.value=lang;}
  const control=CONTROL_LABELS[lang]||CONTROL_LABELS.en;
- document.querySelectorAll(".vnv-translate-complete").forEach(b=>{if(!translationBusy)b.textContent=control[0]});
+ document.querySelectorAll(".vnv-translate-complete").forEach(b=>{if(!translationBusy)b.textContent=OFFLINE_ONLY?"On-device translation":control[0]});
  document.querySelectorAll(".vnv-translation-audit").forEach(b=>b.textContent=control[1]);
 }
 async function completeWithInstalledModel(selected,interactive=false){
- if(selected==="en"||!coverage().missing)return;
+ if(selected==="en"||!coverage().missing||CURATED_ONLY)return;
+ const generation=translationGeneration;
  let available=false;
  try{
   if(window.Translator?.availability){
@@ -651,14 +665,15 @@ async function completeWithInstalledModel(selected,interactive=false){
    available=state==="available";
   }
  }catch{}
- if(lang!==selected)return;
+ if(lang!==selected||generation!==translationGeneration)return;
  if(available){completeMissingTranslations();return}
+ if(OFFLINE_ONLY)return;
  if(getConsent()==="yes"){completeMissingTranslations();return}
  if(interactive&&getConsent()!=="no"&&requestOnlineConsent()){completeMissingTranslations()}
 }
 function setLanguage(next,interactive=false){
  if(!CODES.includes(next))return;
- lang=next;storePref(lang);
+ translationGeneration++;lang=next;storePref(lang);
  document.documentElement.lang=lang;
  document.documentElement.dir=lang==="ar"?"rtl":"ltr";
  translationStop=true;
@@ -685,6 +700,7 @@ document.addEventListener("click",event=>{
  link.href=url.href;
 },true);
 function init(){
+ capturePublicSources();
  makeSelector();
  setLanguage(lang);
  const highCourse=/\/Khaemenes_High\.github\.io\/courses\//i.test(location.pathname);
@@ -713,5 +729,5 @@ function init(){
  observer.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:["placeholder","aria-label","title","alt"]});
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
-window.VNVLanguage=Object.freeze({getLanguage:()=>lang,setLanguage,availableLanguages:()=>CODES.slice(),coverage,refresh:()=>{translateTree(document.body);translatePageTitle();updateCoverage()},translateRemaining:completeMissingTranslations,exportAudit:exportTranslationAudit});
+window.VNVLanguage=Object.freeze({release:RELEASE,getLanguage:()=>lang,setLanguage,availableLanguages:()=>CODES.slice(),coverage,refresh:()=>{translateTree(document.body);translatePageTitle();updateCoverage()},translateRemaining:completeMissingTranslations,exportAudit:exportTranslationAudit});
 })();
