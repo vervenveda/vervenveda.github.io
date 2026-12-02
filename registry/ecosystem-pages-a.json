@@ -1,6 +1,6 @@
 {
   "version": 4,
-  "generatedAt": "2026-12-01T03:11:22Z",
+  "generatedAt": "2026-12-02T03:35:30Z",
   "policy": "Automatically synchronized public HTML from approved Verve N Veda repositories; private/admin/backups/STOS/diagnostic/offline/helper/legacy surfaces excluded. New repositories require explicit ecosystem approval.",
   "part": "a",
   "pages": [
@@ -28669,14 +28669,6 @@
       "source": "Khaemenes Academy High School"
     },
     {
-      "title": "Index2",
-      "url": "https://vervenveda.github.io/Khaemenes_High.github.io/courses/mathematics/algebra-1/index2.html",
-      "repo": "Khaemenes_High.github.io",
-      "path": "courses/mathematics/algebra-1/index2.html",
-      "category": "education",
-      "source": "Khaemenes Academy High School"
-    },
-    {
       "title": "Resource Studio",
       "url": "https://vervenveda.github.io/Khaemenes_High.github.io/courses/mathematics/algebra-1/instructional-repair-pack/resource-studio/",
       "repo": "Khaemenes_High.github.io",
@@ -28913,6 +28905,54 @@
       "url": "https://vervenveda.github.io/Khaemenes_High.github.io/courses/mathematics/algebra-1/units/unit-01/",
       "repo": "Khaemenes_High.github.io",
       "path": "courses/mathematics/algebra-1/units/unit-01/index.html",
+      "category": "education",
+      "source": "Khaemenes Academy High School"
+    },
+    {
+      "title": "Lesson 01 Blueprint",
+      "url": "https://vervenveda.github.io/Khaemenes_High.github.io/courses/mathematics/algebra-1/units/unit-01/inspection/lesson-01-blueprint.html",
+      "repo": "Khaemenes_High.github.io",
+      "path": "courses/mathematics/algebra-1/units/unit-01/inspection/lesson-01-blueprint.html",
+      "category": "education",
+      "source": "Khaemenes Academy High School"
+    },
+    {
+      "title": "Lesson 02 Blueprint",
+      "url": "https://vervenveda.github.io/Khaemenes_High.github.io/courses/mathematics/algebra-1/units/unit-01/inspection/lesson-02-blueprint.html",
+      "repo": "Khaemenes_High.github.io",
+      "path": "courses/mathematics/algebra-1/units/unit-01/inspection/lesson-02-blueprint.html",
+      "category": "education",
+      "source": "Khaemenes Academy High School"
+    },
+    {
+      "title": "Lesson 03 Blueprint",
+      "url": "https://vervenveda.github.io/Khaemenes_High.github.io/courses/mathematics/algebra-1/units/unit-01/inspection/lesson-03-blueprint.html",
+      "repo": "Khaemenes_High.github.io",
+      "path": "courses/mathematics/algebra-1/units/unit-01/inspection/lesson-03-blueprint.html",
+      "category": "education",
+      "source": "Khaemenes Academy High School"
+    },
+    {
+      "title": "Lesson 04 Blueprint",
+      "url": "https://vervenveda.github.io/Khaemenes_High.github.io/courses/mathematics/algebra-1/units/unit-01/inspection/lesson-04-blueprint.html",
+      "repo": "Khaemenes_High.github.io",
+      "path": "courses/mathematics/algebra-1/units/unit-01/inspection/lesson-04-blueprint.html",
+      "category": "education",
+      "source": "Khaemenes Academy High School"
+    },
+    {
+      "title": "Lesson 05 Blueprint",
+      "url": "https://vervenveda.github.io/Khaemenes_High.github.io/courses/mathematics/algebra-1/units/unit-01/inspection/lesson-05-blueprint.html",
+      "repo": "Khaemenes_High.github.io",
+      "path": "courses/mathematics/algebra-1/units/unit-01/inspection/lesson-05-blueprint.html",
+      "category": "education",
+      "source": "Khaemenes Academy High School"
+    },
+    {
+      "title": "Lesson 06 Blueprint",
+      "url": "https://vervenveda.github.io/Khaemenes_High.github.io/courses/mathematics/algebra-1/units/unit-01/inspection/lesson-06-blueprint.html",
+      "repo": "Khaemenes_High.github.io",
+      "path": "courses/mathematics/algebra-1/units/unit-01/inspection/lesson-06-blueprint.html",
       "category": "education",
       "source": "Khaemenes Academy High School"
     },
@@ -30665,14 +30705,6 @@
       "url": "https://vervenveda.github.io/Khaemenes_High.github.io/courses/mathematics/algebra-2/",
       "repo": "Khaemenes_High.github.io",
       "path": "courses/mathematics/algebra-2/index.html",
-      "category": "education",
-      "source": "Khaemenes Academy High School"
-    },
-    {
-      "title": "Index2",
-      "url": "https://vervenveda.github.io/Khaemenes_High.github.io/courses/mathematics/algebra-2/index2.html",
-      "repo": "Khaemenes_High.github.io",
-      "path": "courses/mathematics/algebra-2/index2.html",
       "category": "education",
       "source": "Khaemenes Academy High School"
     },
@@ -33269,14 +33301,6 @@
       "source": "Khaemenes Academy High School"
     },
     {
-      "title": "Index2",
-      "url": "https://vervenveda.github.io/Khaemenes_High.github.io/courses/mathematics/geometry/index2.html",
-      "repo": "Khaemenes_High.github.io",
-      "path": "courses/mathematics/geometry/index2.html",
-      "category": "education",
-      "source": "Khaemenes Academy High School"
-    },
-    {
       "title": "Course Completion Certificate",
       "url": "https://vervenveda.github.io/Khaemenes_High.github.io/courses/mathematics/geometry/records/course-completion-certificate.html",
       "repo": "Khaemenes_High.github.io",
@@ -34977,14 +35001,6 @@
       "url": "https://vervenveda.github.io/Khaemenes_High.github.io/courses/mathematics/pre-algebra/units/unit-00/",
       "repo": "Khaemenes_High.github.io",
       "path": "courses/mathematics/pre-algebra/units/unit-00/index.html",
-      "category": "education",
-      "source": "Khaemenes Academy High School"
-    },
-    {
-      "title": "Index2",
-      "url": "https://vervenveda.github.io/Khaemenes_High.github.io/courses/mathematics/pre-algebra/units/unit-00/index2.html",
-      "repo": "Khaemenes_High.github.io",
-      "path": "courses/mathematics/pre-algebra/units/unit-00/index2.html",
       "category": "education",
       "source": "Khaemenes Academy High School"
     },
@@ -48881,14 +48897,6 @@
       "url": "https://vervenveda.github.io/Khaemenes_High.github.io/courses/social-studies/grade-10/week-35/student-packet.html",
       "repo": "Khaemenes_High.github.io",
       "path": "courses/social-studies/grade-10/week-35/student-packet.html",
-      "category": "education",
-      "source": "Khaemenes Academy High School"
-    },
-    {
-      "title": "Teacher Guide",
-      "url": "https://vervenveda.github.io/Khaemenes_High.github.io/courses/social-studies/grade-10/week-35/teacher-guide.html",
-      "repo": "Khaemenes_High.github.io",
-      "path": "courses/social-studies/grade-10/week-35/teacher-guide.html",
       "category": "education",
       "source": "Khaemenes Academy High School"
     }
