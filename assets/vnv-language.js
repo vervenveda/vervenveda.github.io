@@ -5,7 +5,7 @@
  * Content remains English when no verified translation is available. */
 (()=>{"use strict";
 if(window.VNVLanguage)return;
-const RELEASE="20261202-universal-rc3";
+const RELEASE="20261202-universal-rc4";
 const CODES=["en","es","fr","ar","zh","de","ru","pt","hi","ja","ko","it","bn"];
 // Optional repo/page-specific audited language pack. No learner records or runtime data included.
 const PAGE_PACK=window.VNV_I18N_PAGE_PACK||{};
@@ -30,6 +30,8 @@ let coverageScheduled=false;
 const SESSION_TRANSLATION_KEY="vnv_public_translation_consent_v1";
 let translationsCache=Object.create(null);
 const draftProviders=new Map();
+const providerMetrics={browserAttempts:0,browserSuccess:0,myMemoryRequests:0,myMemorySuccess:0,failedPhrases:0};
+const importedPublicPairs=new Map();
 let translationBusy=false,translationStop=false,translationGeneration=0;
 const publicSources=new WeakMap();
 const PAGE_PRIVATE_SELECTOR="form,[contenteditable],[data-private],[data-learner],[data-student],[data-account],[data-i18n-no-online],#adminGate,[autocomplete],dialog,[role='dialog'],[data-vnv-no-dictionary]";
@@ -146,6 +148,39 @@ function retainedPublicDraft(source){
   return row.translation;
  }catch{return null}
 }
+function portableCandidate(row){
+ if(!row||row.from!=="en"||!CODES.includes(row.to)||row.to==="en"||row.status!=="unreviewed-page-translation"||row.sourceType!=="public-rendered-text"||row.conflict||row.alternatives?.length)return false;
+ if(!["mymemory","browser-translator","curated-public-copy","locally-reviewed","unreviewed-source-draft","composed-interface"].includes(row.provider))return false;
+ return [row.source,row.translation].every(v=>typeof v==="string"&&v.length>=2&&v.length<=4000&&v===normalize(v)&&!sensitiveCandidate(v)&&!/[\u0000-\u001f\u007f]/.test(v))&&row.source!==row.translation;
+}
+function publicVocabularyPack(){
+ const entries=[];
+ try{
+  const rows=JSON.parse(localStorage.getItem(PAGE_PAIRS_KEY)||"{}");
+  for(const row of Object.values(rows)){if(portableCandidate(row))entries.push({from:"en",to:row.to,source:row.source,translation:row.translation,provider:row.provider,status:"unreviewed-page-translation",sourceType:"public-rendered-text"});}
+ }catch{}
+ return {schema:"vnv-public-phrase-pack-v1",release:RELEASE,reviewStatus:"unreviewed",entries};
+}
+function importPublicVocabularyPack(pack){
+ if(!pack||pack.schema!=="vnv-public-phrase-pack-v1"||pack.reviewStatus!=="unreviewed"||!Array.isArray(pack.entries)||pack.entries.length>900||pack.entries.some(row=>!portableCandidate(row)))return {ok:false,reason:"Invalid or oversized public phrase pack"};
+ const next=new Map(importedPublicPairs);
+ for(const row of pack.entries){
+  const key=cacheKey(row.source,row.to),old=next.get(key);
+  if(old===null)continue;
+  if(old&&old!==row.translation)next.set(key,null);
+  else next.set(key,row.translation);
+ }
+ if(next.size>900)return {ok:false,reason:"Session pack capacity exceeded"};
+ importedPublicPairs.clear();for(const [k,v] of next)importedPublicPairs.set(k,v);
+ translateTree(document.body);translatePageTitle();updateCoverage();
+ return {ok:true,entries:next.size,conflicts:[...next.values()].filter(v=>v===null).length,persistent:false};
+}
+function importedPublicDraft(source){
+ const key=cacheKey(source,lang),value=importedPublicPairs.get(key);
+ if(typeof value!=="string")return null;
+ try{const row=JSON.parse(localStorage.getItem(PAGE_PAIRS_KEY)||"{}")?.[lang+"|"+source];if(row&&(row.conflict||row.alternatives?.length||row.translation!==value))return null}catch{return null}
+ return value;
+}
 function translationEvidence(source,allowDraft=false){
  if(lang==="en")return "source-language";
  const hit=window.KhaemenesSovereignTranslate?.lookupLocal?.({from:"en",to:lang,text:source});
@@ -155,12 +190,14 @@ function translationEvidence(source,allowDraft=false){
  if(/^Open (.+)$/.test(source)&&EXPANDED_PHRASES.Open?.[lang]&&translate(source))return "composed-interface";
  if(allowDraft&&!CURATED_ONLY&&sourceDictionaryDraft(source,hit))return "unreviewed-source-draft";
  if(allowDraft&&!CURATED_ONLY&&(retainedPublicDraft(source)||cachedTranslation(source,lang)))return "machine-or-browser-cache";
+ if(allowDraft&&!CURATED_ONLY&&importedPublicDraft(source))return "unreviewed-source-draft";
  return "untranslated";
 }
 function coverage(){
+ const eligibleEvidence=Object.create(null);let eligibleTotal=0;
  const missing=new Set();let total=0,covered=0;
  const evidence={"source-language":0,"locally-reviewed":0,"curated-public-copy":0,"composed-interface":0,"unreviewed-source-draft":0,"machine-or-browser-cache":0,"untranslated":0};
- function count(source,eligible){const type=translationEvidence(source,eligible);total++;evidence[type]++;if(type==="untranslated"){if(eligible)missing.add(source)}else covered++;}
+ function count(source,eligible){const type=translationEvidence(source,eligible);if(eligible){eligibleTotal++;eligibleEvidence[type]=(eligibleEvidence[type]||0)+1;}total++;evidence[type]++;if(type==="untranslated"){if(eligible)missing.add(source)}else covered++;}
 
  const walk=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;
  while((n=walk.nextNode())){if(!n.parentElement||ignored(n.parentElement))continue;
@@ -178,9 +215,9 @@ function coverage(){
   }
  }
  if(shouldTranslateText(titleState.source)){
-  total++;if(lang==="en"||translate(titleState.source))covered++;
+  count(titleState.source,false);
  }
- return {language:lang,total,translated:covered,missing:missing.size,evidence,coverageMeaning:"Source-string lookup categories; missing list and samples contain only explicitly marked static public phrases, not private or dynamic content.",samples:[...missing].slice(0,20),untranslated:[...missing]};
+ return {language:lang,total,translated:covered,missing:missing.size,evidence,eligibleTotal,eligibleEvidence,coverageMeaning:"Source-string lookup categories; missing list and samples contain only explicitly marked static public phrases, not private or dynamic content.",samples:[...missing].slice(0,20),untranslated:[...missing]};
 }
 function updateCoverage(){
  const c=coverage(),labels=CONTROL_LABELS[lang]||CONTROL_LABELS.en;
@@ -201,8 +238,12 @@ function scheduleCoverage(){
  coverageScheduled=true;
  requestAnimationFrame(()=>{coverageScheduled=false;updateCoverage()});
 }
+function independenceMetrics(){
+ const c=coverage(),e=c.eligibleEvidence,local=(e["locally-reviewed"]||0)+(e["curated-public-copy"]||0)+(e["composed-interface"]||0)+(e["unreviewed-source-draft"]||0);
+ return {release:RELEASE,language:lang,eligibleOccurrences:c.eligibleTotal,eligibleEvidence:{...e},localResourceOccurrences:local,cachedDraftOccurrences:e["machine-or-browser-cache"]||0,untranslatedOccurrences:e.untranslated||0,localResourcePercent:lang==="en"||!c.eligibleTotal?null:Math.round(100*local/c.eligibleTotal),providerSession:{...providerMetrics},scope:"Current document static eligible occurrences and current-session provider activity; not ecosystem-wide or translation accuracy"};
+}
 function exportTranslationAudit(){
- const report={version:1,page:location.pathname,language:lang,generatedAt:new Date().toISOString(),...coverage()};
+ const report={version:1,page:location.pathname,language:lang,generatedAt:new Date().toISOString(),...coverage(),independence:independenceMetrics(),vocabularyCapture:vocabularyCaptureStatus()};
  const blob=new Blob([JSON.stringify(report,null,2)],{type:"application/json"});
  const url=URL.createObjectURL(blob),a=document.createElement("a");
  a.download="translation-coverage-"+lang+".json";a.href=url;
@@ -239,6 +280,7 @@ async function onlineTranslate(src,target){
   for(const piece of pieces)parts.push(await onlineTranslate(piece,target));
   return parts.join(" ");
  }
+ providerMetrics.myMemoryRequests++;
  const query=new URL("https://api.mymemory.translated.net/get");
  query.searchParams.set("q",src);query.searchParams.set("langpair","en|"+target);
  const response=await fetch(query.href,{method:"GET",credentials:"omit",referrerPolicy:"no-referrer",cache:"no-store"});
@@ -282,11 +324,12 @@ async function completeMissingTranslations(){
    const stillPublic=()=>originals.get(text).some(({el,key})=>eligiblePublicSource(el,text,key)&&normalize(key==="text"?el.textContent:el.getAttribute(key))===text);
    if(!stillPublic())continue;
    try{
+    if(!useOnline)providerMetrics.browserAttempts++;
     const value=useOnline?await onlineTranslate(text,target):await machine.translate(text);
     if(target!==lang||translationStop||generation!==translationGeneration||!stillPublic())break;
-    if(value&&value.trim()&&normalize(value)!==text)cacheTranslation(text,target,value.trim(),useOnline?"mymemory":"browser-translator");
-    else failed++;
-   }catch{failed++}
+    if(value&&value.trim()&&normalize(value)!==text){cacheTranslation(text,target,value.trim(),useOnline?"mymemory":"browser-translator");if(useOnline)providerMetrics.myMemorySuccess++;else providerMetrics.browserSuccess++;}
+    else{failed++;providerMetrics.failedPhrases++;}
+   }catch{failed++;providerMetrics.failedPhrases++;}
    done++;if(done%3===0||done===remaining.length){translateTree(document.body);updateProgress(`${done}/${remaining.length} checked · ${failed} unavailable`)}
    if(useOnline)await new Promise(r=>setTimeout(r,260));
   }
@@ -322,7 +365,7 @@ function translate(s,allowDraft=false){
   if(match&&EXPANDED_PHRASES.Open?.[lang])return EXPANDED_PHRASES.Open[lang]+" "+(translate(match[1])||match[1]);
  }
  if(!allowDraft||CURATED_ONLY)return null;
- return sourceDictionaryDraft(source,sovereign)||retainedPublicDraft(source)||cachedTranslation(source,lang)||null;
+ return sourceDictionaryDraft(source,sovereign)||retainedPublicDraft(source)||cachedTranslation(source,lang)||importedPublicDraft(source)||null;
 }
 function ignored(el){
  return !!(el&&el.closest("script,style,noscript,svg,math,code,pre,textarea,select,option,form,[lang]:not(html):not([lang=en]),[contenteditable],#adminGate,[data-private],[data-student],[data-learner],[data-i18n-ignore],[data-account],[data-i18n-no-online],[data-vnv-no-dictionary],[autocomplete],dialog,[role='dialog'],.world-ribbon,.phrase-main,.phrase-translation,.phrase-language"));
@@ -797,5 +840,5 @@ function init(){
  observer.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:["placeholder","aria-label","title","alt"]});
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
-window.VNVLanguage=Object.freeze({release:RELEASE,getLanguage:()=>lang,setLanguage,availableLanguages:()=>CODES.slice(),coverage,refresh:()=>{translateTree(document.body);translatePageTitle();updateCoverage()},translateRemaining:completeMissingTranslations,exportAudit:exportTranslationAudit,vocabularyCaptureStatus});
+window.VNVLanguage=Object.freeze({release:RELEASE,getLanguage:()=>lang,setLanguage,availableLanguages:()=>CODES.slice(),coverage,refresh:()=>{translateTree(document.body);translatePageTitle();updateCoverage()},translateRemaining:completeMissingTranslations,exportAudit:exportTranslationAudit,vocabularyCaptureStatus,independenceMetrics,publicVocabularyPack,importPublicVocabularyPack});
 })();
