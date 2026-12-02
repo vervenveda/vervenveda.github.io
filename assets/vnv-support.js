@@ -6,6 +6,9 @@
   const SUPPORT_ID = "vnv-global-support";
 
   if(
+    !document.getElementById("vnvHeaderAutoPopulate") &&
+    !document.querySelector(".vnv-header-menu-button, [data-vnv-language-slot]") &&
+    !document.querySelector('script[src*="vnv-header-autopopulate.js"]') &&
     !document.getElementById("vnvEcosystemMenuButton") &&
     !document.getElementById("menuOverlay") &&
     !document.querySelector('script[data-vnv-ecosystem-menu],script[src*="vnv-ecosystem-menu.js"]')
@@ -43,17 +46,19 @@
     /\b(preschool|crech[eè]|kinder garden|kindergarten|kids?|children|childrens|youth|young readers?|young newsroom)\b/i.test(title);
 
   const style = document.createElement("style");
+  style.id = "vnv-global-support-style";
   style.textContent = `
-    #${SUPPORT_ID}{box-sizing:border-box;width:min(calc(100% - 24px),1100px);margin:24px auto;padding:24px 18px;border:1px solid #d8b66b;border-radius:7px;background:#292827;color:#f8f0df;text-align:center;font:400 16px/1.65 Nunito,"Brandon Grotesque",Arial,sans-serif}
-    #${SUPPORT_ID} .vnv-support-kicker{font:400 16px/1.4 Cinzel,Georgia,serif;color:#d8b66b;margin:0 auto 8px}
-    #${SUPPORT_ID} h2{font:400 24px/1.25 Cinzel,Georgia,serif;color:#f8f0df;margin:8px auto 12px}
-    #${SUPPORT_ID} p,#${SUPPORT_ID} small{display:block;max-width:800px;margin:9px auto;color:#f8f0df;font:400 16px/1.65 Nunito,"Brandon Grotesque",Arial,sans-serif}
-    #${SUPPORT_ID} .vnv-support-button{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:44px;margin:10px auto;padding:10px 20px;border:1px solid #f8f0df;border-radius:7px;background:#f8f0df;color:#292827;text-decoration:none;font:400 16px/1.4 Nunito,Arial,sans-serif}
-    #${SUPPORT_ID} .vnv-support-button:hover{background:#d8b66b;color:#292827}
-    #${SUPPORT_ID} .vnv-support-button:focus-visible{outline:3px solid #d8b66b;outline-offset:4px}
-    #${SUPPORT_ID} .vnv-support-gratitude{color:#d8b66b}
-    @media print{#${SUPPORT_ID}{display:none!important}}
-    @media(max-width:600px){#${SUPPORT_ID}{padding:20px 14px}}
+    /* Explicit component colors protect the disclosure from inherited page themes. */
+    html:root:root body section#${SUPPORT_ID}{box-sizing:border-box!important;width:min(calc(100% - 24px),1100px);margin:24px auto;padding:24px 18px;border:1px solid #cdbf9f!important;border-radius:7px!important;background:#f4f0e7!important;background-image:none!important;color:#202724!important;-webkit-text-fill-color:#202724!important;text-align:center!important;font:400 16px/1.65 Nunito,"Brandon Grotesque",Arial,sans-serif!important}
+    html:root:root body section#${SUPPORT_ID} :is(p,small,h2){color:#202724!important;-webkit-text-fill-color:#202724!important;opacity:1!important;background:transparent!important;text-shadow:none!important;text-align:center!important}
+    html:root:root body section#${SUPPORT_ID} :is(p,small){display:block!important;max-width:800px;margin:9px auto;font:400 16px/1.65 Nunito,"Brandon Grotesque",Arial,sans-serif!important}
+    html:root:root body section#${SUPPORT_ID} .vnv-support-kicker{font:400 16px/1.4 Cinzel,Georgia,serif!important;margin:0 auto 8px}
+    html:root:root body section#${SUPPORT_ID} h2{font:400 24px/1.25 Cinzel,Georgia,serif!important;margin:8px auto 12px}
+    html:root:root body section#${SUPPORT_ID} a.vnv-support-button{display:inline-flex!important;align-items:center;justify-content:center;box-sizing:border-box;min-height:44px!important;margin:10px auto;padding:8px 20px!important;border:1px solid #243038!important;border-radius:7px!important;background:#243038!important;background-image:none!important;color:#fff8e9!important;-webkit-text-fill-color:#fff8e9!important;text-decoration:none!important;font:400 16px/1.4 Nunito,Arial,sans-serif!important;opacity:1!important}
+    html:root:root body section#${SUPPORT_ID} a.vnv-support-button:hover{background:#35434a!important;color:#fff8e9!important;-webkit-text-fill-color:#fff8e9!important}
+    html:root:root body section#${SUPPORT_ID} a.vnv-support-button:focus-visible{outline:3px solid #76592e!important;outline-offset:4px}
+    @media print{html:root:root body section#${SUPPORT_ID}{display:none!important}}
+    @media(max-width:600px){html:root:root body section#${SUPPORT_ID}{padding:20px 14px}}
   `;
   document.head.appendChild(style);
 
