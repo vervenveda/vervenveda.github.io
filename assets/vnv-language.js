@@ -5,7 +5,7 @@
  * Content remains English when no verified translation is available. */
 (()=>{"use strict";
 if(window.VNVLanguage)return;
-const RELEASE="20261202-universal-rc4";
+const RELEASE="20261202-universal-rc5";
 const CODES=["en","es","fr","ar","zh","de","ru","pt","hi","ja","ko","it","bn"];
 // Optional repo/page-specific audited language pack. No learner records or runtime data included.
 const PAGE_PACK=window.VNV_I18N_PAGE_PACK||{};
@@ -86,6 +86,7 @@ function rememberPagePair(source,translated,element,field="text"){
  if(!seen){seen=new Set();candidateSeen.set(element,seen)}
  if(seen.has(signature))return;
  seen.add(signature);
+ if(importedPublicDraft(a)===b&&!retainedPublicDraft(a)){candidateStats.withheld++;return} // session imports must not silently persist
  const category=lexicalCategory(a),evidence=translationEvidence(a,true);
  const provider=evidence==="machine-or-browser-cache"?(retainedPublicDraft(a)===b?"retained-public-draft":draftProviders.get(cacheKey(a,lang))||"machine-unspecified"):evidence;
  const domain=candidateDomain(element),page=location.pathname.slice(0,220);
@@ -225,12 +226,14 @@ function updateCoverage(){
   // Show provenance rather than suggesting every available phrase is independently verified.
   const e=c.evidence;
   const drafts=e["unreviewed-source-draft"]+e["machine-or-browser-cache"];
-  el.textContent=lang==="en"?labels[3]:
+  const message=lang==="en"?labels[3]:
    `${Math.round(100*c.translated/Math.max(c.total,1))}% available · ${e["locally-reviewed"]} reviewed · ${e["curated-public-copy"]} curated · ${drafts} drafts · ${e.untranslated} untranslated`;
-  el.title="Source-string matches, not a human accuracy score. Composed interface: "+e["composed-interface"]+
+  if(el.textContent!==message)el.textContent=message;
+  const hint="Source-string matches, not a human accuracy score. Composed interface: "+e["composed-interface"]+
    "; unreviewed source: "+e["unreviewed-source-draft"]+"; machine/browser cache: "+e["machine-or-browser-cache"]+
    "; original language: "+e["source-language"]+". Export Translation audit for full details.";
-  el.lang="en";el.dir="ltr";
+  if(el.title!==hint)el.title=hint;
+  if(el.lang!=="en")el.lang="en";if(el.dir!=="ltr")el.dir="ltr";
  }
 }
 function scheduleCoverage(){
@@ -249,6 +252,20 @@ function exportTranslationAudit(){
  a.download="translation-coverage-"+lang+".json";a.href=url;
  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
+function openVocabularyPackControls(){
+ if(document.getElementById("vnv-public-pack-dialog"))return;
+ const dialog=document.createElement("dialog");dialog.id="vnv-public-pack-dialog";dialog.setAttribute("data-i18n-ignore","");dialog.setAttribute("aria-label","Public vocabulary packs");
+ dialog.style.cssText="max-width:min(440px,90vw);padding:20px;border:1px solid #928674;border-radius:7px;background:#fff8e9;color:#252b2b;font:16px/1.5 system-ui";
+ const heading=document.createElement("h2");heading.textContent="Public vocabulary packs";heading.style.cssText="font-size:20px;margin:0 0 10px";
+ const note=document.createElement("p");note.textContent="Export eligible public draft pairs, or import a pack for this session only. Imported pairs are not approved or automatically stored.";
+ const status=document.createElement("p");status.setAttribute("role","status");
+ const button=(label,action)=>{const b=document.createElement("button");b.type="button";b.textContent=label;b.style.cssText="background:#252b2b;color:#fff8e9;border:0;border-radius:7px;padding:8px 12px;margin:4px;font:inherit";b.addEventListener("click",action);return b};
+ const input=document.createElement("input");input.type="file";input.accept=".json,application/json";input.setAttribute("aria-label","Import public vocabulary JSON");
+ input.addEventListener("change",async()=>{try{const file=input.files?.[0];if(!file)return;if(file.size>8*1024*1024)throw Error("Pack exceeds 8 MiB");const result=importPublicVocabularyPack(JSON.parse(await file.text()));status.textContent=result.ok?result.entries+" session entries · "+result.conflicts+" withheld conflicts":result.reason;}catch{status.textContent="Invalid or unreadable vocabulary pack."}finally{input.value=""}});
+ const download=button("Export pack",()=>{const pack=publicVocabularyPack();const blob=new Blob([JSON.stringify(pack,null,2)],{type:"application/json"});const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="vnv-public-phrase-pack.json";dialog.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);status.textContent=pack.entries.length+" draft pairs exported."});
+ const close=button("Close",()=>dialog.close());
+ dialog.append(heading,note,download,input,status,close);document.body.append(dialog);dialog.addEventListener("close",()=>dialog.remove(),{once:true});dialog.showModal();
+}
 function addCoverageControl(wrap){
  const progress=document.createElement("span");progress.dataset.vnvCoverage="1";progress.setAttribute("role","status");progress.setAttribute("data-i18n-ignore","");progress.style.cssText="font-size:11px;line-height:1.4;color:#544f42;white-space:normal;max-width:165px";
  const btn=document.createElement("button");btn.type="button";btn.textContent=(CONTROL_LABELS[lang]||CONTROL_LABELS.en)[0];btn.className="vnv-translate-complete";
@@ -261,7 +278,8 @@ function addCoverageControl(wrap){
  audit.addEventListener("click",exportTranslationAudit);
  if(OFFLINE_ONLY){btn.title="Translate using an installed on-device browser model only";btn.textContent="On-device translation"}
  if(CURATED_ONLY)btn.hidden=true;
- wrap.append(progress,btn,audit);
+ const packs=document.createElement("button");packs.type="button";packs.className="vnv-translation-audit vnv-pack-control";packs.textContent="Packs";packs.setAttribute("data-i18n-ignore","");packs.setAttribute("aria-label","Public vocabulary packs");packs.addEventListener("click",openVocabularyPackControls);
+ wrap.append(progress,btn,audit,packs);
 }
 async function localTranslator(target){
  const api=window.Translator;
@@ -277,7 +295,7 @@ async function onlineTranslate(src,target){
    if((part+" "+word).length>380&&part){pieces.push(part);part=word}else part+=(part?" ":"")+word;
   }
   if(part)pieces.push(part);
-  for(const piece of pieces)parts.push(await onlineTranslate(piece,target));
+  for(const piece of pieces){if(piece.length>410)throw Error("Public phrase contains an oversized token");parts.push(await onlineTranslate(piece,target));}
   return parts.join(" ");
  }
  providerMetrics.myMemoryRequests++;
@@ -322,7 +340,7 @@ async function completeMissingTranslations(){
   for(const text of remaining){
    if(target!==lang||translationStop||generation!==translationGeneration)break;
    const stillPublic=()=>originals.get(text).some(({el,key})=>eligiblePublicSource(el,text,key)&&normalize(key==="text"?el.textContent:el.getAttribute(key))===text);
-   if(!stillPublic())continue;
+   if(!stillPublic()||translate(text,true))continue;
    try{
     if(!useOnline)providerMetrics.browserAttempts++;
     const value=useOnline?await onlineTranslate(text,target):await machine.translate(text);
@@ -377,7 +395,7 @@ function textTranslate(n){
  if(base===undefined||n.nodeValue!==lastRendered.get(n)){base=n.nodeValue;original.set(n,base)}
  const phrase=normalize(base);if(!phrase)return;
  const replacement=translate(phrase,eligiblePublicSource(parent,phrase));
- const value=replacement?base.replace(phrase,replacement):base;
+ const value=lang==="en"||!replacement?base:base.match(/^\s*/)[0]+replacement+base.match(/\s*$/)[0];
  if(replacement&&lang!=="en"&&replacement!==phrase)rememberPagePair(phrase,replacement,parent);
  if(n.nodeValue!==value)n.nodeValue=value;
  lastRendered.set(n,value);
@@ -744,7 +762,9 @@ function makeSelector(){
    mirrorSelect.addEventListener("change",()=>setLanguage(mirrorSelect.value,true));
    const mirrorButton=mirror.querySelector(".vnv-translate-complete");
    if(mirrorButton)mirrorButton.addEventListener("click",completeMissingTranslations);
-   const auditButton=mirror.querySelector(".vnv-translation-audit");
+   const auditButton=mirror.querySelector(".vnv-translation-audit:not(.vnv-pack-control)");
+   const packButton=mirror.querySelector(".vnv-pack-control");
+   if(packButton)packButton.addEventListener("click",openVocabularyPackControls);
    if(auditButton)auditButton.addEventListener("click",exportTranslationAudit);
   }
  }else if(document.querySelector(".header-main-inner")){
@@ -827,6 +847,8 @@ function init(){
  const observer=new MutationObserver(records=>{
   let changed=false;
   for(const record of records){
+   const host=record.target.nodeType===Node.TEXT_NODE?record.target.parentElement:record.target;
+   if(host?.closest?.("[data-i18n-ignore]"))continue;
    if(record.type==="childList"){
     for(const node of record.addedNodes){translateTree(node);changed=true}
    }else if(record.type==="characterData"){
