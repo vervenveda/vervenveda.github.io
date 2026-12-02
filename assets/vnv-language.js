@@ -5,7 +5,7 @@
  * Content remains English when no verified translation is available. */
 (()=>{"use strict";
 if(window.VNVLanguage)return;
-const RELEASE="20261202-universal-rc1";
+const RELEASE="20261202-universal-rc2";
 const CODES=["en","es","fr","ar","zh","de","ru","pt","hi","ja","ko","it","bn"];
 // Optional repo/page-specific audited language pack. No learner records or runtime data included.
 const PAGE_PACK=window.VNV_I18N_PAGE_PACK||{};
@@ -29,6 +29,7 @@ let coverageScheduled=false;
 // Historical draft storage is left untouched, but no longer read or written by this engine.
 const SESSION_TRANSLATION_KEY="vnv_public_translation_consent_v1";
 let translationsCache=Object.create(null);
+const draftProviders=new Map();
 let translationBusy=false,translationStop=false,translationGeneration=0;
 const publicSources=new WeakMap();
 const PAGE_PRIVATE_SELECTOR="form,[contenteditable],[data-private],[data-learner],[data-student],[data-account],[data-i18n-no-online],#adminGate,[autocomplete],dialog,[role='dialog'],[data-vnv-no-dictionary]";
@@ -51,35 +52,84 @@ function requestOnlineConsent(){
 }
 function cacheKey(src,code){return code+"|"+src}
 function cachedTranslation(src,code){return translationsCache[cacheKey(src,code)]||null}
-function cacheTranslation(src,code,value){
+function cacheTranslation(src,code,value,provider){
  if(!value||!value.trim())return;
  translationsCache[cacheKey(src,code)]=value;
+ draftProviders.set(cacheKey(src,code),provider);
  const all=Object.entries(translationsCache);if(all.length>600)translationsCache=Object.assign(Object.create(null),Object.fromEntries(all.slice(-400)));
 }
 const PAGE_PAIRS_KEY="vnv_page_dictionary_candidates_v1";
-const PAGE_PAIRS_MAX=900;
-function rememberPagePair(source,translated,element){
- if(lang==="en"||!eligiblePublicSource(element,source))return;
- const a=normalize(source),b=normalize(translated);
- if(a.length<2||b.length<2||a===b||a.length>280||b.length>280)return;
- // Static/public prose only: never retain emails, identifiers, URL strings, or user text.
- if(/(?:https?:\/\/|www\.|@|\b\d{5,}\b)/i.test(a))return;
- const word=/^[\p{L}\p{M}'’-]+$/u.test(a);
- const k=lang+"|"+a;
- try{
-  const rows=JSON.parse(localStorage.getItem(PAGE_PAIRS_KEY)||"{}");
-  const safe=rows&&typeof rows==="object"&&!Array.isArray(rows)?rows:{};
-  // Do not churn storage for an unchanged saved pair.
-  if(safe[k])return; // Preserve existing candidates and conflicting prior decisions.
-  
-  safe[k]={source:a,translation:b,from:"en",to:lang,
-   kind:word?"word-candidate":"contextual-phrase",
-   status:"unreviewed-page-translation",page:location.pathname.slice(0,220),
-   sourceType:"public-rendered-text",savedAt:new Date().toISOString()};
-  if(Object.keys(safe).length>PAGE_PAIRS_MAX)return; // Never evict historical records.
-  localStorage.setItem(PAGE_PAIRS_KEY,JSON.stringify(safe));
- }catch{/* No storage permission or quota: translation remains usable. */}
+const PAGE_PAIRS_MAX=900, PAGE_PAIR_LENGTH=4000, PAGE_VARIANTS_MAX=8;
+const candidateSeen=new WeakMap(), candidatePending=new Map();
+let candidateFlushScheduled=false;
+const candidateStats={accepted:0,saved:0,withheld:0,storageFailures:0,capacityBlocked:0,conflicts:0};
+const sensitiveCandidate=s=>/(?:https?:\/\/|www\.|@|\b\d{5,}\b)/i.test(s);
+function lexicalCategory(text){
+ if(/^[\p{L}\p{M}’'-]+$/u.test(text))return "word";
+ if((text.match(/[.!?。！？](?=\s|$)/g)||[]).length>1)return "paragraph";
+ if(/[.!?。！？]$/.test(text))return "sentence";
+ return "phrase";
 }
+function candidateDomain(el){
+ const allowed=["navigation","education","research","science","mathematics","arts","health","civic","environment","service","technology","general"];
+ const value=el.getAttribute("data-i18n-domain")||"general";
+ return allowed.includes(value)?value:"general";
+}
+function rememberPagePair(source,translated,element,field="text"){
+ if(lang==="en"||!eligiblePublicSource(element,source,field))return;
+ const a=normalize(source),b=normalize(translated);
+ if(a.length<2||b.length<2||a===b||a.length>PAGE_PAIR_LENGTH||b.length>PAGE_PAIR_LENGTH||sensitiveCandidate(a)||sensitiveCandidate(b)){candidateStats.withheld++;return}
+ const k=lang+"|"+a, signature=field+"|"+k+"|"+b;
+ let seen=candidateSeen.get(element);
+ if(!seen){seen=new Set();candidateSeen.set(element,seen)}
+ if(seen.has(signature))return;
+ seen.add(signature);
+ const category=lexicalCategory(a),evidence=translationEvidence(a,true);
+ const provider=evidence==="machine-or-browser-cache"?(draftProviders.get(cacheKey(a,lang))||"machine-unspecified"):evidence;
+ const domain=candidateDomain(element),page=location.pathname.slice(0,220);
+ const row={source:a,translation:b,from:"en",to:lang,kind:category==="word"?"word-candidate":"contextual-phrase",category,domain,status:"unreviewed-page-translation",page,sourceType:"public-rendered-text",field,evidence,provider,savedAt:new Date().toISOString(),occurrences:1};
+ const pendingKey=JSON.stringify([k,b,domain,field,provider]);
+ const pending=candidatePending.get(pendingKey);
+ if(pending)pending.occurrences++;
+ else candidatePending.set(pendingKey,row);
+ candidateStats.accepted++;
+ if(!candidateFlushScheduled){candidateFlushScheduled=true;queueMicrotask(flushPageCandidates)}
+}
+function flushPageCandidates(){
+ candidateFlushScheduled=false;if(!candidatePending.size)return;
+ try{
+  const raw=localStorage.getItem(PAGE_PAIRS_KEY),rows=raw===null?{}:JSON.parse(raw);
+  if(!rows||typeof rows!=="object"||Array.isArray(rows))throw Error("Invalid existing candidate store");
+  let count=Object.keys(rows).length, changed=false;
+  for(const [pendingKey,row] of candidatePending){
+   const k=row.to+"|"+row.source,existing=Object.prototype.hasOwnProperty.call(rows,k)?rows[k]:null;
+   if(existing){
+    if(existing.source!==row.source||existing.from!==row.from||existing.to!==row.to||existing.status!=="unreviewed-page-translation"){candidateStats.withheld++;candidatePending.delete(pendingKey);continue}
+    const next={...existing};
+    if(existing.translation===row.translation){
+     next.occurrences=(Number.isSafeInteger(existing.occurrences)&&existing.occurrences>=1?existing.occurrences:1)+row.occurrences;
+     for(const key of ["category","domain","field","evidence","provider"])if(next[key]===undefined)next[key]=row[key];
+     next.lastSeenAt=row.savedAt;
+    }else{
+     const variants=Array.isArray(existing.alternatives)?existing.alternatives.slice():[];
+     const pos=variants.findIndex(x=>x?.translation===row.translation);
+     if(pos>=0)variants[pos]={...variants[pos],occurrences:(Number.isSafeInteger(variants[pos].occurrences)?variants[pos].occurrences:1)+row.occurrences,lastSeenAt:row.savedAt};
+     else if(variants.length<PAGE_VARIANTS_MAX)variants.push({translation:row.translation,evidence:row.evidence,provider:row.provider,domain:row.domain,field:row.field,page:row.page,occurrences:row.occurrences,savedAt:row.savedAt,status:"unreviewed-page-translation"});
+     else{candidateStats.capacityBlocked++;continue}
+     next.alternatives=variants;next.conflict=true;candidateStats.conflicts++;
+    }
+    rows[k]=next;
+   }else{
+    if(count>=PAGE_PAIRS_MAX){candidateStats.capacityBlocked++;continue}
+    rows[k]=row;count++;
+   }
+   changed=true;
+  }
+  if(changed){localStorage.setItem(PAGE_PAIRS_KEY,JSON.stringify(rows));candidateStats.saved+=candidatePending.size}
+  candidatePending.clear();
+ }catch{candidateStats.storageFailures++;candidatePending.clear()}
+}
+function vocabularyCaptureStatus(){return {...candidateStats,pending:candidatePending.size,limit:PAGE_PAIRS_MAX,maxAlternatives:PAGE_VARIANTS_MAX}}
 function shouldTranslateText(src){return /[\p{L}]/u.test(src) && src.length>=2}
 function translationEvidence(source,allowDraft=false){
  if(lang==="en")return "source-language";
@@ -218,7 +268,7 @@ async function completeMissingTranslations(){
    try{
     const value=useOnline?await onlineTranslate(text,target):await machine.translate(text);
     if(target!==lang||translationStop||generation!==translationGeneration||!stillPublic())break;
-    if(value&&value.trim()&&normalize(value)!==text)cacheTranslation(text,target,value.trim());
+    if(value&&value.trim()&&normalize(value)!==text)cacheTranslation(text,target,value.trim(),useOnline?"mymemory":"browser-translator");
     else failed++;
    }catch{failed++}
    done++;if(done%3===0||done===remaining.length){translateTree(document.body);updateProgress(`${done}/${remaining.length} checked · ${failed} unavailable`)}
@@ -280,6 +330,7 @@ function attrsTranslate(el){
   const current=el.getAttribute(key);if(current===null)continue;
   if(!(key in base)||current!==recent[key])base[key]=current;
   const replacement=translate(base[key],eligiblePublicSource(el,base[key],key)),next=replacement||base[key];
+  if(replacement&&lang!=="en"&&replacement!==normalize(base[key]))rememberPagePair(base[key],replacement,el,key);
   if(current!==next)el.setAttribute(key,next);
   recent[key]=next;
  }
@@ -729,5 +780,5 @@ function init(){
  observer.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:["placeholder","aria-label","title","alt"]});
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
-window.VNVLanguage=Object.freeze({release:RELEASE,getLanguage:()=>lang,setLanguage,availableLanguages:()=>CODES.slice(),coverage,refresh:()=>{translateTree(document.body);translatePageTitle();updateCoverage()},translateRemaining:completeMissingTranslations,exportAudit:exportTranslationAudit});
+window.VNVLanguage=Object.freeze({release:RELEASE,getLanguage:()=>lang,setLanguage,availableLanguages:()=>CODES.slice(),coverage,refresh:()=>{translateTree(document.body);translatePageTitle();updateCoverage()},translateRemaining:completeMissingTranslations,exportAudit:exportTranslationAudit,vocabularyCaptureStatus});
 })();
