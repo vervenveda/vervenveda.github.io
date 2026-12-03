@@ -5,7 +5,7 @@
  * Content remains English when no verified translation is available. */
 (()=>{"use strict";
 if(window.VNVLanguage)return;
-const RELEASE="20261202-universal-rc5";
+const RELEASE="20261203-universal-rc6";
 const CODES=["en","es","fr","ar","zh","de","ru","pt","hi","ja","ko","it","bn"];
 // Optional repo/page-specific audited language pack. No learner records or runtime data included.
 const PAGE_PACK=window.VNV_I18N_PAGE_PACK||{};
@@ -27,13 +27,13 @@ const titleState={source:document.title,rendered:null};
 let coverageScheduled=false;
 /* Translation coverage engine: static and dynamically inserted public UI only. */
 // Historical draft storage is left untouched, but no longer read or written by this engine.
-const SESSION_TRANSLATION_KEY="vnv_public_translation_consent_v1";
+const SESSION_TRANSLATION_KEY="vnv_public_translation_consent_v2";
 let translationsCache=Object.create(null);
 const draftProviders=new Map();
 const providerMetrics={browserAttempts:0,browserSuccess:0,myMemoryRequests:0,myMemorySuccess:0,failedPhrases:0};
 const importedPublicPairs=new Map();
 let translationBusy=false,translationStop=false,translationGeneration=0;
-const publicSources=new WeakMap();
+const publicSources=new WeakMap(), displaySources=new WeakMap();
 const PAGE_PRIVATE_SELECTOR="form,[contenteditable],[data-private],[data-learner],[data-student],[data-account],[data-i18n-no-online],#adminGate,[autocomplete],dialog,[role='dialog'],[data-vnv-no-dictionary]";
 function capturePublicSources(){
  for(const el of document.querySelectorAll("[data-i18n-public]")){
@@ -46,10 +46,22 @@ function capturePublicSources(){
 function eligiblePublicSource(el,source,key="text"){
  return !!(el?.isConnected&&el.hasAttribute("data-i18n-public")&&!el.children.length&&!el.closest(PAGE_PRIVATE_SELECTOR)&&!ignored(el)&&publicSources.get(el)?.[key]===normalize(source));
 }
+// Display-only eligibility is explicit, captured once, and never grants retention.
+function captureDisplaySources(){
+ for(const el of document.querySelectorAll("[data-i18n-display]")){
+  if(el.children.length||el.closest(PAGE_PRIVATE_SELECTOR)||ignored(el))continue;
+  const sources={text:normalize(el.textContent)};
+  for(const key of ["aria-label","title","alt"])if(el.hasAttribute(key))sources[key]=normalize(el.getAttribute(key));
+  displaySources.set(el,sources);
+ }
+}
+function eligibleDisplaySource(el,source,key="text"){
+ return eligiblePublicSource(el,source,key)||!!(el?.isConnected&&el.hasAttribute("data-i18n-display")&&!el.children.length&&!el.closest(PAGE_PRIVATE_SELECTOR)&&!ignored(el)&&displaySources.get(el)?.[key]===normalize(source));
+}
 function getConsent(){try{return sessionStorage.getItem(SESSION_TRANSLATION_KEY)}catch{return null}}
 function setConsent(v){try{sessionStorage.setItem(SESSION_TRANSLATION_KEY,v)}catch{}}
 function requestOnlineConsent(){
- const answer=window.confirm("Translate explicitly marked static public interface text with MyMemory? Unmarked or dynamically changed text, learner answers, account data and private workspaces are excluded. Draft translations remain in this page's memory only. Cancel keeps this page offline.");
+ const answer=window.confirm("Translate explicitly marked static public interface text with MyMemory? Unmarked or dynamically changed text, learner answers, account data and private workspaces are excluded. Display-only translations stay in session memory; eligible vocabulary candidates may be saved locally for review. Cancel keeps this page offline.");
  setConsent(answer?"yes":"no");return answer;
 }
 function cacheKey(src,code){return code+"|"+src}
@@ -204,7 +216,7 @@ function coverage(){
  while((n=walk.nextNode())){if(!n.parentElement||ignored(n.parentElement))continue;
   const source=normalize(original.get(n)===undefined?n.nodeValue:original.get(n));
   if(!shouldTranslateText(source))continue;
-  count(source,eligiblePublicSource(n.parentElement,source));
+  count(source,eligibleDisplaySource(n.parentElement,source));
  }
  for(const el of document.querySelectorAll("[placeholder],[aria-label],[title],[alt]")){
   if(ignored(el))continue;
@@ -212,13 +224,13 @@ function coverage(){
   for(const key of ["placeholder","aria-label","title","alt"]){
    const source=normalize(attrs[key]??el.getAttribute(key)??"");
    if(!shouldTranslateText(source))continue;
-   count(source,eligiblePublicSource(el,source,key));
+   count(source,eligibleDisplaySource(el,source,key));
   }
  }
  if(shouldTranslateText(titleState.source)){
   count(titleState.source,false);
  }
- return {language:lang,total,translated:covered,missing:missing.size,evidence,eligibleTotal,eligibleEvidence,coverageMeaning:"Source-string lookup categories; missing list and samples contain only explicitly marked static public phrases, not private or dynamic content.",samples:[...missing].slice(0,20),untranslated:[...missing]};
+ return {language:lang,total,translated:covered,missing:missing.size,evidence,eligibleTotal,eligibleEvidence,coverageMeaning:"Source-string lookup categories; missing list and samples contain explicitly marked static public display or vocabulary phrases, not private or dynamic content.",samples:[...missing].slice(0,20),untranslated:[...missing]};
 }
 function updateCoverage(){
  const c=coverage(),labels=CONTROL_LABELS[lang]||CONTROL_LABELS.en;
@@ -243,7 +255,7 @@ function scheduleCoverage(){
 }
 function independenceMetrics(){
  const c=coverage(),e=c.eligibleEvidence,local=(e["locally-reviewed"]||0)+(e["curated-public-copy"]||0)+(e["composed-interface"]||0)+(e["unreviewed-source-draft"]||0);
- return {release:RELEASE,language:lang,eligibleOccurrences:c.eligibleTotal,eligibleEvidence:{...e},localResourceOccurrences:local,cachedDraftOccurrences:e["machine-or-browser-cache"]||0,untranslatedOccurrences:e.untranslated||0,localResourcePercent:lang==="en"||!c.eligibleTotal?null:Math.round(100*local/c.eligibleTotal),providerSession:{...providerMetrics},scope:"Current document static eligible occurrences and current-session provider activity; not ecosystem-wide or translation accuracy"};
+ return {release:RELEASE,language:lang,eligibleOccurrences:c.eligibleTotal,eligibleEvidence:{...e},localResourceOccurrences:local,cachedDraftOccurrences:e["machine-or-browser-cache"]||0,untranslatedOccurrences:e.untranslated||0,localResourcePercent:lang==="en"||!c.eligibleTotal?null:Math.round(100*local/c.eligibleTotal),providerSession:{...providerMetrics},scope:"Current document static display/vocabulary eligible occurrences and current-session provider activity; not ecosystem-wide or translation accuracy"};
 }
 function exportTranslationAudit(){
  const report={version:1,page:location.pathname,language:lang,generatedAt:new Date().toISOString(),...coverage(),independence:independenceMetrics(),vocabularyCapture:vocabularyCaptureStatus()};
@@ -314,7 +326,7 @@ async function completeMissingTranslations(){
  const target=lang,generation=translationGeneration;translationBusy=true;translationStop=false;
  document.querySelectorAll(".vnv-translate-complete").forEach(b=>{b.disabled=true;b.textContent=(CONTROL_LABELS[lang]||CONTROL_LABELS.en)[2]});
  try{
-  const originals=new Map();const add=(text,el,key)=>{if(eligiblePublicSource(el,text,key)&&shouldTranslateText(text)&&!translate(text,true)){const items=originals.get(text)||[];items.push({el,key});originals.set(text,items)}};const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let node;
+  const originals=new Map();const add=(text,el,key)=>{if(eligibleDisplaySource(el,text,key)&&shouldTranslateText(text)&&!sensitiveCandidate(text)&&text.length<=4000&&!translate(text,true)){const items=originals.get(text)||[];items.push({el,key});originals.set(text,items)}};const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let node;
   while((node=walker.nextNode())){
    if(!node.parentElement||ignored(node.parentElement)||node.parentElement.closest("#adminGate,form,[data-private],[data-learner],[data-student],[data-account],[data-i18n-no-online]"))continue;
    const text=normalize(original.get(node)??node.nodeValue);
@@ -339,7 +351,7 @@ async function completeMissingTranslations(){
   let done=0,failed=0;
   for(const text of remaining){
    if(target!==lang||translationStop||generation!==translationGeneration)break;
-   const stillPublic=()=>originals.get(text).some(({el,key})=>eligiblePublicSource(el,text,key)&&normalize(key==="text"?el.textContent:el.getAttribute(key))===text);
+   const stillPublic=()=>originals.get(text).some(({el,key})=>eligibleDisplaySource(el,text,key)&&normalize(key==="text"?el.textContent:el.getAttribute(key))===text);
    if(!stillPublic()||translate(text,true))continue;
    try{
     if(!useOnline)providerMetrics.browserAttempts++;
@@ -394,7 +406,7 @@ function textTranslate(n){
  let base=original.get(n);
  if(base===undefined||n.nodeValue!==lastRendered.get(n)){base=n.nodeValue;original.set(n,base)}
  const phrase=normalize(base);if(!phrase)return;
- const replacement=translate(phrase,eligiblePublicSource(parent,phrase));
+ const replacement=translate(phrase,eligibleDisplaySource(parent,phrase));
  const value=lang==="en"||!replacement?base:base.match(/^\s*/)[0]+replacement+base.match(/\s*$/)[0];
  if(replacement&&lang!=="en"&&replacement!==phrase)rememberPagePair(phrase,replacement,parent);
  if(n.nodeValue!==value)n.nodeValue=value;
@@ -407,7 +419,7 @@ function attrsTranslate(el){
  for(const key of ["placeholder","aria-label","title","alt"]){
   const current=el.getAttribute(key);if(current===null)continue;
   if(!(key in base)||current!==recent[key])base[key]=current;
-  const replacement=translate(base[key],eligiblePublicSource(el,base[key],key)),next=replacement||base[key];
+  const replacement=translate(base[key],eligibleDisplaySource(el,base[key],key)),next=replacement||base[key];
   if(replacement&&lang!=="en"&&replacement!==normalize(base[key]))rememberPagePair(base[key],replacement,el,key);
   if(current!==next)el.setAttribute(key,next);
   recent[key]=next;
@@ -784,7 +796,7 @@ function updateLabel(){
  for(const name of ["vnv-language-select","vnv-language-select-drawer"]){const sel=document.getElementById(name);if(sel)sel.value=lang;}
  const control=CONTROL_LABELS[lang]||CONTROL_LABELS.en;
  document.querySelectorAll(".vnv-translate-complete").forEach(b=>{if(!translationBusy)b.textContent=OFFLINE_ONLY?"On-device translation":control[0]});
- document.querySelectorAll(".vnv-translation-audit").forEach(b=>b.textContent=control[1]);
+ document.querySelectorAll(".vnv-translation-audit:not(.vnv-pack-control)").forEach(b=>b.textContent=control[1]);
 }
 async function completeWithInstalledModel(selected,interactive=false){
  if(selected==="en"||!coverage().missing||CURATED_ONLY)return;
@@ -832,6 +844,7 @@ document.addEventListener("click",event=>{
 },true);
 function init(){
  capturePublicSources();
+ captureDisplaySources();
  makeSelector();
  setLanguage(lang);
  const highCourse=/\/Khaemenes_High\.github\.io\/courses\//i.test(location.pathname);
