@@ -1,6 +1,6 @@
 {
   "version": 4,
-  "generatedAt": "2026-12-02T03:35:30Z",
+  "generatedAt": "2026-12-03T08:16:16Z",
   "policy": "Automatically synchronized public HTML from approved Verve N Veda repositories; private/admin/backups/STOS/diagnostic/offline/helper/legacy surfaces excluded. New repositories require explicit ecosystem approval.",
   "part": "b",
   "pages": [
@@ -48873,6 +48873,22 @@
       "url": "https://vervenveda.com/privacy_policy.html",
       "repo": "vervenveda.github.io",
       "path": "privacy_policy.html",
+      "category": "education",
+      "source": "Verve N Veda Public Gateway"
+    },
+    {
+      "title": "Translator Header Mount",
+      "url": "https://vervenveda.com/tests/translator-header-mount.html",
+      "repo": "vervenveda.github.io",
+      "path": "tests/translator-header-mount.html",
+      "category": "education",
+      "source": "Verve N Veda Public Gateway"
+    },
+    {
+      "title": "Translator Rc5 Regression",
+      "url": "https://vervenveda.com/tests/translator-rc5-regression.html",
+      "repo": "vervenveda.github.io",
+      "path": "tests/translator-rc5-regression.html",
       "category": "education",
       "source": "Verve N Veda Public Gateway"
     },

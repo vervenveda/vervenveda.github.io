@@ -1,6 +1,6 @@
 {
   "version": 4,
-  "generatedAt": "2026-12-02T03:35:30Z",
+  "generatedAt": "2026-12-03T08:16:16Z",
   "policy": "Automatically synchronized public HTML from approved Verve N Veda repositories; private/admin/backups/STOS/diagnostic/offline/helper/legacy surfaces excluded. New repositories require explicit ecosystem approval.",
   "part": "a",
   "pages": [
@@ -41953,6 +41953,14 @@
       "url": "https://vervenveda.github.io/Khaemenes_High.github.io/courses/science/integrated-science-9/science-evidence-portfolio.html",
       "repo": "Khaemenes_High.github.io",
       "path": "courses/science/integrated-science-9/science-evidence-portfolio.html",
+      "category": "education",
+      "source": "Khaemenes Academy High School"
+    },
+    {
+      "title": "Unit Preview",
+      "url": "https://vervenveda.github.io/Khaemenes_High.github.io/courses/science/integrated-science-9/unit-preview.html",
+      "repo": "Khaemenes_High.github.io",
+      "path": "courses/science/integrated-science-9/unit-preview.html",
       "category": "education",
       "source": "Khaemenes Academy High School"
     },
