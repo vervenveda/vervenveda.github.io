@@ -6,11 +6,13 @@
   (()=>{"use strict";
     if(new URLSearchParams(location.search).get("chrome_audit")!=="1")return;
     const events=[];const stamp=()=>Math.round(performance.now())+"ms";
-    const names=["networkTicker","vnvTickerAutoPopulate","vnvHeaderAutoPopulate","menuOverlay","vnvEnrichedMenuOverlay","vnvEcosystemUtilityDock","vnv-language-rail"];
+    const names=["networkTicker","vnvTickerAutoPopulate","vnvHeaderAutoPopulate","menuOverlay","vnvEnrichedMenuOverlay","vnvEcosystemUtilityDock","vnv-language-rail","menuButton","vnvEnrichedMenuButton","vnvEcosystemMenuButton","khaeLocalEcosystemToggle"];
     const trace=note=>{events.push(stamp()+" "+note);if(events.length>70)events.shift()};
+    const controlSelector="#menuButton,#vnvEnrichedMenuButton,#vnvEcosystemMenuButton,#khaeLocalEcosystemToggle,.vnv-header-menu-button";
     const describe=node=>{
       if(node.nodeType!==1)return "";
       if(names.includes(node.id))return node.id;
+      if(node.matches?.(controlSelector))return node.id||"vnv-header-menu-button";
       if(node.matches?.(".site-header"))return "site-header";
       for(const id of names)if(node.querySelector?.("#"+id))return id;
       if(node.querySelector?.(".site-header"))return "site-header";
@@ -19,8 +21,8 @@
     const observer=new MutationObserver(records=>{
       for(const r of records){
         if(r.type!=="childList")continue;
-        for(const node of r.addedNodes){const name=describe(node);if(name)trace("ADDED "+name)}
-        for(const node of r.removedNodes){const name=describe(node);if(name)trace("REMOVED "+name)}
+        for(const node of r.addedNodes){const name=describe(node);if(name)trace("ADDED "+name);if(node.nodeType===1)for(const el of node.querySelectorAll(controlSelector))trace("ADDED CONTROL "+(el.id||"vnv-header-menu-button"))}
+        for(const node of r.removedNodes){const name=describe(node);if(name)trace("REMOVED "+name);if(node.nodeType===1)for(const el of node.querySelectorAll(controlSelector))trace("REMOVED CONTROL "+(el.id||"vnv-header-menu-button"))}
       }
     });
     observer.observe(document.documentElement,{subtree:true,childList:true});
@@ -4274,6 +4276,82 @@ a.button,button.button {
   .site-header .header-support{white-space:normal}
 }
 </style>
+<!-- EF-UI01: final approved gateway chrome rules before first paint; original cascade order retained. -->
+<style id="vnv-gateway-dual-ticker-stack">
+  /* Keep the original 333 strip at 0; stack the page-link strip immediately below. */
+  body > #vnvTickerAutoPopulate {
+    top:var(--ticker-height,33px)!important;
+  }
+  body:has(> #vnvTickerAutoPopulate) > .site-header {
+    top:calc(var(--ticker-height,33px) + var(--vnv-autopopulate-ticker-height,33px))!important;
+  }
+</style>
+<style id="vnv-gateway-control-normalization">
+  /* Canonical VNV control geometry: 7px corners, 16px interactive type. */
+  .site-header .brand-mark,
+  .site-header .menu-button{
+    box-sizing:border-box!important;
+    width:44px!important;
+    height:44px!important;
+    min-width:44px!important;
+    min-height:44px!important;
+    flex:0 0 44px!important;
+    border-radius:7px!important;
+    font-size:16px!important;
+  }
+  .site-header .header-links a,
+  .site-header .header-support,
+  .site-header button{
+    border-radius:7px!important;
+    font-size:16px!important;
+  }
+
+  #menuOverlay button,
+  #menuOverlay a,
+  #menuOverlay input{
+    border-radius:7px!important;
+    font-size:16px!important;
+  }
+  #menuOverlay .close-button,
+  #menuOverlay .menu-branch-back,
+  #menuOverlay .menu-branch-button,
+  #menuOverlay .menu-link{
+    border-radius:7px!important;
+    font-size:16px!important;
+  }
+  #menuOverlay .menu-branch-button strong,
+  #menuOverlay .menu-branch-button small,
+  #menuOverlay .menu-link strong,
+  #menuOverlay .menu-link small,
+  #menuOverlay .menu-link i,
+  #menuOverlay .menu-branch-back{
+    font-size:16px!important;
+  }
+
+  @media(max-width:560px){
+    .site-header .brand-mark,
+    .site-header .menu-button{
+      width:40px!important;
+      height:40px!important;
+      min-width:40px!important;
+      min-height:40px!important;
+      flex-basis:40px!important;
+    }
+  }
+</style>
+<style id="vnv-gateway-compact-header">
+:root{--header-height:43px!important;--vnv-gateway-language-reserve:0px!important}
+body > .site-header{height:43px!important;min-height:43px!important}
+body > .site-header .shell.header-inner{display:grid!important;grid-template-columns:minmax(33px,1fr) minmax(0,max-content) minmax(33px,1fr)!important;column-gap:7px!important;height:100%!important}
+body > .site-header .brand{grid-column:1;grid-row:1;min-width:0}
+body > .site-header .brand-home{min-width:0;overflow:hidden}
+body > .site-header .brand-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body > .site-header .brand-sub,body > .site-header .header-links,body > .site-header .header-support{display:none!important}
+body > .site-header .vnv-header-language{grid-column:2;grid-row:1;justify-self:center;min-width:0;max-width:100%;height:33px}
+body > .site-header .header-actions{grid-column:3;grid-row:1;justify-self:end}
+body > .site-header :is(.brand-mark,.menu-button){width:33px!important;height:33px!important;min-width:33px!important;min-height:33px!important;flex:0 0 33px!important;border-radius:7px!important;padding:0!important}
+@media(max-width:1000px){body > .site-header .shell.header-inner{grid-template-columns:33px minmax(0,1fr) 33px!important}body > .site-header .brand-home{display:none!important}body > .site-header .vnv-header-language{width:100%}}
+</style>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -6539,73 +6617,13 @@ a.button,button.button {
 <script>
   document.documentElement.dataset.vnvTickerGateway = "enabled";
 </script>
-<style id="vnv-gateway-dual-ticker-stack">
-  /* Keep the original 333 strip at 0; stack the page-link strip immediately below. */
-  body > #vnvTickerAutoPopulate {
-    top:var(--ticker-height,33px)!important;
-  }
-  body:has(> #vnvTickerAutoPopulate) > .site-header {
-    top:calc(var(--ticker-height,33px) + var(--vnv-autopopulate-ticker-height,33px))!important;
-  }
-</style>
+
 <script src="/assets/vnv-ticker-autopopulate.js"></script>
 <script>
   window.VNVGatewayBootstrap?.mountTicker();
 </script>
 
-<style id="vnv-gateway-control-normalization">
-  /* Canonical VNV control geometry: 7px corners, 16px interactive type. */
-  .site-header .brand-mark,
-  .site-header .menu-button{
-    box-sizing:border-box!important;
-    width:44px!important;
-    height:44px!important;
-    min-width:44px!important;
-    min-height:44px!important;
-    flex:0 0 44px!important;
-    border-radius:7px!important;
-    font-size:16px!important;
-  }
-  .site-header .header-links a,
-  .site-header .header-support,
-  .site-header button{
-    border-radius:7px!important;
-    font-size:16px!important;
-  }
 
-  #menuOverlay button,
-  #menuOverlay a,
-  #menuOverlay input{
-    border-radius:7px!important;
-    font-size:16px!important;
-  }
-  #menuOverlay .close-button,
-  #menuOverlay .menu-branch-back,
-  #menuOverlay .menu-branch-button,
-  #menuOverlay .menu-link{
-    border-radius:7px!important;
-    font-size:16px!important;
-  }
-  #menuOverlay .menu-branch-button strong,
-  #menuOverlay .menu-branch-button small,
-  #menuOverlay .menu-link strong,
-  #menuOverlay .menu-link small,
-  #menuOverlay .menu-link i,
-  #menuOverlay .menu-branch-back{
-    font-size:16px!important;
-  }
-
-  @media(max-width:560px){
-    .site-header .brand-mark,
-    .site-header .menu-button{
-      width:40px!important;
-      height:40px!important;
-      min-width:40px!important;
-      min-height:40px!important;
-      flex-basis:40px!important;
-    }
-  }
-</style>
 
 <!-- Gateway lower-left tools: explicit public-root configuration for the canonical idempotent class-tools engine. -->
 <script id="vnv-gateway-class-tools-config">
@@ -6639,24 +6657,12 @@ window.KhaemenesClassToolsConfigV1 = Object.freeze({
 <script id="vnv-gateway-chrome-audit-optin">
 if(new URLSearchParams(location.search).get("chrome_audit")==="1"){
   const probe=document.createElement("script");
-  probe.src="/assets/vnv-gateway-chrome-forensic-probe.js?v=1.4.0";
+  probe.src="/assets/vnv-gateway-chrome-forensic-probe.js?v=1.4.2";
   probe.async=false;
   document.body.appendChild(probe);
 }
 </script>
 <!-- Verve N Veda Beta Program -->
-<style id="vnv-gateway-compact-header">
-:root{--header-height:43px!important;--vnv-gateway-language-reserve:0px!important}
-body > .site-header{height:43px!important;min-height:43px!important}
-body > .site-header .shell.header-inner{display:grid!important;grid-template-columns:minmax(33px,1fr) minmax(0,max-content) minmax(33px,1fr)!important;column-gap:7px!important;height:100%!important}
-body > .site-header .brand{grid-column:1;grid-row:1;min-width:0}
-body > .site-header .brand-home{min-width:0;overflow:hidden}
-body > .site-header .brand-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-body > .site-header .brand-sub,body > .site-header .header-links,body > .site-header .header-support{display:none!important}
-body > .site-header .vnv-header-language{grid-column:2;grid-row:1;justify-self:center;min-width:0;max-width:100%;height:33px}
-body > .site-header .header-actions{grid-column:3;grid-row:1;justify-self:end}
-body > .site-header :is(.brand-mark,.menu-button){width:33px!important;height:33px!important;min-width:33px!important;min-height:33px!important;flex:0 0 33px!important;border-radius:7px!important;padding:0!important}
-@media(max-width:1000px){body > .site-header .shell.header-inner{grid-template-columns:33px minmax(0,1fr) 33px!important}body > .site-header .brand-home{display:none!important}body > .site-header .vnv-header-language{width:100%}}
-</style>
+
 </body>
 </html>
