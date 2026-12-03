@@ -5,7 +5,7 @@
  * Content remains English when no verified translation is available. */
 (()=>{"use strict";
 if(window.VNVLanguage)return;
-const RELEASE="20261203-universal-rc9";
+const RELEASE="20261203-universal-rc10";
 const CODES=["en","es","fr","ar","zh","de","ru","pt","hi","ja","ko","it","bn"];
 // Optional repo/page-specific audited language pack. No learner records or runtime data included.
 const PAGE_PACK=window.VNV_I18N_PAGE_PACK||{};
@@ -285,9 +285,9 @@ function translationEvidence(source,allowDraft=false){
 }
 function coverage(){
  const eligibleEvidence=Object.create(null);let eligibleTotal=0;
- const missing=new Set();let total=0,covered=0;
+ const missing=new Set();let total=0,covered=0,ineligibleUntranslated=0,eligibleUntranslatedOccurrences=0;
  const evidence={"source-language":0,"locally-reviewed":0,"curated-public-copy":0,"composed-interface":0,"unreviewed-source-draft":0,"machine-or-browser-cache":0,"legacy-cache-draft":0,"untranslated":0};
- function count(source,eligible){const type=translationEvidence(source,eligible);if(eligible){eligibleTotal++;eligibleEvidence[type]=(eligibleEvidence[type]||0)+1;}total++;evidence[type]++;if(type==="untranslated"){if(eligible)missing.add(source)}else covered++;}
+ function count(source,eligible){const type=translationEvidence(source,eligible);if(eligible){eligibleTotal++;eligibleEvidence[type]=(eligibleEvidence[type]||0)+1;}total++;evidence[type]++;if(type==="untranslated"){if(eligible){missing.add(source);eligibleUntranslatedOccurrences++;}else ineligibleUntranslated++;}else covered++;}
 
  const walk=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;
  while((n=walk.nextNode())){if(!n.parentElement||ignored(n.parentElement))continue;
@@ -307,7 +307,7 @@ function coverage(){
  if(shouldTranslateText(titleState.source)){
   count(titleState.source,false);
  }
- return {language:lang,total,translated:covered,missing:missing.size,evidence,eligibleTotal,eligibleEvidence,coverageMeaning:"Source-string lookup categories; missing list and samples contain explicitly marked static public display or vocabulary phrases, not private or dynamic content.",samples:[...missing].slice(0,20),untranslated:[...missing]};
+ return {language:lang,total,translated:covered,missing:missing.size,evidence,eligibleTotal,eligibleEvidence,eligibleUntranslatedOccurrences,ineligibleUntranslated,sovereignResources:{...sovereignResourceStatus},coverageMeaning:"Source-string lookup categories; missing list and samples contain explicitly marked static public display or vocabulary phrases, not private or dynamic content.",samples:[...missing].slice(0,20),untranslated:[...missing]};
 }
 function updateCoverage(){
  const c=coverage(),labels=CONTROL_LABELS[lang]||CONTROL_LABELS.en;
@@ -919,12 +919,46 @@ document.addEventListener("click",event=>{
  url.searchParams.set(PARAM,lang);
  link.href=url.href;
 },true);
+// EF-TR03: first-party vocabulary activation, never sends page text.
+let sovereignActivation=null;
+let sovereignResourceStatus={state:"pending"};
+function activateSovereignResources(){
+ if(sovereignActivation)return sovereignActivation;
+ sovereignActivation=(async()=>{
+  try{
+   let loader=window.KhaemenesTranslatorLoader;
+   if(!loader?.ensure){
+    if(OFFLINE_ONLY){sovereignResourceStatus={state:"offline-local-fallback"};return;}
+    const src="https://vervenveda.com/Khaemenes_Linguistics.github.io/assets/khaemenes-translator-loader.js?v=1.1.2";
+    await new Promise((resolve,reject)=>{
+     const existing=[...document.scripts].find(s=>s.src&&new URL(s.src,location.href).pathname.endsWith("/assets/khaemenes-translator-loader.js"));
+     const tag=existing||document.createElement("script");
+     let timer;
+     const finish=(error)=>{clearTimeout(timer);tag.removeEventListener("load",loaded);tag.removeEventListener("error",failed);error?reject(error):resolve()};
+     const loaded=()=>finish(),failed=()=>finish(Error("loader unavailable"));
+     tag.addEventListener("load",loaded,{once:true});tag.addEventListener("error",failed,{once:true});
+     timer=setTimeout(failed,10000);
+     if(!existing){tag.src=src;tag.async=true;document.head.append(tag);}
+    });
+    loader=window.KhaemenesTranslatorLoader;
+   }
+   if(!loader?.ensure)throw Error("loader unavailable");
+   const report=await loader.ensure({full:true,upgradeLegacyCore:true});
+   const complete=report?.canonicalCore===true&&report.mode==="complete"&&report.records?.length===7&&report.records.every(r=>["loaded","existing"].includes(r.state));
+   sovereignResourceStatus={state:complete?"complete":"partial",version:report?.version||null,records:(report?.records||[]).map(({key,state})=>({key,state}))};
+   if(complete)document.documentElement.dataset.vnvTranslatorAuthority="linguistics";
+   translateTree(document.body);translatePageTitle();updateCoverage();
+  }catch{sovereignResourceStatus={state:"local-fallback"};}
+ })();
+ return sovereignActivation;
+}
 function init(){
  capturePublicSources();
  captureDisplaySources();
  captureFormattedSources();
  makeSelector();
  setLanguage(lang);
+ void activateSovereignResources();
  const highCourse=/\/Khaemenes_High\.github\.io\/courses\//i.test(location.pathname);
  if(highCourse){
   const refresh=()=>{translateTree(document.body);translatePageTitle();scheduleCoverage()};
@@ -953,5 +987,5 @@ function init(){
  observer.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:["placeholder","aria-label","title","alt"]});
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
-window.VNVLanguage=Object.freeze({release:RELEASE,registerRegistryDisplay,finishRegistryDisplay,getLanguage:()=>lang,setLanguage,availableLanguages:()=>CODES.slice(),coverage,refresh:()=>{translateTree(document.body);translatePageTitle();updateCoverage()},translateRemaining:completeMissingTranslations,exportAudit:exportTranslationAudit,vocabularyCaptureStatus,independenceMetrics,publicVocabularyPack,importPublicVocabularyPack});
+window.VNVLanguage=Object.freeze({release:RELEASE,registerRegistryDisplay,finishRegistryDisplay,sovereignResourceStatus:()=>({...sovereignResourceStatus}),getLanguage:()=>lang,setLanguage,availableLanguages:()=>CODES.slice(),coverage,refresh:()=>{translateTree(document.body);translatePageTitle();updateCoverage()},translateRemaining:completeMissingTranslations,exportAudit:exportTranslationAudit,vocabularyCaptureStatus,independenceMetrics,publicVocabularyPack,importPublicVocabularyPack});
 })();
