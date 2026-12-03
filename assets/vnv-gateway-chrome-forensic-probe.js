@@ -1,4 +1,4 @@
-/* Verve N Veda gateway forensic chrome probe v1.4.1
+/* Verve N Veda gateway forensic chrome probe v1.4.2
  * Opt-in only: ?chrome_audit=1. Read-only observation, no cookies, storage,
  * learner records, registry, outbound requests, or reporting.
  * Gateway uses native #networkTicker / .site-header / #menuOverlay,
@@ -11,21 +11,24 @@ const TARGETS=[
  ["333 ticker",()=>document.getElementById("networkTicker")||document.getElementById("vnv333NetworkTicker")],
  ["Auto ticker",()=>document.getElementById("vnvTickerAutoPopulate")],
  ["VNV header",()=>document.querySelector("header.site-header")||document.getElementById("vnvHeaderAutoPopulate")],
+ ["Official hamburger",()=>document.getElementById("menuButton")],
+ ["Legacy enriched hamburger (expected absent)",()=>document.getElementById("vnvEnrichedMenuButton")],
+ ["Legacy ecosystem button (expected absent)",()=>document.getElementById("vnvEcosystemMenuButton")||document.getElementById("khaeLocalEcosystemToggle")],
  ["Branched menu",()=>document.getElementById("menuOverlay")||document.getElementById("vnvEnrichedMenuOverlay")],
  ["Left universal toolbar",()=>document.getElementById("vnvClassToolsToolbar")],
  ["Right ecosystem toolbar",()=>document.getElementById("vnvEcosystemUtilityDock")],
  ["Translator header slot",()=>document.querySelector("header.site-header [data-vnv-language-slot]")],
  ["Translator",()=>document.getElementById("vnv-language-switch")]
 ];
-const tracked=new Set(["networkTicker","vnv333NetworkTicker","vnvTickerAutoPopulate","vnvHeaderAutoPopulate","menuOverlay","vnvEnrichedMenuOverlay","vnvEcosystemUtilityDock","vnvClassToolsToolbar","vnv-language-switch","vnv-language-rail"]);
+const tracked=new Set(["networkTicker","vnv333NetworkTicker","vnvTickerAutoPopulate","vnvHeaderAutoPopulate","menuOverlay","vnvEnrichedMenuOverlay","vnvEcosystemUtilityDock","vnvClassToolsToolbar","vnv-language-switch","vnv-language-rail","menuButton","vnvEnrichedMenuButton","vnvEcosystemMenuButton","khaeLocalEcosystemToggle"]);
 const traces=[];let queued=false,closed=false,panel=null,output=null;
 const when=()=>Math.round(performance.now())+"ms";
 function summary(name,find){
- const el=find();if(!el)return name+": MISSING";
+ const el=find();if(!el)return name+(name.includes("expected absent")?": ABSENT (expected)":": MISSING");
  let css,rect;
  try{css=getComputedStyle(el);rect=el.getBoundingClientRect()}catch{return name+": CSS read failed"}
  const mounted=el.isConnected;
- const visible=mounted&&css.display!=="none"&&css.visibility!=="hidden"&&Number(css.opacity)>0&&rect.height>0&&rect.width>0;
+ const visible=mounted&&el.getClientRects().length>0&&css.display!=="none"&&css.visibility!=="hidden"&&Number(css.opacity)>0&&rect.height>0&&rect.width>0;
  const x=Math.round(rect.x),y=Math.round(rect.y),w=Math.round(rect.width),h=Math.round(rect.height);
  const parent=el.parentElement?.tagName?.toLowerCase()||"?";
  const closedMenu=name==="Branched menu"&&mounted&&document.getElementById("menuButton")?.getAttribute("aria-expanded")==="false";
@@ -70,7 +73,7 @@ function record(note){
 }
 function trackedName(node){
  if(node.nodeType!==1)return null;
- if(tracked.has(node.id)||node.matches?.("header.site-header"))return node.id||"VNV header";
+ if(tracked.has(node.id)||node.matches?.("header.site-header,.vnv-header-menu-button"))return node.id||(node.matches("header.site-header")?"VNV header":"vnv-header-menu-button");
  for(const id of tracked)if(node.querySelector?.("#"+id))return id;
  if(node.querySelector?.("header.site-header"))return "VNV header";
  return null;
@@ -102,5 +105,5 @@ window.addEventListener("error",e=>{
  else if(e.message)record("JS ERROR: "+String(e.message).slice(0,140));
 },true);
 window.addEventListener("unhandledrejection",e=>record("PROMISE REJECTION: "+String(e.reason?.message||"unknown").slice(0,130)));
-window.VNVGatewayChromeAudit=Object.freeze({version:"1.4.1",translatorContract,snapshot:()=>TARGETS.map(([name,find])=>summary(name,find)),events:()=>traces.slice()});
+window.VNVGatewayChromeAudit=Object.freeze({version:"1.4.2",translatorContract,snapshot:()=>TARGETS.map(([name,find])=>summary(name,find)),events:()=>traces.slice()});
 })();
