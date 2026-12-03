@@ -1,0 +1,18 @@
+name: Translator isolated acceptance
+on:
+  pull_request:
+    paths:
+      - 'assets/vnv-language.js'
+      - 'index.html'
+      - 'scripts/translator-runtime-acceptance.mjs'
+      - '.github/workflows/translator-runtime-acceptance.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  isolated-browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: node scripts/translator-runtime-acceptance.mjs
