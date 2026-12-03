@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {spawnSync} from 'node:child_process';
+const file=new URL('../tests/translation-provider-collection.js',import.meta.url);
+const js=readFileSync(file,'utf8'),html=readFileSync(new URL('../tests/translation-provider-collection.html',import.meta.url),'utf8');
+assert.equal(spawnSync(process.execPath,['--check',file.pathname],{encoding:'utf8'}).status,0);
+assert.match(js,/localhost/);
+assert.match(js,/session\.availability!=='available'/);
+assert.match(js,/crypto\.subtle\.digest\('SHA-256'/);
+assert.match(js,/preview\.textContent/);
+assert.doesNotMatch(js,/localStorage|sessionStorage|innerHTML|https?:\/\//);
+assert.equal((js.match(/\bfetch\(/g)||[]).length,1);
+assert.match(js,/fetch\('\.\/fixtures\/translation-provider-benchmark\.v1\.json'/);
+assert.match(html,/connect-src 'self'/);
+assert.match(html,/google-manual/);
+assert.match(js,/renderedCoverage:null,accuracy:null/);
+console.log('COLLECTOR_SOURCE_CONTRACT=PASS; browser execution not tested');
