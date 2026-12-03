@@ -5,7 +5,7 @@
  * Content remains English when no verified translation is available. */
 (()=>{"use strict";
 if(window.VNVLanguage)return;
-const RELEASE="20261203-universal-rc7";
+const RELEASE="20261203-universal-rc8";
 const CODES=["en","es","fr","ar","zh","de","ru","pt","hi","ja","ko","it","bn"];
 // Optional repo/page-specific audited language pack. No learner records or runtime data included.
 const PAGE_PACK=window.VNV_I18N_PAGE_PACK||{};
@@ -57,6 +57,28 @@ function captureDisplaySources(){
 }
 function eligibleDisplaySource(el,source,key="text"){
  return eligiblePublicSource(el,source,key)||!!(el?.isConnected&&el.hasAttribute("data-i18n-display")&&!el.children.length&&!el.closest(PAGE_PRIVATE_SELECTOR)&&!ignored(el)&&displaySources.get(el)?.[key]===normalize(source));
+}
+// Explicit formatted display blocks: capture original text nodes, never flatten markup.
+const formattedSources=new WeakMap();
+const FORMATTED_INLINE="strong,em,b,i,span,a,small,sub,sup";
+function captureFormattedSources(){
+ for(const root of document.querySelectorAll("p[data-i18n-formatted]")){
+  if(ignored(root)||root.closest(PAGE_PRIVATE_SELECTOR))continue;
+  if([...root.querySelectorAll("*")].some(el=>!el.matches(FORMATTED_INLINE)||ignored(el)||el.closest(PAGE_PRIVATE_SELECTOR)))continue;
+  const walk=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+  let n;
+  while((n=walk.nextNode())){
+   const source=normalize(n.nodeValue);
+   if(source.length>=2&&!sensitiveCandidate(source)&&source.length<=4000)formattedSources.set(n,{root,parent:n.parentElement,source});
+  }
+ }
+}
+function eligibleFormattedSource(n,source){
+ const entry=formattedSources.get(n);
+ return !!(entry&&n.isConnected&&entry.root.isConnected&&entry.root.hasAttribute("data-i18n-formatted")&&entry.root.contains(n)&&n.parentElement===entry.parent&&!ignored(n.parentElement)&&!n.parentElement.closest(PAGE_PRIVATE_SELECTOR)&&entry.source===normalize(source));
+}
+function eligibleTextDisplay(n,source){
+ return eligibleDisplaySource(n.parentElement,source)||eligibleFormattedSource(n,source);
 }
 function getConsent(){try{return sessionStorage.getItem(SESSION_TRANSLATION_KEY)}catch{return null}}
 function setConsent(v){try{sessionStorage.setItem(SESSION_TRANSLATION_KEY,v)}catch{}}
@@ -243,7 +265,7 @@ function coverage(){
  while((n=walk.nextNode())){if(!n.parentElement||ignored(n.parentElement))continue;
   const source=normalize(original.get(n)===undefined?n.nodeValue:original.get(n));
   if(!shouldTranslateText(source))continue;
-  count(source,eligibleDisplaySource(n.parentElement,source));
+  count(source,eligibleTextDisplay(n,source));
  }
  for(const el of document.querySelectorAll("[placeholder],[aria-label],[title],[alt]")){
   if(ignored(el))continue;
@@ -353,11 +375,11 @@ async function completeMissingTranslations(){
  const target=lang,generation=translationGeneration;translationBusy=true;translationStop=false;
  document.querySelectorAll(".vnv-translate-complete").forEach(b=>{b.disabled=true;b.textContent=(CONTROL_LABELS[lang]||CONTROL_LABELS.en)[2]});
  try{
-  const originals=new Map();const add=(text,el,key)=>{if(eligibleDisplaySource(el,text,key)&&shouldTranslateText(text)&&!sensitiveCandidate(text)&&text.length<=4000&&!translate(text,true)){const items=originals.get(text)||[];items.push({el,key});originals.set(text,items)}};const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let node;
+  const originals=new Map();const add=(text,el,key,node=null)=>{if((node?eligibleTextDisplay(node,text):eligibleDisplaySource(el,text,key))&&shouldTranslateText(text)&&!sensitiveCandidate(text)&&text.length<=4000&&!translate(text,true)){const items=originals.get(text)||[];items.push({el,key,node});originals.set(text,items)}};const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let node;
   while((node=walker.nextNode())){
    if(!node.parentElement||ignored(node.parentElement)||node.parentElement.closest("#adminGate,form,[data-private],[data-learner],[data-student],[data-account],[data-i18n-no-online]"))continue;
    const text=normalize(original.get(node)??node.nodeValue);
-   add(text,node.parentElement,"text");
+   add(text,node.parentElement,"text",node);
   }
   for(const el of document.querySelectorAll("[placeholder],[aria-label],[title],[alt]")){
    if(ignored(el)||el.closest("#adminGate,form,[data-private],[data-learner],[data-student],[data-account],[data-i18n-no-online]"))continue;
@@ -378,7 +400,7 @@ async function completeMissingTranslations(){
   let done=0,failed=0;
   for(const text of remaining){
    if(target!==lang||translationStop||generation!==translationGeneration)break;
-   const stillPublic=()=>originals.get(text).some(({el,key})=>eligibleDisplaySource(el,text,key)&&normalize(key==="text"?el.textContent:el.getAttribute(key))===text);
+   const stillPublic=()=>originals.get(text).some(({el,key,node})=>node?(eligibleTextDisplay(node,text)&&normalize(node.nodeValue)===text):(eligibleDisplaySource(el,text,key)&&normalize(el.getAttribute(key))===text));
    if(!stillPublic()||translate(text,true))continue;
    try{
     if(!useOnline)providerMetrics.browserAttempts++;
@@ -433,7 +455,7 @@ function textTranslate(n){
  let base=original.get(n);
  if(base===undefined||n.nodeValue!==lastRendered.get(n)){base=n.nodeValue;original.set(n,base)}
  const phrase=normalize(base);if(!phrase)return;
- const replacement=translate(phrase,eligibleDisplaySource(parent,phrase));
+ const replacement=translate(phrase,eligibleTextDisplay(n,phrase));
  const value=lang==="en"||!replacement?base:base.match(/^\s*/)[0]+replacement+base.match(/\s*$/)[0];
  if(replacement&&lang!=="en"&&replacement!==phrase)rememberPagePair(phrase,replacement,parent);
  if(n.nodeValue!==value)n.nodeValue=value;
@@ -872,6 +894,7 @@ document.addEventListener("click",event=>{
 function init(){
  capturePublicSources();
  captureDisplaySources();
+ captureFormattedSources();
  makeSelector();
  setLanguage(lang);
  const highCourse=/\/Khaemenes_High\.github\.io\/courses\//i.test(location.pathname);
