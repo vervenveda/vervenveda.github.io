@@ -399,6 +399,9 @@ async function onlineTranslate(src,target){
 }
 function updateProgress(msg){for(const el of document.querySelectorAll("[data-vnv-coverage]"))el.textContent=msg}
 async function completeMissingTranslations(){
+ const requestedLanguage=lang;
+ await activateSovereignResources();
+ if(lang!==requestedLanguage)return;
  if(lang==="en"||translationBusy||CURATED_ONLY)return;
  const target=lang,generation=translationGeneration;translationBusy=true;translationStop=false;
  document.querySelectorAll(".vnv-translate-complete").forEach(b=>{b.disabled=true;b.textContent=(CONTROL_LABELS[lang]||CONTROL_LABELS.en)[2]});
@@ -876,6 +879,8 @@ function updateLabel(){
  document.querySelectorAll(".vnv-translation-audit:not(.vnv-pack-control)").forEach(b=>b.textContent=control[1]);
 }
 async function completeWithInstalledModel(selected,interactive=false){
+ await activateSovereignResources();
+ if(lang!==selected)return;
  if(selected==="en"||!coverage().missing||CURATED_ONLY)return;
  const generation=translationGeneration;
  let available=false;
