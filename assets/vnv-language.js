@@ -5,7 +5,7 @@
  * Content remains English when no verified translation is available. */
 (()=>{"use strict";
 if(window.VNVLanguage)return;
-const RELEASE="20261203-universal-rc8";
+const RELEASE="20261203-universal-rc9";
 const CODES=["en","es","fr","ar","zh","de","ru","pt","hi","ja","ko","it","bn"];
 // Optional repo/page-specific audited language pack. No learner records or runtime data included.
 const PAGE_PACK=window.VNV_I18N_PAGE_PACK||{};
@@ -27,7 +27,7 @@ const titleState={source:document.title,rendered:null};
 let coverageScheduled=false;
 /* Translation coverage engine: static and dynamically inserted public UI only. */
 // Historical draft storage is read-only, exact-match, and display-eligible only.
-const SESSION_TRANSLATION_KEY="vnv_public_translation_consent_v2";
+const SESSION_TRANSLATION_KEY="vnv_public_translation_consent_v3";
 let translationsCache=Object.create(null);
 const draftProviders=new Map();
 const providerMetrics={browserAttempts:0,browserSuccess:0,myMemoryRequests:0,myMemorySuccess:0,failedPhrases:0};
@@ -77,13 +77,41 @@ function eligibleFormattedSource(n,source){
  const entry=formattedSources.get(n);
  return !!(entry&&n.isConnected&&entry.root.isConnected&&entry.root.hasAttribute("data-i18n-formatted")&&entry.root.contains(n)&&n.parentElement===entry.parent&&!ignored(n.parentElement)&&!n.parentElement.closest(PAGE_PRIVATE_SELECTOR)&&entry.source===normalize(source));
 }
+// Only the master gateway's explicit public registry renderers may register
+// display-only leaf values. Never infer authority from a DOM mutation.
+const registrySources=new WeakMap();
+const REGISTRY_FIELDS=Object.freeze({
+ categories:["ecosystemCategoryGrid",".ecosystem-category-link > span"],
+ panel:["ecosystemPanelGrid",".ecosystem-subgroup-title,.ecosystem-link-copy > strong,.ecosystem-link-copy > small"],
+ index:["ecosystemPageResults",".complete-index-card > strong"]
+});
+let registryRefreshPending=false;
+function registerRegistryDisplay(kind,element,source){
+ if(!/^\/(?:index\.html)?$/.test(location.pathname)||!["vervenveda.com","www.vervenveda.com","vervenveda.github.io"].includes(location.hostname))return false;
+ const rule=REGISTRY_FIELDS[kind];
+ if(!rule||!element?.isConnected||element.children.length||!element.matches(rule[1])||!document.getElementById(rule[0])?.contains(element)||ignored(element)||element.closest(PAGE_PRIVATE_SELECTOR))return false;
+ if(typeof source!=="string"||source!==normalize(element.textContent)||source.length<2||source.length>4000||sensitiveCandidate(source))return false;
+ registrySources.set(element,{kind,source});
+ translateTree(element);
+ scheduleCoverage();
+ return true;
+}
+function eligibleRegistrySource(n,source){
+ const el=n.parentElement,entry=registrySources.get(el),rule=entry&&REGISTRY_FIELDS[entry.kind];
+ return !!(rule&&n.isConnected&&!el.children.length&&el.matches(rule[1])&&document.getElementById(rule[0])?.contains(el)&&!ignored(el)&&!el.closest(PAGE_PRIVATE_SELECTOR)&&entry.source===normalize(source));
+}
+function finishRegistryDisplay(){
+ if(registryRefreshPending)return;
+ registryRefreshPending=true;
+ requestAnimationFrame(()=>{registryRefreshPending=false;if(!translationBusy)completeWithInstalledModel(lang,false)});
+}
 function eligibleTextDisplay(n,source){
- return eligibleDisplaySource(n.parentElement,source)||eligibleFormattedSource(n,source);
+ return eligibleDisplaySource(n.parentElement,source)||eligibleFormattedSource(n,source)||eligibleRegistrySource(n,source);
 }
 function getConsent(){try{return sessionStorage.getItem(SESSION_TRANSLATION_KEY)}catch{return null}}
 function setConsent(v){try{sessionStorage.setItem(SESSION_TRANSLATION_KEY,v)}catch{}}
 function requestOnlineConsent(){
- const answer=window.confirm("Translate explicitly marked static public interface text with MyMemory? Unmarked or dynamically changed text, learner answers, account data and private workspaces are excluded. Display-only translations stay in session memory; eligible vocabulary candidates may be saved locally for review. Cancel keeps this page offline.");
+ const answer=window.confirm("Translate explicitly marked public interface text and authorized public directory labels with MyMemory? Unregistered dynamic text, search queries, learner answers, account data and private workspaces are excluded. Display-only translations stay in session memory; eligible vocabulary candidates may be saved locally for review. Cancel keeps this page offline.");
  setConsent(answer?"yes":"no");return answer;
 }
 function cacheKey(src,code){return code+"|"+src}
@@ -925,5 +953,5 @@ function init(){
  observer.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:["placeholder","aria-label","title","alt"]});
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
-window.VNVLanguage=Object.freeze({release:RELEASE,getLanguage:()=>lang,setLanguage,availableLanguages:()=>CODES.slice(),coverage,refresh:()=>{translateTree(document.body);translatePageTitle();updateCoverage()},translateRemaining:completeMissingTranslations,exportAudit:exportTranslationAudit,vocabularyCaptureStatus,independenceMetrics,publicVocabularyPack,importPublicVocabularyPack});
+window.VNVLanguage=Object.freeze({release:RELEASE,registerRegistryDisplay,finishRegistryDisplay,getLanguage:()=>lang,setLanguage,availableLanguages:()=>CODES.slice(),coverage,refresh:()=>{translateTree(document.body);translatePageTitle();updateCoverage()},translateRemaining:completeMissingTranslations,exportAudit:exportTranslationAudit,vocabularyCaptureStatus,independenceMetrics,publicVocabularyPack,importPublicVocabularyPack});
 })();
