@@ -5441,6 +5441,18 @@ a.button,button.button {
         return {query,category,repo,filtered};
       }
 
+      // Explicit handoff from known public registry fields, not search input.
+      function registerDirectoryDisplay(kind,container,selector,values){
+        const api=window.VNVLanguage;
+        if(!api?.registerRegistryDisplay){
+          if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",()=>registerDirectoryDisplay(kind,container,selector,values),{once:true});
+          return;
+        }
+        const nodes=[...container.querySelectorAll(selector)];
+        if(nodes.length!==values.length)return;
+        nodes.forEach((node,i)=>api.registerRegistryDisplay(kind,node,String(values[i]).replace(/\s+/g," ").trim()));
+        api.finishRegistryDisplay();
+      }
       function renderCompletePageIndex(){
         const results = $("ecosystemPageResults");
         const status = $("ecosystemPageStatus");
@@ -5481,6 +5493,7 @@ a.button,button.button {
              aria-label="Open ${escapeAttribute(page.title || page.path)}">
             <strong>${escapeHtml(page.title || page.path)}</strong>
           </a>`).join("");
+        registerDirectoryDisplay("index",results,".complete-index-card > strong",shown.map(page=>page.title||page.path));
       }
 
       function populateCompleteIndexRepositories(){
@@ -5585,6 +5598,7 @@ a.button,button.button {
             </div>
           </section>
         `).join("");
+        registerDirectoryDisplay("panel",grid,".ecosystem-subgroup-title,.ecosystem-link-copy > strong,.ecosystem-link-copy > small",category.groups.flatMap(group=>[group.title,...group.items.flatMap(entry=>[entry.title,entry.desc])]));
         panel.hidden = false;
 
         /* Native links open applications in full browsing contexts. The viewer remains an optional featured preview. */
@@ -5692,6 +5706,7 @@ a.button,button.button {
           '<span>'+escapeHtml(label)+'</span></a></div>'
         ).join("");
 
+        registerDirectoryDisplay("categories",grid,".ecosystem-category-link > span",[...ECOSYSTEM_DIRECTORY.map(category=>category.label),"Khaemenes Academy","Arshif Archives","PLERA Search"]);
         grid.addEventListener("click",event => {
           const toggle = event.target.closest(".ecosystem-category-toggle");
           if(!toggle || !grid.contains(toggle)) return;
@@ -6449,7 +6464,7 @@ a.button,button.button {
      This is an additive, opt-in resource handoff; gateway local translator is fallback. -->
 <script src="https://vervenveda.com/Khaemenes_Linguistics.github.io/assets/khaemenes-translator-loader.js?v=1.1.1" defer></script>
 <script id="vnv-gateway-public-phrase-pack">window.VNV_I18N_PAGE_PACK=Object.freeze({"A public gateway to education, research, creativity, health, civic knowledge, environmental stewardship, compassionate service, and intelligent navigation through the connected Verve N Veda ecosystem.":{"fr":"Un portail public vers l’éducation, la recherche, la créativité, la santé, les connaissances civiques, la gestion responsable de l’environnement, le service empreint de compassion et la navigation intelligente dans l’écosystème connecté de Verve N Veda."}});</script>
-<script src="assets/vnv-language.js?v=20261203-universal-rc8" defer></script>
+<script src="assets/vnv-language.js?v=20261203-universal-rc9" defer></script>
 <script id="vnv-linguistics-canonical-resource-handoff">
 document.addEventListener("DOMContentLoaded",()=>{
   const loader=window.KhaemenesTranslatorLoader;
