@@ -1,0 +1,110 @@
+{
+  "schema": "vnv-provider-benchmark-v1",
+  "sourceLanguage": "en",
+  "targets": [
+    "fr",
+    "es",
+    "ar",
+    "zh",
+    "de",
+    "ru",
+    "pt",
+    "hi",
+    "ja",
+    "ko",
+    "it",
+    "bn"
+  ],
+  "entries": [
+    {
+      "id": "nav-1",
+      "category": "navigation",
+      "source": "Open the course directory."
+    },
+    {
+      "id": "nav-2",
+      "category": "navigation",
+      "source": "Return to the learning dashboard."
+    },
+    {
+      "id": "nav-3",
+      "category": "navigation",
+      "source": "Choose your preferred language."
+    },
+    {
+      "id": "acad-1",
+      "category": "academic",
+      "source": "Compare the evidence before drawing a conclusion."
+    },
+    {
+      "id": "acad-2",
+      "category": "academic",
+      "source": "Explain the difference between an inference and an observation."
+    },
+    {
+      "id": "acad-3",
+      "category": "academic",
+      "source": "Revise the paragraph without changing its meaning."
+    },
+    {
+      "id": "math-1",
+      "category": "mathematics",
+      "source": "The slope describes the rate of change."
+    },
+    {
+      "id": "math-2",
+      "category": "mathematics",
+      "source": "A negative exponent represents a reciprocal."
+    },
+    {
+      "id": "math-3",
+      "category": "mathematics",
+      "source": "The denominator cannot equal zero."
+    },
+    {
+      "id": "science-1",
+      "category": "science",
+      "source": "Energy is transferred between objects."
+    },
+    {
+      "id": "science-2",
+      "category": "science",
+      "source": "A hypothesis must be testable."
+    },
+    {
+      "id": "science-3",
+      "category": "science",
+      "source": "Distinguish mass from weight."
+    },
+    {
+      "id": "context-1",
+      "category": "context",
+      "source": "The bank of the river was covered with grass."
+    },
+    {
+      "id": "context-2",
+      "category": "context",
+      "source": "The bank approved the loan."
+    },
+    {
+      "id": "context-3",
+      "category": "context",
+      "source": "Keep the original text and its meaning intact."
+    },
+    {
+      "id": "format-1",
+      "category": "formatted-fragment",
+      "source": "Learning takes practice."
+    },
+    {
+      "id": "format-2",
+      "category": "formatted-fragment",
+      "source": "Read the instructions carefully."
+    },
+    {
+      "id": "format-3",
+      "category": "formatted-fragment",
+      "source": "Then return to the exercise."
+    }
+  ]
+}
