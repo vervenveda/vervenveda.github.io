@@ -1,0 +1,3 @@
+# EF-TR04A / EF-TR04B — 2026-12-03
+
+Verified Linguistics #53 and gateway #41 merged. RC11: explicitly marked 10 static public gateway label occurrences; no blanket dynamic/private eligibility. Sovereign lookup first; consented MyMemory secondary; optional on-device browser recovery per phrase; without consent browser may run, interactive failure may ask for consent; background does not prompt. Offline-only never uses MyMemory. Recheck language, generation, eligibility and consent before remote chunks; discard stale results. Preserve existing dictionary retention, layout and archive. Eight new regression fixtures plus updated RC10 test pin. Tests authored, not executed in this session. Reported baseline 58%, target 99%; post-merge coverage and ecosystem rollout pending.
