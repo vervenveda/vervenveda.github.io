@@ -5,7 +5,7 @@
  * Content remains English when no verified translation is available. */
 (()=>{"use strict";
 if(window.VNVLanguage)return;
-const RELEASE="20261203-universal-rc6";
+const RELEASE="20261203-universal-rc7";
 const CODES=["en","es","fr","ar","zh","de","ru","pt","hi","ja","ko","it","bn"];
 // Optional repo/page-specific audited language pack. No learner records or runtime data included.
 const PAGE_PACK=window.VNV_I18N_PAGE_PACK||{};
@@ -26,7 +26,7 @@ const original=new WeakMap(),lastRendered=new WeakMap(),attributeBase=new WeakMa
 const titleState={source:document.title,rendered:null};
 let coverageScheduled=false;
 /* Translation coverage engine: static and dynamically inserted public UI only. */
-// Historical draft storage is left untouched, but no longer read or written by this engine.
+// Historical draft storage is read-only, exact-match, and display-eligible only.
 const SESSION_TRANSLATION_KEY="vnv_public_translation_consent_v2";
 let translationsCache=Object.create(null);
 const draftProviders=new Map();
@@ -100,6 +100,7 @@ function rememberPagePair(source,translated,element,field="text"){
  seen.add(signature);
  if(importedPublicDraft(a)===b&&!retainedPublicDraft(a)){candidateStats.withheld++;return} // session imports must not silently persist
  const category=lexicalCategory(a),evidence=translationEvidence(a,true);
+ if(evidence==="legacy-cache-draft"){candidateStats.withheld++;return} // legacy provenance is insufficient for automatic retention
  const provider=evidence==="machine-or-browser-cache"?(retainedPublicDraft(a)===b?"retained-public-draft":draftProviders.get(cacheKey(a,lang))||"machine-unspecified"):evidence;
  const domain=candidateDomain(element),page=location.pathname.slice(0,220);
  const row={source:a,translation:b,from:"en",to:lang,kind:category==="word"?"word-candidate":"contextual-phrase",category,domain,status:"unreviewed-page-translation",page,sourceType:"public-rendered-text",field,evidence,provider,savedAt:new Date().toISOString(),occurrences:1};
@@ -151,6 +152,31 @@ function sourceDictionaryDraft(source,hit){
  if(!["sovereign-preschool-dictionary","sovereign-campus-draft"].includes(hit.source))return null;
  if(hit.source==="sovereign-preschool-dictionary"&&!/^[\p{L}\p{M}’'-]+$/u.test(source))return null;
  return hit.translation;
+}
+// Recover only exact public source matches; never enumerate legacy keys into an export.
+const LEGACY_CACHE_KEY="vnv_translated_phrases_v2";
+let legacySnapshotRaw=null,legacySnapshot=null;
+function legacyPublicDraft(source){
+ if(CURATED_ONLY||lang==="en"||!CODES.includes(lang)||typeof source!=="string"||source.length<2||source.length>4000||source!==normalize(source)||sensitiveCandidate(source))return null;
+ try{
+  const raw=localStorage.getItem(LEGACY_CACHE_KEY);
+  if(!raw||raw.length>8000000)return null;
+  if(raw!==legacySnapshotRaw){
+   legacySnapshotRaw=raw;legacySnapshot=null;
+   const parsed=JSON.parse(raw);
+   if(parsed&&typeof parsed==="object"&&!Array.isArray(parsed)&&Object.keys(parsed).length<=2000)legacySnapshot=parsed;
+  }
+  const key=cacheKey(source,lang);
+  if(!legacySnapshot||!Object.prototype.hasOwnProperty.call(legacySnapshot,key))return null;
+  const value=legacySnapshot[key];
+  if(typeof value!=="string"||value.length<2||value.length>4000||value!==normalize(value)||value===source||sensitiveCandidate(value)||/[\u0000-\u001f\u007f<>]/.test(value))return null;
+  const rows=JSON.parse(localStorage.getItem(PAGE_PAIRS_KEY)||"{}");
+  if(!rows||typeof rows!=="object"||Array.isArray(rows))return null;
+  const row=rows[key];
+  if(row&&(row.conflict||row.alternatives?.length||row.translation!==value))return null;
+  if(importedPublicPairs.has(key)&&importedPublicPairs.get(key)!==value)return null;
+  return value;
+ }catch{return null}
 }
 function retainedPublicDraft(source){
  try{
@@ -204,12 +230,13 @@ function translationEvidence(source,allowDraft=false){
  if(allowDraft&&!CURATED_ONLY&&sourceDictionaryDraft(source,hit))return "unreviewed-source-draft";
  if(allowDraft&&!CURATED_ONLY&&(retainedPublicDraft(source)||cachedTranslation(source,lang)))return "machine-or-browser-cache";
  if(allowDraft&&!CURATED_ONLY&&importedPublicDraft(source))return "unreviewed-source-draft";
+ if(allowDraft&&!CURATED_ONLY&&legacyPublicDraft(source))return "legacy-cache-draft";
  return "untranslated";
 }
 function coverage(){
  const eligibleEvidence=Object.create(null);let eligibleTotal=0;
  const missing=new Set();let total=0,covered=0;
- const evidence={"source-language":0,"locally-reviewed":0,"curated-public-copy":0,"composed-interface":0,"unreviewed-source-draft":0,"machine-or-browser-cache":0,"untranslated":0};
+ const evidence={"source-language":0,"locally-reviewed":0,"curated-public-copy":0,"composed-interface":0,"unreviewed-source-draft":0,"machine-or-browser-cache":0,"legacy-cache-draft":0,"untranslated":0};
  function count(source,eligible){const type=translationEvidence(source,eligible);if(eligible){eligibleTotal++;eligibleEvidence[type]=(eligibleEvidence[type]||0)+1;}total++;evidence[type]++;if(type==="untranslated"){if(eligible)missing.add(source)}else covered++;}
 
  const walk=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;
@@ -237,7 +264,7 @@ function updateCoverage(){
  for(const el of document.querySelectorAll("[data-vnv-coverage]")){
   // Show provenance rather than suggesting every available phrase is independently verified.
   const e=c.evidence;
-  const drafts=e["unreviewed-source-draft"]+e["machine-or-browser-cache"];
+  const drafts=e["unreviewed-source-draft"]+e["machine-or-browser-cache"]+e["legacy-cache-draft"];
   const message=lang==="en"?labels[3]:
    `${Math.round(100*c.translated/Math.max(c.total,1))}% available · ${e["locally-reviewed"]} reviewed · ${e["curated-public-copy"]} curated · ${drafts} drafts · ${e.untranslated} untranslated`;
   if(el.textContent!==message)el.textContent=message;
@@ -255,7 +282,7 @@ function scheduleCoverage(){
 }
 function independenceMetrics(){
  const c=coverage(),e=c.eligibleEvidence,local=(e["locally-reviewed"]||0)+(e["curated-public-copy"]||0)+(e["composed-interface"]||0)+(e["unreviewed-source-draft"]||0);
- return {release:RELEASE,language:lang,eligibleOccurrences:c.eligibleTotal,eligibleEvidence:{...e},localResourceOccurrences:local,cachedDraftOccurrences:e["machine-or-browser-cache"]||0,untranslatedOccurrences:e.untranslated||0,localResourcePercent:lang==="en"||!c.eligibleTotal?null:Math.round(100*local/c.eligibleTotal),providerSession:{...providerMetrics},scope:"Current document static display/vocabulary eligible occurrences and current-session provider activity; not ecosystem-wide or translation accuracy"};
+ return {release:RELEASE,language:lang,eligibleOccurrences:c.eligibleTotal,eligibleEvidence:{...e},localResourceOccurrences:local,cachedDraftOccurrences:e["machine-or-browser-cache"]||0,legacyDraftOccurrences:e["legacy-cache-draft"]||0,untranslatedOccurrences:e.untranslated||0,localResourcePercent:lang==="en"||!c.eligibleTotal?null:Math.round(100*local/c.eligibleTotal),providerSession:{...providerMetrics},scope:"Current document static display/vocabulary eligible occurrences and current-session provider activity; not ecosystem-wide or translation accuracy"};
 }
 function exportTranslationAudit(){
  const report={version:1,page:location.pathname,language:lang,generatedAt:new Date().toISOString(),...coverage(),independence:independenceMetrics(),vocabularyCapture:vocabularyCaptureStatus()};
@@ -395,7 +422,7 @@ function translate(s,allowDraft=false){
   if(match&&EXPANDED_PHRASES.Open?.[lang])return EXPANDED_PHRASES.Open[lang]+" "+(translate(match[1])||match[1]);
  }
  if(!allowDraft||CURATED_ONLY)return null;
- return sourceDictionaryDraft(source,sovereign)||retainedPublicDraft(source)||cachedTranslation(source,lang)||importedPublicDraft(source)||null;
+ return sourceDictionaryDraft(source,sovereign)||retainedPublicDraft(source)||cachedTranslation(source,lang)||importedPublicDraft(source)||legacyPublicDraft(source)||null;
 }
 function ignored(el){
  return !!(el&&el.closest("script,style,noscript,svg,math,code,pre,textarea,select,option,form,[lang]:not(html):not([lang=en]),[contenteditable],#adminGate,[data-private],[data-student],[data-learner],[data-i18n-ignore],[data-account],[data-i18n-no-online],[data-vnv-no-dictionary],[autocomplete],dialog,[role='dialog'],.world-ribbon,.phrase-main,.phrase-translation,.phrase-language"));
