@@ -377,19 +377,21 @@ async function localTranslator(target){
  if(result==="unavailable")return null;
  try{return await api.create({sourceLanguage:"en",targetLanguage:target})}catch{return null}
 }
-async function onlineTranslate(src,target){
+async function onlineTranslate(src,target,allowed=()=>true){
+ if(!allowed())throw Error("Translation cancelled");
  if(src.length>410){
   const words=src.split(/\s+/u),pieces=[],parts=[];let part="";
   for(const word of words){
    if((part+" "+word).length>380&&part){pieces.push(part);part=word}else part+=(part?" ":"")+word;
   }
   if(part)pieces.push(part);
-  for(const piece of pieces){if(piece.length>410)throw Error("Public phrase contains an oversized token");parts.push(await onlineTranslate(piece,target));}
+  for(const piece of pieces){if(piece.length>410)throw Error("Public phrase contains an oversized token");parts.push(await onlineTranslate(piece,target,allowed));}
   return parts.join(" ");
  }
  providerMetrics.myMemoryRequests++;
  const query=new URL("https://api.mymemory.translated.net/get");
  query.searchParams.set("q",src);query.searchParams.set("langpair","en|"+target);
+ if(!allowed())throw Error("Translation cancelled");
  const response=await fetch(query.href,{method:"GET",credentials:"omit",referrerPolicy:"no-referrer",cache:"no-store"});
  if(!response.ok)throw Error("Translation service unavailable");
  const payload=await response.json();
@@ -434,7 +436,7 @@ async function completeMissingTranslations(options={}){
   };
   const remote=async(text,stillPublic)=>{
    if(!allowOnline||!active()||!stillPublic()||getConsent()!=="yes")return null;
-   try{const value=await onlineTranslate(text,target);return valid(value,text)?value:null}catch{return null}
+   try{const value=await onlineTranslate(text,target,()=>active()&&stillPublic()&&getConsent()==="yes");return valid(value,text)?value:null}catch{return null}
    finally{await new Promise(r=>setTimeout(r,260))}
   };
   try{
