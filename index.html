@@ -6461,21 +6461,11 @@ a.button,button.button {
 <script src="assets/khaemenes-campus-phrases.js" defer></script>
 <script src="assets/khaemenes-interlingual-core.js" defer></script>
 <!-- Khaemenes Linguistics is the canonical translator resource owner.
-     This is an additive, opt-in resource handoff; gateway local translator is fallback. -->
-<script src="https://vervenveda.com/Khaemenes_Linguistics.github.io/assets/khaemenes-translator-loader.js?v=1.1.1" defer></script>
+     The universal language engine activates full resources; gateway local translator is fallback. -->
+<script src="https://vervenveda.com/Khaemenes_Linguistics.github.io/assets/khaemenes-translator-loader.js?v=1.1.2" defer></script>
 <script id="vnv-gateway-public-phrase-pack">window.VNV_I18N_PAGE_PACK=Object.freeze({"A public gateway to education, research, creativity, health, civic knowledge, environmental stewardship, compassionate service, and intelligent navigation through the connected Verve N Veda ecosystem.":{"fr":"Un portail public vers l’éducation, la recherche, la créativité, la santé, les connaissances civiques, la gestion responsable de l’environnement, le service empreint de compassion et la navigation intelligente dans l’écosystème connecté de Verve N Veda."}});</script>
-<script src="assets/vnv-language.js?v=20261203-universal-rc9" defer></script>
-<script id="vnv-linguistics-canonical-resource-handoff">
-document.addEventListener("DOMContentLoaded",()=>{
-  const loader=window.KhaemenesTranslatorLoader;
-  if(!loader?.ensure)return; // Preserve current gateway translator if Linguistics is unreachable.
-  loader.ensure({full:true,upgradeLegacyCore:true}).then(report=>{
-    if(!report?.canonicalCore||report.records?.some(r=>r.state==="unavailable"||r.state==="skipped-incomplete-resources"))return;
-    document.documentElement.dataset.vnvTranslatorAuthority="linguistics";
-    window.VNVLanguage?.refresh?.();
-  }).catch(()=>{}); // Never block the public gateway or change student storage.
-},{once:true});
-</script>
+<script src="assets/vnv-language.js?v=20261203-universal-rc10" defer></script>
+
 
 
 
