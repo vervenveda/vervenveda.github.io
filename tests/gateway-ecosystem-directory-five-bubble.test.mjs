@@ -126,10 +126,12 @@ test('Bubble 5 continued: menu and translator have distinct fallback owners',()=
  assert.match(html,/function closeMenu\(restoreFocus = true\)/);
  assert.match(html,/id="menuSearch"/);
  assert.match(html,/id="closeMenu"/);
- assert.match(html,/khaemenes-translator-loader\.js\?v=1\.1\.1/);
- assert.match(html,/assets\/vnv-language\.js\?v=20261124-header-slot/);
- assert.match(html,/if\(!loader\?\.ensure\)return/);
- assert.match(html,/\.catch\(\(\)=>\{\}\)/);
+ assert.match(html,/khaemenes-translator-loader\.js\?v=1\.1\.2/);
+ const release=language.match(/const RELEASE="([^"]+)"/)?.[1];
+ assert.ok(release&&html.includes("assets/vnv-language.js?v="+release),"Canonical engine and homepage release must match");
+ assert.match(language,/if\(!loader\?\.ensure\)/);
+ assert.match(language,/await loader\.ensure\(/);
+ assert.match(language,/sovereignResourceStatus/);
  assert.match(language,/Page-local learner responses and admin inputs are excluded/);
  assert.match(html,/This convenience gate is not secure authentication/);
 });
