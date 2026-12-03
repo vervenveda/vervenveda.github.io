@@ -4,6 +4,8 @@ on:
     paths:
       - 'index.html'
       - 'tests/gateway-public-fetch-resilience.test.mjs'
+      - 'tests/gateway-first-paint.test.mjs'
+      - 'assets/vnv-gateway-chrome-forensic-probe.js'
       - '.github/workflows/gateway-public-fetch-resilience.yml'
   workflow_dispatch:
 permissions:
@@ -18,4 +20,4 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test tests/gateway-public-fetch-resilience.test.mjs
+      - run: node --test tests/gateway-public-fetch-resilience.test.mjs tests/gateway-first-paint.test.mjs
