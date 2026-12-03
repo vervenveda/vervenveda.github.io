@@ -5,7 +5,7 @@
  * Content remains English when no verified translation is available. */
 (()=>{"use strict";
 if(window.VNVLanguage)return;
-const RELEASE="20261203-universal-rc10";
+const RELEASE="20261203-universal-rc11";
 const CODES=["en","es","fr","ar","zh","de","ru","pt","hi","ja","ko","it","bn"];
 // Optional repo/page-specific audited language pack. No learner records or runtime data included.
 const PAGE_PACK=window.VNV_I18N_PAGE_PACK||{};
@@ -398,7 +398,7 @@ async function onlineTranslate(src,target){
  const holder=document.createElement("textarea");holder.innerHTML=txt;return holder.value;
 }
 function updateProgress(msg){for(const el of document.querySelectorAll("[data-vnv-coverage]"))el.textContent=msg}
-async function completeMissingTranslations(){
+async function completeMissingTranslations(options={}){
  const requestedLanguage=lang;
  await activateSovereignResources();
  if(lang!==requestedLanguage)return;
@@ -421,31 +421,45 @@ async function completeMissingTranslations(){
    }
   }
   const remaining=[...originals.keys()];if(!remaining.length){updateProgress("No eligible untranslated static public phrases on this page.");return}
-  let machine=await localTranslator(target),useOnline=false;
-  if(!machine){
-   if(OFFLINE_ONLY){updateProgress("This Academy Hall protects learner records: only built-in and on-device translations are available.");return}
-   const approved=getConsent()==="yes"||requestOnlineConsent();
-   if(!approved){updateProgress("Offline translations only · online translation declined");return}
-   useOnline=true;
-  }
-  let done=0,failed=0;
-  for(const text of remaining){
-   if(target!==lang||translationStop||generation!==translationGeneration)break;
-   const stillPublic=()=>originals.get(text).some(({el,key,node})=>node?(eligibleTextDisplay(node,text)&&normalize(node.nodeValue)===text):(eligibleDisplaySource(el,text,key)&&normalize(el.getAttribute(key))===text));
-   if(!stillPublic()||translate(text,true))continue;
-   try{
-    if(!useOnline)providerMetrics.browserAttempts++;
-    const value=useOnline?await onlineTranslate(text,target):await machine.translate(text);
-    if(target!==lang||translationStop||generation!==translationGeneration||!stillPublic())break;
-    if(value&&value.trim()&&normalize(value)!==text){cacheTranslation(text,target,value.trim(),useOnline?"mymemory":"browser-translator");if(useOnline)providerMetrics.myMemorySuccess++;else providerMetrics.browserSuccess++;}
+  let done=0,failed=0,machine=null,machineChecked=false;
+  const active=()=>target===lang&&!translationStop&&generation===translationGeneration;
+  const valid=(value,text)=>typeof value==="string"&&value.trim()&&normalize(value)!==text&&!sensitiveCandidate(value)&&value.length<=4000;
+  let allowOnline=!OFFLINE_ONLY&&getConsent()==="yes";
+  const interactive=options?.interactive!==false;
+  const browser=async(text,stillPublic)=>{
+   if(!machineChecked){machineChecked=true;machine=await localTranslator(target);}
+   if(!machine||!active()||!stillPublic())return null;
+   providerMetrics.browserAttempts++;
+   try{const value=await machine.translate(text);return valid(value,text)?value:null}catch{return null}
+  };
+  const remote=async(text,stillPublic)=>{
+   if(!allowOnline||!active()||!stillPublic()||getConsent()!=="yes")return null;
+   try{const value=await onlineTranslate(text,target);return valid(value,text)?value:null}catch{return null}
+   finally{await new Promise(r=>setTimeout(r,260))}
+  };
+  try{
+   for(const text of remaining){
+    if(!active())break;
+    const stillPublic=()=>originals.get(text).some(({el,key,node})=>node?(eligibleTextDisplay(node,text)&&normalize(node.nodeValue)===text):(eligibleDisplaySource(el,text,key)&&normalize(el.getAttribute(key))===text));
+    if(!stillPublic()||translate(text,true))continue;
+    let value=null,provider=null;
+    // Sovereign matches have already been excluded. With consent, MyMemory is secondary;
+    // an installed browser model is optional and can recover individual failures.
+    if(allowOnline){value=await remote(text,stillPublic);if(value)provider="mymemory";}
+    if(!value&&active()&&stillPublic()){value=await browser(text,stillPublic);if(value)provider="browser-translator";}
+    if(!value&&active()&&stillPublic()&&!OFFLINE_ONLY&&!allowOnline&&interactive&&getConsent()!=="no"){
+     allowOnline=requestOnlineConsent();
+     if(allowOnline){value=await remote(text,stillPublic);if(value)provider="mymemory";}
+    }
+    if(!active())break;
+    if(!stillPublic())continue;
+    if(value){cacheTranslation(text,target,value.trim(),provider);if(provider==="mymemory")providerMetrics.myMemorySuccess++;else providerMetrics.browserSuccess++;}
     else{failed++;providerMetrics.failedPhrases++;}
-   }catch{failed++;providerMetrics.failedPhrases++;}
-   done++;if(done%3===0||done===remaining.length){translateTree(document.body);updateProgress(`${done}/${remaining.length} checked · ${failed} unavailable`)}
-   if(useOnline)await new Promise(r=>setTimeout(r,260));
-  }
+    done++;if(done%3===0||done===remaining.length){translateTree(document.body);updateProgress(`${done}/${remaining.length} checked · ${failed} unavailable`)}
+   }
+  }finally{if(machine&&typeof machine.destroy==="function")try{machine.destroy()}catch{}}
   translateTree(document.body);translatePageTitle();updateCoverage();
   if(failed)updateProgress(`${coverage().translated}/${coverage().total} translated · ${failed} automated translations unavailable`);
-  if(machine&&typeof machine.destroy==="function")machine.destroy();
  }finally{translationBusy=false;document.querySelectorAll(".vnv-translate-complete").forEach(b=>{b.disabled=false;b.textContent=(CONTROL_LABELS[lang]||CONTROL_LABELS.en)[0]})}
 }
 const normalize=s=>String(s).replace(/\s+/g," ").trim();
@@ -891,10 +905,10 @@ async function completeWithInstalledModel(selected,interactive=false){
   }
  }catch{}
  if(lang!==selected||generation!==translationGeneration)return;
- if(available){completeMissingTranslations();return}
+ if(available){completeMissingTranslations({interactive});return}
  if(OFFLINE_ONLY)return;
- if(getConsent()==="yes"){completeMissingTranslations();return}
- if(interactive&&getConsent()!=="no"&&requestOnlineConsent()){completeMissingTranslations()}
+ if(getConsent()==="yes"){completeMissingTranslations({interactive:false});return}
+ if(interactive&&getConsent()!=="no"&&requestOnlineConsent()){completeMissingTranslations({interactive:false})}
 }
 function setLanguage(next,interactive=false){
  if(!CODES.includes(next))return;
