@@ -7,12 +7,14 @@ const contexts=[
  'class="pillar-main-link" href="'+LANDING+'"',
  'class="network-count network-count-action" href="'+LANDING+'"',
  'class="feature-card feature-card-doorway" data-href="'+LANDING+'"',
- 'href="'+LANDING+'">Begin Learning'
+ 'href="'+LANDING+'"'
 ];
+function hasDoor(url,label){return [...html.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>([^<]*)<\/a>/g)].some(m=>m[1]===url&&m[2].trim()===label)}
+assert.ok(hasDoor(LANDING,"Begin Learning"),"Gateway Academy Begin Learning doorway missing");
 for(const text of contexts)assert.ok(html.includes(text),"Gateway Academy doorway missing: "+text);
 assert.ok(html.includes('education:"'+LANDING+'"'),"Education directory hub must use Academy Home");
 assert.ok(html.includes('const A="'+CORE+'"'),"Enrolled-student fallback must point to Academy Core");
-assert.ok(html.includes('href="'+CORE+'">Enter Full Academy</a>'),"Gateway must provide a direct Full Academy fallback when the welcome landing is unavailable");
+assert.ok(hasDoor(CORE,"Enter Full Academy"),"Gateway must provide a direct Full Academy fallback when the welcome landing is unavailable");
 assert.match(html,/if\(stage==="high"&&\[9,10,11,12\]\.includes\(n\)\)/,
  "High-school learner routing guard must remain explicit");
 assert.match(html,/return A\+"student\/"/,"Other learners must retain Academy Student Portal fallback");
@@ -25,7 +27,7 @@ assert.ok(html.includes('id="vnvEnrolledStudentEntry" href="'+FAMILY+'"'),
  "Returning student doorway must fail safely to the Full Academy Family Portal");
 assert.ok(html.includes('href="'+FAMILY+'#khaeFamilyParentProfileHero"'),
  "Returning family doorway must open Full Academy Family Portal");
-assert.ok(html.includes('href="'+ADULT+'">Enrolled Adults Enter Here'),
+assert.ok(hasDoor(ADULT,"Enrolled Adults Enter Here"),
  "Adult doorway must open Full Academy adult service");
 assert.ok(html.includes('return A+"student/"'),
  "Non-high-school learners retain the Full Academy Student Portal route");
