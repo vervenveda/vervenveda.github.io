@@ -1,25 +1,9 @@
 {
   "version": 4,
-  "generatedAt": "2026-12-03T08:16:16Z",
+  "generatedAt": "2026-12-04T08:09:26Z",
   "policy": "Automatically synchronized public HTML from approved Verve N Veda repositories; private/admin/backups/STOS/diagnostic/offline/helper/legacy surfaces excluded. New repositories require explicit ecosystem approval.",
   "part": "b",
   "pages": [
-    {
-      "title": "Teacher Guide",
-      "url": "https://vervenveda.github.io/Khaemenes_High.github.io/courses/social-studies/grade-10/week-35/teacher-guide.html",
-      "repo": "Khaemenes_High.github.io",
-      "path": "courses/social-studies/grade-10/week-35/teacher-guide.html",
-      "category": "education",
-      "source": "Khaemenes Academy High School"
-    },
-    {
-      "title": "Student Packet",
-      "url": "https://vervenveda.github.io/Khaemenes_High.github.io/courses/social-studies/grade-10/week-36/student-packet.html",
-      "repo": "Khaemenes_High.github.io",
-      "path": "courses/social-studies/grade-10/week-36/student-packet.html",
-      "category": "education",
-      "source": "Khaemenes Academy High School"
-    },
     {
       "title": "Teacher Guide",
       "url": "https://vervenveda.github.io/Khaemenes_High.github.io/courses/social-studies/grade-10/week-36/teacher-guide.html",
@@ -45749,10 +45733,26 @@
       "source": "ProReSources"
     },
     {
+      "title": "Editingsuite Preview",
+      "url": "https://vervenveda.github.io/proresource_hub.github.io/Protools/PROSE/Editorial%20Suite/editingsuite_preview.html",
+      "repo": "proresource_hub.github.io",
+      "path": "Protools/PROSE/Editorial Suite/editingsuite_preview.html",
+      "category": "professional",
+      "source": "ProReSources"
+    },
+    {
       "title": "Editorial Suite Core",
       "url": "https://vervenveda.github.io/proresource_hub.github.io/Protools/PROSE/Editorial%20Suite/editorial-suite_core.html",
       "repo": "proresource_hub.github.io",
       "path": "Protools/PROSE/Editorial Suite/editorial-suite_core.html",
+      "category": "professional",
+      "source": "ProReSources"
+    },
+    {
+      "title": "Suite Entrance Preview",
+      "url": "https://vervenveda.github.io/proresource_hub.github.io/Protools/PROSE/Editorial%20Suite/suite-entrance_preview.html",
+      "repo": "proresource_hub.github.io",
+      "path": "Protools/PROSE/Editorial Suite/suite-entrance_preview.html",
       "category": "professional",
       "source": "ProReSources"
     },
@@ -48873,6 +48873,14 @@
       "url": "https://vervenveda.com/privacy_policy.html",
       "repo": "vervenveda.github.io",
       "path": "privacy_policy.html",
+      "category": "education",
+      "source": "Verve N Veda Public Gateway"
+    },
+    {
+      "title": "Translation Provider Collection",
+      "url": "https://vervenveda.com/tests/translation-provider-collection.html",
+      "repo": "vervenveda.github.io",
+      "path": "tests/translation-provider-collection.html",
       "category": "education",
       "source": "Verve N Veda Public Gateway"
     },
