@@ -1,0 +1,16 @@
+name: Translation provider analysis contract
+on:
+  pull_request:
+    paths:
+      - 'scripts/translation-provider-analysis*.mjs'
+      - 'tests/fixtures/translation-provider-benchmark.v1.json'
+      - '.github/workflows/translation-provider-analysis.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node scripts/translation-provider-analysis.test.mjs
