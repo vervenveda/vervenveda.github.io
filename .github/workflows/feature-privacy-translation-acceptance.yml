@@ -1,0 +1,27 @@
+name: Feature and privacy translation acceptance
+on:
+  pull_request:
+    paths:
+      - 'index.html'
+      - 'assets/vnv-language.js'
+      - 'scripts/feature-privacy-translation-acceptance.mjs'
+      - '.github/workflows/feature-privacy-translation-acceptance.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'assets/vnv-language.js'
+      - 'scripts/feature-privacy-translation-acceptance.mjs'
+      - '.github/workflows/feature-privacy-translation-acceptance.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  isolated:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: node --check assets/vnv-language.js
+      - run: node --check scripts/feature-privacy-translation-acceptance.mjs
+      - run: node scripts/feature-privacy-translation-acceptance.mjs
