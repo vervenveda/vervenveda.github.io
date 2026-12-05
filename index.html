@@ -4910,8 +4910,8 @@ body > .site-header :is(.brand-mark,.menu-button){width:33px!important;height:33
     <section class="section section-alt" id="privacy">
       <div class="section-inner">
         <div class="privacy-note">
-          <strong>Privacy &amp; Public Access</strong>
-          This public gateway does not require an account and does not collect public form submissions on this page. There are No Ads and the platform is free.  Contributions are always welcome through the support button in our toolbar.
+          <strong data-i18n-display>Privacy &amp; Public Access</strong>
+          <span data-i18n-display>This public gateway does not require an account and does not collect public form submissions on this page. There are No Ads and the platform is free.  Contributions are always welcome through the support button in our toolbar.</span>
         </div>
       </div>
     </section>
@@ -6262,6 +6262,26 @@ body > .site-header :is(.brand-mark,.menu-button){width:33px!important;height:33
         return FEATURE_POOL[next];
       }
 
+      // Register only current, exact public registry values, never user input.
+      function registerFeatureTranslation(item,media){
+        if(!item||!FEATURE_POOL.includes(item)||currentFeature!==item)return;
+        const api=window.VNVLanguage;
+        if(!api?.registerRegistryDisplay){
+          if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",()=>registerFeatureTranslation(item,media),{once:true});
+          return;
+        }
+        const entries=[
+          [$("featureTitle"),item.title],
+          [$("featureDescription"),item.desc],
+          [$("featureVisualLabel"),media?.type||item.category+" · "+item.subgroup],
+          [$("featureKicker"),"Featured · "+item.category],
+          [$("featureBreadcrumbs").querySelector("[data-feature-category]"),item.category],
+          [$("featureBreadcrumbs").querySelector("[data-feature-subgroup]"),item.subgroup]
+        ];
+        for(const [el,value] of entries)if(el)api.registerRegistryDisplay("feature",el,String(value).replace(/\s+/g," ").trim());
+        api.finishRegistryDisplay();
+      }
+
       function renderFeature(item,{animate=true}={}){
         if(!item) return;
         const slide=$("featureSlide");
@@ -6286,9 +6306,10 @@ body > .site-header :is(.brand-mark,.menu-button){width:33px!important;height:33
           $("featureDescription").textContent=item.desc;
           $("featureBreadcrumbs").innerHTML=`
             <span>Verve N Veda</span><span aria-hidden="true">›</span>
-            <span>${escapeHtml(item.category)}</span><span aria-hidden="true">›</span>
-            <span>${escapeHtml(item.subgroup)}</span>`;
+            <span data-feature-category>${escapeHtml(item.category)}</span><span aria-hidden="true">›</span>
+            <span data-feature-subgroup>${escapeHtml(item.subgroup)}</span>`;
           $("featureCounter").textContent=`${featuredIndex+1} of ${FEATURE_POOL.length} possible features`;
+          registerFeatureTranslation(item,media);
         };
 
         if(!animate || window.matchMedia("(prefers-reduced-motion: reduce)").matches){
