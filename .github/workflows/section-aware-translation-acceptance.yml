@@ -5,6 +5,12 @@ on:
       - 'tests/candidates/vnv-language-rc13.js'
       - 'scripts/section-aware-translation-acceptance.mjs'
       - '.github/workflows/section-aware-translation-acceptance.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'tests/candidates/vnv-language-rc13.js'
+      - 'scripts/section-aware-translation-acceptance.mjs'
+      - '.github/workflows/section-aware-translation-acceptance.yml'
   workflow_dispatch:
 permissions:
   contents: read
@@ -14,5 +20,7 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
+      - run: node --check assets/vnv-language.js
       - run: node --check tests/candidates/vnv-language-rc13.js
+      - run: node --check scripts/section-aware-translation-acceptance.mjs
       - run: node scripts/section-aware-translation-acceptance.mjs
