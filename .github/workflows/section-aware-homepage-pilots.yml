@@ -1,0 +1,26 @@
+name: Static homepage section-aware pilots
+on:
+  pull_request:
+    paths:
+      - 'tests/candidates/homepage-pilots/**'
+      - 'tests/candidates/vnv-language-rc13.js'
+      - 'scripts/section-aware-homepage-pilots.mjs'
+      - '.github/workflows/section-aware-homepage-pilots.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'tests/candidates/homepage-pilots/**'
+      - 'tests/candidates/vnv-language-rc13.js'
+      - 'scripts/section-aware-homepage-pilots.mjs'
+      - '.github/workflows/section-aware-homepage-pilots.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: node --check scripts/section-aware-homepage-pilots.mjs
+      - run: node scripts/section-aware-homepage-pilots.mjs
