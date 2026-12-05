@@ -4342,10 +4342,11 @@ a.button,button.button {
 <style id="vnv-gateway-compact-header">
 /* Keep public drawer above both tickers without changing their closed-menu positions. */
 body.menu-open > #menuOverlay{z-index:2147482000!important}
+body > .site-header [data-vnv-compact-translation] #vnv-language-switch > label{display:none!important}
 body > .site-header [data-vnv-compact-translation] #vnv-language-switch{display:flex!important;align-items:center!important;justify-content:center!important;flex-wrap:nowrap!important;gap:7px!important;max-width:100%!important;overflow:visible!important;margin:0!important;padding:0!important}
 body > .site-header [data-vnv-compact-translation] [data-vnv-coverage]{max-width:none!important;white-space:nowrap!important;font-size:clamp(10px,1.1vw,16px)!important;color:inherit!important}
 body > .site-header [data-vnv-compact-translation] #vnv-language-select{min-width:0!important;width:auto!important;max-width:115px!important;font-size:16px!important}
-.vnv-compact-tools{position:relative;flex:none}.vnv-compact-tools summary{cursor:pointer;list-style:none;min-width:24px;text-align:center;font-size:18px}.vnv-compact-tools summary::-webkit-details-marker{display:none}.vnv-compact-tools-panel{position:absolute;top:100%;right:0;min-width:210px;display:grid;gap:7px;padding:11px;background:#f5f0e4;color:#252b2b;border:1px solid #a89a79;border-radius:7px;z-index:10}.vnv-compact-tools-panel button{font-size:16px!important;white-space:normal!important}.vnv-compact-tools:not([open]) .vnv-compact-tools-panel{display:none}
+.vnv-compact-tools{position:relative;flex:none}.vnv-compact-tools summary{cursor:pointer;list-style:none;min-width:24px;text-align:center;font-size:18px}.vnv-compact-tools summary::-webkit-details-marker{display:none}.vnv-compact-tools-panel{position:absolute;top:100%;right:0;width:min(230px,calc(100vw - 24px));display:grid;gap:7px;padding:11px;background:#f5f0e4;color:#252b2b;border:1px solid #a89a79;border-radius:7px;z-index:10}.vnv-compact-tools-panel button{font-size:16px!important;white-space:normal!important}.vnv-compact-tools:not([open]) .vnv-compact-tools-panel{display:none}
 @media(max-width:480px){body > .site-header [data-vnv-compact-translation] #vnv-language-switch{gap:3px!important}body > .site-header [data-vnv-compact-translation] #vnv-language-select{max-width:82px!important;font-size:13px!important}}
 :root{--header-height:43px!important;--vnv-gateway-language-reserve:0px!important}
 body > .site-header{height:43px!important;min-height:43px!important}
