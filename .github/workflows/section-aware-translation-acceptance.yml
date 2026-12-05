@@ -1,0 +1,18 @@
+name: Section-aware translator candidate acceptance
+on:
+  pull_request:
+    paths:
+      - 'tests/candidates/vnv-language-rc13.js'
+      - 'scripts/section-aware-translation-acceptance.mjs'
+      - '.github/workflows/section-aware-translation-acceptance.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  isolated-browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: node --check tests/candidates/vnv-language-rc13.js
+      - run: node scripts/section-aware-translation-acceptance.mjs
