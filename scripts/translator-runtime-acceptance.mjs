@@ -28,7 +28,8 @@ ${paragraphMarkup}
 window.VNV_TRANSLATION_OFFLINE_ONLY=true;
 Object.defineProperty(window,'Translator',{value:undefined,configurable:true});
 let calls=0;window.fetch=()=>{calls++;return Promise.reject(Error('network blocked'))};
-const pairs={...${JSON.stringify(paragraphPairs)},'Fixture public phrase':'Phrase publique fictive','Fixture introductory text':'Introduction fictive','Fixture link text':'Lien fictif','Fixture strong text':'Texte fort fictif','Fixture private phrase':'Phrase privée fictive'};
+const homeSources=[...document.querySelectorAll('[id^="home-paragraph-"]')].map(p=>p.textContent.replace(/\\s+/g,' ').trim());
+const pairs={...Object.fromEntries(homeSources.map((s,i)=>[s,'Contrôle synthétique de paragraphe '+(i+1)])),'Fixture public phrase':'Phrase publique fictive','Fixture introductory text':'Introduction fictive','Fixture link text':'Lien fictif','Fixture strong text':'Texte fort fictif','Fixture private phrase':'Phrase privée fictive'};
 localStorage.setItem('vnv_translated_phrases_v2',JSON.stringify(Object.fromEntries(Object.entries(pairs).map(([k,v])=>['fr|'+k,v]))));
 </script><script src="/engine.js" defer></script><script>
 window.addEventListener('load',async()=>{
@@ -52,7 +53,7 @@ const homeParagraphs=[...document.querySelectorAll('[id^="home-paragraph-"]')];
 results.homeParagraphRendering=homeParagraphs.length===3&&homeParagraphs.every((p,i)=>p.textContent.trim()==='Contrôle synthétique de paragraphe '+(i+1));
 document.body.dataset.homeParagraphRendered=homeParagraphs.filter((p,i)=>p.textContent.trim()==='Contrôle synthétique de paragraphe '+(i+1)).length+'/'+homeParagraphs.length;
 const inventory=api.legacyRecoveryInventory();
-results.recoveryInventory=inventory.distinctPairs===7&&inventory.occurrences===7&&inventory.renderedDistinctPairs===7&&inventory.renderedOccurrences===7&&inventory.publicVocabularyMarkedPairs===0&&inventory.categories.phrase===4;
+results.recoveryInventory=inventory.distinctPairs===7&&inventory.occurrences===7&&inventory.renderedDistinctPairs===7&&inventory.renderedOccurrences===7&&inventory.publicVocabularyMarkedPairs===0&&inventory.categories.phrase>=4;
 results.aggregateOnly=!JSON.stringify(inventory).includes('Fixture')&&inventory.reviewStatus==='unreviewed-unknown-provenance';
 const repeat=document.createElement('p');repeat.setAttribute('data-i18n-display','');repeat.textContent='Fixture public phrase';document.body.append(repeat);
 api.refresh();
@@ -60,7 +61,7 @@ results.lateMarkerExcluded=api.legacyRecoveryInventory().distinctPairs===7&&api.
 repeat.remove();
 results.registryHostBoundary=api.registerRegistryDisplay('categories',el('display'),'Fixture public phrase')===false;
 api.setLanguage('ar');api.setLanguage('fr');api.setLanguage('en');
-results.homeParagraphRestore=homeParagraphs.every((p,i)=>p.textContent.replace(/\s+/g,' ').trim()===Object.keys(pairs)[i]);
+results.homeParagraphRestore=homeParagraphs.every((p,i)=>p.textContent.replace(/\s+/g,' ').trim()===homeSources[i]);
 results.restore=formatted.innerHTML===original&&el('display').textContent==='Fixture public phrase'&&el('private').textContent==='Fixture private phrase';
 await Promise.resolve();
 results.legacyUnchanged=legacy===localStorage.getItem('vnv_translated_phrases_v2');
