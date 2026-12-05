@@ -34,7 +34,7 @@ const providerMetrics={browserAttempts:0,browserSuccess:0,myMemoryRequests:0,myM
 const importedPublicPairs=new Map();
 let translationBusy=false,translationStop=false,translationGeneration=0;
 const publicSources=new WeakMap(), displaySources=new WeakMap();
-const PAGE_PRIVATE_SELECTOR="form,[contenteditable],[data-private],[data-learner],[data-student],[data-account],[data-i18n-no-online],[data-i18n-section="protected"],#adminGate,[autocomplete],dialog,[role='dialog'],[data-vnv-no-dictionary]";
+const PAGE_PRIVATE_SELECTOR="form,[contenteditable],[data-private],[data-learner],[data-student],[data-account],[data-i18n-no-online],[data-i18n-section='protected'],#adminGate,[autocomplete],dialog,[role='dialog'],[data-vnv-no-dictionary]";
 // Section permission is display-only and limited to the initial audited DOM snapshot.
 const SECTION_STATIC_MODES=new Set(["public","navigation","curriculum","vocabulary"]);
 const SECTION_BOUNDARY="[data-i18n-section], [data-i18n-section-exclude]";
