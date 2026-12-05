@@ -66,22 +66,67 @@ function eligibleSectionSource(n,source){
  const record=sectionSources.get(n);
  return !!(record&&n.isConnected&&record.root.isConnected&&record.parent===n.parentElement&&record.mode===record.root.getAttribute("data-i18n-section")&&sectionRootFor(n.parentElement)===record.root&&record.source===normalize(source)&&(normalize(n.nodeValue)===record.source||n.nodeValue===lastRendered.get(n)));
 }
-// Aggregate only: no text, selectors, identifiers, or user data leave this report.
+// Aggregate only: never export source text, DOM IDs, selectors, or private values.
+// Protected/dynamic boundary counts describe containers, not their contents.
+const SECTION_BLOCK_HOST="h1,h2,h3,h4,h5,h6,p,li,dt,dd,th,td,caption,figcaption,label";
+const SECTION_BOUNDARY_REPORT=PAGE_PRIVATE_SELECTOR+",[data-i18n-section-exclude],[data-i18n-section='dynamic'],[data-i18n-ignore],[hidden],[aria-hidden='true'],[aria-live],[role='status'],[role='alert'],#middleEnrolledTools,#featureShowcase,#ecosystemPageResults,#ecosystemPanelGrid,#toolGrid,#networkGrid";
+const SECTION_DYNAMIC_REPORT="[data-i18n-section='dynamic'],[aria-live],[role='status'],[role='alert'],#featureShowcase,#ecosystemPageResults,#ecosystemPanelGrid,#toolGrid,#networkGrid";
+function sectionBoundaryCounts(root){
+ const counts={protectedBoundaries:0,dynamicBoundaries:0,otherExcludedBoundaries:0};
+ if(!root.isConnected)return counts;
+ for(const el of root.querySelectorAll(SECTION_BOUNDARY_REPORT)){
+  // Count only outermost boundaries owned by this section; never inspect contents.
+  if(el.parentElement?.closest(SECTION_BOUNDARY)!==root||el.parentElement?.closest(SECTION_BOUNDARY_REPORT))continue;
+  if(el.matches(PAGE_PRIVATE_SELECTOR+",[data-i18n-ignore],[data-i18n-section-exclude],#middleEnrolledTools"))counts.protectedBoundaries++;
+  else if(el.matches(SECTION_DYNAMIC_REPORT))counts.dynamicBoundaries++;
+  else counts.otherExcludedBoundaries++;
+ }
+ return counts;
+}
 function sectionCoverage(){
+ const keys=["eligible","rendered","sourceLanguage","unavailable","withheld","untranslated","pendingRender","restorationMismatch","modified","detached","boundaryChanged","uncaptured","protectedBoundaries","dynamicBoundaries","otherExcludedBoundaries","completeBlocks","partialBlocks","untranslatedBlocks"];
  const sections=sectionRoots.map((entry,index)=>{
-  let eligible=0,rendered=0,sourceLanguage=0,unavailable=0,withheld=0;
+  const counts=Object.fromEntries(keys.map(k=>[k,0]));
+  const blocks=new Map();
   for(const record of entry.nodes){
    const {node,source}=record;
-   if(!eligibleSectionSource(node,source)||normalize(original.get(node)??node.nodeValue)!==source||(node.nodeValue!==lastRendered.get(node)&&normalize(node.nodeValue)!==source)){withheld++;continue;}
-   eligible++;
-   if(lang==="en"){if(normalize(node.nodeValue)===source)sourceLanguage++;continue;}
+   if(!node.isConnected||!entry.root.isConnected){counts.withheld++;counts.detached++;continue;}
+   if(node.parentElement!==record.parent||sectionRootFor(node.parentElement)!==entry.root||record.mode!==entry.root.getAttribute("data-i18n-section")){counts.withheld++;counts.boundaryChanged++;continue;}
+   if(!eligibleSectionSource(node,source)||normalize(original.get(node)??node.nodeValue)!==source){counts.withheld++;counts.modified++;continue;}
+   counts.eligible++;
+   const host=node.parentElement.closest(SECTION_BLOCK_HOST)||node.parentElement;
+   const block=blocks.get(host)||{eligible:0,rendered:0};
+   block.eligible++;blocks.set(host,block);
+   if(lang==="en"){
+    if(normalize(node.nodeValue)===source){counts.sourceLanguage++;block.rendered++;}
+    else counts.restorationMismatch++;
+    continue;
+   }
    const expected=translate(source,true);
-   if(expected&&normalize(expected)!==source&&normalize(node.nodeValue)===normalize(expected))rendered++;
-   else unavailable++;
+   if(expected&&normalize(expected)!==source){
+    if(normalize(node.nodeValue)===normalize(expected)){counts.rendered++;block.rendered++;}
+    else {counts.unavailable++;counts.pendingRender++;}
+   }else{counts.unavailable++;counts.untranslated++;}
   }
-  return {section:index+1,mode:entry.mode,eligible,rendered,sourceLanguage,unavailable,withheld};
+  for(const block of blocks.values()){
+   if(block.rendered===block.eligible)counts.completeBlocks++;
+   else if(block.rendered)counts.partialBlocks++;
+   else counts.untranslatedBlocks++;
+  }
+  Object.assign(counts,sectionBoundaryCounts(entry.root));
+  if(entry.root.isConnected){
+   const walk=document.createTreeWalker(entry.root,NodeFilter.SHOW_TEXT);let n;
+   while((n=walk.nextNode())){
+    // Do not inspect private/excluded text, and never grant new authorization.
+    const parent=n.parentElement;
+    if(sectionRootFor(parent)!==entry.root||!parent.matches(SECTION_TEXT_HOST)||sectionSources.has(n))continue;
+    if(shouldTranslateText(normalize(n.nodeValue)))counts.uncaptured++;
+   }
+  }
+  return {section:index+1,mode:entry.mode,...counts};
  });
- return {schema:"vnv-section-coverage-v1",release:RELEASE,language:lang,sections,totals:sections.reduce((a,s)=>{for(const k of ["eligible","rendered","sourceLanguage","unavailable","withheld"])a[k]+=s[k];return a},{eligible:0,rendered:0,sourceLanguage:0,unavailable:0,withheld:0}),meaning:"Captured eligible text-node occurrences, not linguistic accuracy or visual viewport coverage."};
+ const totals=sections.reduce((a,s)=>{for(const k of keys)a[k]+=s[k];return a},Object.fromEntries(keys.map(k=>[k,0])));
+ return {schema:"vnv-section-coverage-v2",release:RELEASE,language:lang,sections,totals,meaning:"Initial captured eligible text-node occurrences and expected DOM rendering, not linguistic accuracy or viewport visibility. Blocks group eligible text only; excluded boundary counts are containers; uncaptured text is never authorized."};
 }
 function capturePublicSources(){
  for(const el of document.querySelectorAll("[data-i18n-public]")){
