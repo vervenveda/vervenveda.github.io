@@ -30,7 +30,31 @@ let coverageScheduled=false;
 const SESSION_TRANSLATION_KEY="vnv_public_translation_consent_v3";
 let translationsCache=Object.create(null);
 const draftProviders=new Map();
-const providerMetrics={browserAttempts:0,browserSuccess:0,myMemoryRequests:0,myMemorySuccess:0,failedPhrases:0};
+const providerMetrics={browserAttempts:0,browserSuccess:0,myMemoryRequests:0,myMemorySuccess:0,failedPhrases:0,budgetBlocked:0};
+const RAIN_BUDGET_KEY="vnv-rain-mymemory-budget-v1",RAIN_DAILY_BYTES=4500;
+const rainDay=()=>new Date().toISOString().slice(0,10);
+function rainBudget(){
+ try{
+  const raw=localStorage.getItem(RAIN_BUDGET_KEY);
+  if(raw===null)return {day:rainDay(),used:0};
+  const row=JSON.parse(raw);
+  if(!row||!/^\d{4}-\d{2}-\d{2}$/.test(row.day)||!Number.isSafeInteger(row.used)||row.used<0||row.used>RAIN_DAILY_BYTES||row.day>rainDay())return null;
+  return row.day===rainDay()?row:{day:rainDay(),used:0};
+ }catch{return null}
+}
+async function reserveRainBudget(bytes,allowed){
+ if(!Number.isSafeInteger(bytes)||bytes<1||bytes>RAIN_DAILY_BYTES||!navigator.locks?.request)return false;
+ try{return await navigator.locks.request(RAIN_BUDGET_KEY,()=>{
+  if(!allowed())return false;
+  const row=rainBudget();
+  if(!row||row.used+bytes>RAIN_DAILY_BYTES)return false;
+  row.used+=bytes;localStorage.setItem(RAIN_BUDGET_KEY,JSON.stringify(row));return true;
+ });}catch{return false}
+}
+function rainProviderStatus(){
+ const row=rainBudget();
+ return {priority:["sovereign","browser-translator","mymemory"],browserApi:typeof window.Translator?.create==="function",onlineConsent:getConsent()==="yes",offlineOnly:OFFLINE_ONLY,localBudget:{unit:"UTF-8 source bytes",scope:"browser origin, UTC day; not provider account/IP quota",limit:RAIN_DAILY_BYTES,used:row?.used??null,remaining:row?RAIN_DAILY_BYTES-row.used:null,locking:!!navigator.locks?.request},metrics:{...providerMetrics}};
+}
 const importedPublicPairs=new Map();
 let translationBusy=false,translationStop=false,translationGeneration=0;
 const publicSources=new WeakMap(), displaySources=new WeakMap();
@@ -511,6 +535,9 @@ async function onlineTranslate(src,target,allowed=()=>true){
   for(const piece of pieces){if(piece.length>410)throw Error("Public phrase contains an oversized token");parts.push(await onlineTranslate(piece,target,allowed));}
   return parts.join(" ");
  }
+ const bytes=new TextEncoder().encode(src).length;
+ if(!await reserveRainBudget(bytes,allowed)){providerMetrics.budgetBlocked++;throw Error("Local MyMemory budget unavailable or exhausted")}
+ if(!allowed())throw Error("Translation cancelled");
  providerMetrics.myMemoryRequests++;
  const query=new URL("https://api.mymemory.translated.net/get");
  query.searchParams.set("q",src);query.searchParams.set("langpair","en|"+target);
@@ -568,10 +595,9 @@ async function completeMissingTranslations(options={}){
     const stillPublic=()=>originals.get(text).some(({el,key,node})=>node?(eligibleTextDisplay(node,text)&&normalize(node.nodeValue)===text):(eligibleDisplaySource(el,text,key)&&normalize(el.getAttribute(key))===text));
     if(!stillPublic()||translate(text,true))continue;
     let value=null,provider=null;
-    // Sovereign matches have already been excluded. With consent, MyMemory is secondary;
-    // an installed browser model is optional and can recover individual failures.
-    if(allowOnline){value=await remote(text,stillPublic);if(value)provider="mymemory";}
-    if(!value&&active()&&stillPublic()){value=await browser(text,stillPublic);if(value)provider="browser-translator";}
+    // Local lookup first, then Chrome, then consented and budgeted MyMemory.
+    if(active()&&stillPublic()){value=await browser(text,stillPublic);if(value)provider="browser-translator";}
+    if(!value&&active()&&stillPublic()&&allowOnline){value=await remote(text,stillPublic);if(value)provider="mymemory";}
     if(!value&&active()&&stillPublic()&&!OFFLINE_ONLY&&!allowOnline&&interactive&&getConsent()!=="no"){
      allowOnline=requestOnlineConsent();
      if(allowOnline){value=await remote(text,stillPublic);if(value)provider="mymemory";}
@@ -584,7 +610,7 @@ async function completeMissingTranslations(options={}){
    }
   }finally{if(machine&&typeof machine.destroy==="function")try{machine.destroy()}catch{}}
   translateTree(document.body);translatePageTitle();updateCoverage();
-  if(failed)updateProgress(`${coverage().translated}/${coverage().total} translated · ${failed} automated translations unavailable`);
+  if(failed)updateProgress(`${coverage().translated}/${coverage().total} available · ${failed} automated translations unavailable · ${providerMetrics.budgetBlocked} budget blocks`);
  }finally{translationBusy=false;document.querySelectorAll(".vnv-translate-complete").forEach(b=>{b.disabled=false;b.textContent=(CONTROL_LABELS[lang]||CONTROL_LABELS.en)[0]})}
 }
 const normalize=s=>String(s).replace(/\s+/g," ").trim();
@@ -1026,7 +1052,7 @@ async function completeWithInstalledModel(selected,interactive=false){
  try{
   if(window.Translator?.availability){
    const state=await window.Translator.availability({sourceLanguage:"en",targetLanguage:selected});
-   available=state==="available";
+   available=state==="available"||(interactive&&["downloadable","downloading"].includes(state));
   }
  }catch{}
  if(lang!==selected||generation!==translationGeneration)return;
@@ -1132,5 +1158,5 @@ function init(){
  observer.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:["placeholder","aria-label","title","alt"]});
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
-window.VNVLanguage=Object.freeze({release:RELEASE,registerRegistryDisplay,finishRegistryDisplay,sovereignResourceStatus:()=>({...sovereignResourceStatus}),getLanguage:()=>lang,setLanguage,availableLanguages:()=>CODES.slice(),coverage,refresh:()=>{translateTree(document.body);translatePageTitle();updateCoverage()},translateRemaining:completeMissingTranslations,exportAudit:exportTranslationAudit,vocabularyCaptureStatus,independenceMetrics,legacyRecoveryInventory,sectionCoverage,publicVocabularyPack,importPublicVocabularyPack});
+window.VNVLanguage=Object.freeze({release:RELEASE,registerRegistryDisplay,finishRegistryDisplay,sovereignResourceStatus:()=>({...sovereignResourceStatus}),getLanguage:()=>lang,setLanguage,availableLanguages:()=>CODES.slice(),coverage,refresh:()=>{translateTree(document.body);translatePageTitle();updateCoverage()},translateRemaining:completeMissingTranslations,exportAudit:exportTranslationAudit,vocabularyCaptureStatus,independenceMetrics,legacyRecoveryInventory,sectionCoverage,rainProviderStatus,publicVocabularyPack,importPublicVocabularyPack});
 })();
