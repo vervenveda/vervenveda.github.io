@@ -98,6 +98,8 @@ function registerRegistryDisplay(kind,element,source){
  const rule=REGISTRY_FIELDS[kind];
  if(!rule||!element?.isConnected||element.children.length||!element.matches(rule[1])||!document.getElementById(rule[0])?.contains(element)||registryBlocked(kind,element))return false;
  if(typeof source!=="string"||source!==normalize(element.textContent)||source.length<2||source.length>4000||sensitiveCandidate(source))return false;
+ const previous=registrySources.get(element);
+ if(previous?.kind===kind&&previous.source===source&&normalize(element.textContent)!==source)return false;
  registrySources.set(element,{kind,source});
  translateTree(element);
  scheduleCoverage();
@@ -331,7 +333,7 @@ function updateCoverage(){
    "; original language: "+e["source-language"]+". Export Translation audit for full details.";
   const detail=compact?`${labels[4]}: ${c.translatedWords}; ${labels[5]}: ${c.untranslatedWords}. English source word occurrences. `+hint:hint;
   if(el.title!==detail)el.title=detail;
-  if(compact)el.setAttribute("aria-label",detail);
+  if(compact&&el.getAttribute("aria-label")!==detail)el.setAttribute("aria-label",detail);
   if(el.lang!=="en")el.lang="en";if(el.dir!=="ltr")el.dir="ltr";
  }
 }
