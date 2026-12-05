@@ -83,9 +83,10 @@ const registrySources=new WeakMap();
 const REGISTRY_FIELDS=Object.freeze({
  categories:["ecosystemCategoryGrid",".ecosystem-category-link > span"],
  panel:["ecosystemPanelGrid",".ecosystem-subgroup-title,.ecosystem-link-copy > strong,.ecosystem-link-copy > small"],
- index:["ecosystemPageResults",".complete-index-card > strong"]
+ index:["ecosystemPageResults",".complete-index-card > strong"],
+ feature:["ecosystemFeatureShowcase","#featureTitle,#featureDescription,#featureVisualLabel,#featureKicker,#featureBreadcrumbs > [data-feature-category],#featureBreadcrumbs > [data-feature-subgroup]"]
 });
-let registryRefreshPending=false;
+let registryRefreshPending=false,registryRefreshDeferred=false;
 function registerRegistryDisplay(kind,element,source){
  if(!/^\/(?:index\.html)?$/.test(location.pathname)||!["vervenveda.com","www.vervenveda.com","vervenveda.github.io"].includes(location.hostname))return false;
  const rule=REGISTRY_FIELDS[kind];
@@ -98,12 +99,12 @@ function registerRegistryDisplay(kind,element,source){
 }
 function eligibleRegistrySource(n,source){
  const el=n.parentElement,entry=registrySources.get(el),rule=entry&&REGISTRY_FIELDS[entry.kind];
- return !!(rule&&n.isConnected&&!el.children.length&&el.matches(rule[1])&&document.getElementById(rule[0])?.contains(el)&&!ignored(el)&&!el.closest(PAGE_PRIVATE_SELECTOR)&&entry.source===normalize(source));
+ return !!(rule&&n.isConnected&&!el.children.length&&el.matches(rule[1])&&document.getElementById(rule[0])?.contains(el)&&!ignored(el)&&!el.closest(PAGE_PRIVATE_SELECTOR)&&entry.source===normalize(source)&&(normalize(n.nodeValue)===entry.source||n.nodeValue===lastRendered.get(n)));
 }
 function finishRegistryDisplay(){
  if(registryRefreshPending)return;
  registryRefreshPending=true;
- requestAnimationFrame(()=>{registryRefreshPending=false;if(!translationBusy)completeWithInstalledModel(lang,false)});
+ requestAnimationFrame(()=>{registryRefreshPending=false;if(translationBusy){registryRefreshDeferred=true;return;}completeWithInstalledModel(lang,false)});
 }
 function eligibleTextDisplay(n,source){
  return eligibleDisplaySource(n.parentElement,source)||eligibleFormattedSource(n,source)||eligibleRegistrySource(n,source);
@@ -492,7 +493,7 @@ async function completeMissingTranslations(options={}){
   }finally{if(machine&&typeof machine.destroy==="function")try{machine.destroy()}catch{}}
   translateTree(document.body);translatePageTitle();updateCoverage();
   if(failed)updateProgress(`${coverage().translated}/${coverage().total} translated · ${failed} automated translations unavailable`);
- }finally{translationBusy=false;document.querySelectorAll(".vnv-translate-complete").forEach(b=>{b.disabled=false;b.textContent=(CONTROL_LABELS[lang]||CONTROL_LABELS.en)[0]})}
+ }finally{translationBusy=false;document.querySelectorAll(".vnv-translate-complete").forEach(b=>{b.disabled=false;b.textContent=(CONTROL_LABELS[lang]||CONTROL_LABELS.en)[0]});if(registryRefreshDeferred){registryRefreshDeferred=false;finishRegistryDisplay()}}
 }
 const normalize=s=>String(s).replace(/\s+/g," ").trim();
 function readPref(){try{return localStorage.getItem(KEY)}catch{return null}}
