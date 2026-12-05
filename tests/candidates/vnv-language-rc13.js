@@ -38,7 +38,7 @@ const PAGE_PRIVATE_SELECTOR="form,[contenteditable],[data-private],[data-learner
 // Section permission is display-only and limited to the initial audited DOM snapshot.
 const SECTION_STATIC_MODES=new Set(["public","navigation","curriculum","vocabulary"]);
 const SECTION_BOUNDARY="[data-i18n-section], [data-i18n-section-exclude]";
-const SECTION_EXCLUSIONS="input,button[aria-live],output,[role='status'],[role='alert'],[aria-live],[hidden],[aria-hidden='true'],template,[data-i18n-section-exclude],[data-i18n-section='protected'],[data-i18n-section='dynamic'],#middleEnrolledTools,#featureShowcase,#ecosystemPageResults,#ecosystemPanelGrid,#toolGrid,#networkGrid";
+const SECTION_EXCLUSIONS="input,button,output,[role='status'],[role='alert'],[aria-live],[hidden],[aria-hidden='true'],template,[data-i18n-section-exclude],[data-i18n-section='protected'],[data-i18n-section='dynamic'],#middleEnrolledTools,#featureShowcase,#ecosystemPageResults,#ecosystemPanelGrid,#toolGrid,#networkGrid";
 const SECTION_TEXT_HOST="h1,h2,h3,h4,h5,h6,p,li,dt,dd,th,td,caption,figcaption,label,a,button,strong,em,b,i,span,small,sub,sup";
 const sectionSources=new WeakMap();
 const sectionRoots=[];
@@ -64,7 +64,7 @@ function captureSectionSources(){
 }
 function eligibleSectionSource(n,source){
  const record=sectionSources.get(n);
- return !!(record&&n.isConnected&&record.root.isConnected&&record.parent===n.parentElement&&record.mode===record.root.getAttribute("data-i18n-section")&&sectionRootFor(n.parentElement)===record.root&&record.source===normalize(source));
+ return !!(record&&n.isConnected&&record.root.isConnected&&record.parent===n.parentElement&&record.mode===record.root.getAttribute("data-i18n-section")&&sectionRootFor(n.parentElement)===record.root&&record.source===normalize(source)&&(normalize(n.nodeValue)===record.source||n.nodeValue===lastRendered.get(n)));
 }
 // Aggregate only: no text, selectors, identifiers, or user data leave this report.
 function sectionCoverage(){
