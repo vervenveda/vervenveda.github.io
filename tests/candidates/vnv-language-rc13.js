@@ -80,7 +80,7 @@ function captureSectionSources(){
   while((n=walker.nextNode())){
    const parent=n.parentElement,source=normalize(n.nodeValue);
    if(sectionRootFor(parent)!==root||!parent.matches(SECTION_TEXT_HOST)||!shouldTranslateText(source)||source.length>4000||sensitiveCandidate(source))continue;
-   const record={root,parent,source,node:n,mode:entry.mode};
+   const record={root,parent,source,node:n,mode:entry.mode,rainAuthorized:root.getAttribute("data-i18n-conserve")==="public"&&!parent.closest("[data-i18n-conserve=\'exclude\']")};
    sectionSources.set(n,record);entry.nodes.push(record);
   }
   sectionRoots.push(entry);
@@ -604,7 +604,21 @@ async function completeMissingTranslations(options={}){
     }
     if(!active())break;
     if(!stillPublic())continue;
-    if(value){cacheTranslation(text,target,value.trim(),provider);if(provider==="mymemory")providerMetrics.myMemorySuccess++;else providerMetrics.browserSuccess++;}
+    if(value){
+     // Only fresh provider output from explicitly authorized, initially captured static
+     // section text can enter the optional reservoir. Display eligibility alone is insufficient.
+     const reservoir=window.VNVRainReservoir,policy=window.VNV_RAIN_REUSE_POLICY;
+     const approved=()=>active()&&originals.get(text).some(({node})=>{
+      if(!node||normalize(node.nodeValue)!==text||!eligibleSectionSource(node,text))return false;
+      const record=sectionSources.get(node);
+      return record?.rainAuthorized===true&&record.root.getAttribute("data-i18n-conserve")==="public"&&!node.parentElement.closest("[data-i18n-conserve='exclude']");
+     });
+     if(reservoir&&policy&&approved()){
+      try{await reservoir.conserve({source:text,translation:normalize(value),from:"en",to:target,provider,release:RELEASE,authorized:true,sourceType:"audited-static-public-text"},policy,approved)}catch{}
+     }
+     if(!active()||!stillPublic())continue;
+     cacheTranslation(text,target,value.trim(),provider);if(provider==="mymemory")providerMetrics.myMemorySuccess++;else providerMetrics.browserSuccess++;
+    }
     else{failed++;providerMetrics.failedPhrases++;}
     done++;if(done%3===0||done===remaining.length){translateTree(document.body);updateProgress(`${done}/${remaining.length} checked · ${failed} unavailable`)}
    }
