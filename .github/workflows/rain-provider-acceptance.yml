@@ -1,0 +1,25 @@
+name: RAIN provider acceptance
+on:
+  pull_request:
+    paths:
+      - 'tests/candidates/vnv-language-rc13.js'
+      - 'scripts/rain-provider-acceptance.mjs'
+      - '.github/workflows/rain-provider-acceptance.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'tests/candidates/vnv-language-rc13.js'
+      - 'scripts/rain-provider-acceptance.mjs'
+      - '.github/workflows/rain-provider-acceptance.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  isolated:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: node --check tests/candidates/vnv-language-rc13.js
+      - run: node --check scripts/rain-provider-acceptance.mjs
+      - run: node scripts/rain-provider-acceptance.mjs
