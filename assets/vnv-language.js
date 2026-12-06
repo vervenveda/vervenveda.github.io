@@ -84,13 +84,19 @@ const REGISTRY_FIELDS=Object.freeze({
  categories:["ecosystemCategoryGrid",".ecosystem-category-link > span"],
  panel:["ecosystemPanelGrid",".ecosystem-subgroup-title,.ecosystem-link-copy > strong,.ecosystem-link-copy > small"],
  index:["ecosystemPageResults",".complete-index-card > strong"],
- feature:["ecosystemFeatureShowcase","#featureTitle,#featureDescription,#featureVisualLabel,#featureKicker,#featureBreadcrumbs > [data-feature-category],#featureBreadcrumbs > [data-feature-subgroup]"]
+ feature:["ecosystemFeatureShowcase","#featureTitle,#featureDescription,#featureVisualLabel,#featureKicker,#featureBreadcrumbs > [data-feature-category],#featureBreadcrumbs > [data-feature-subgroup]"],
+ menu:["menuDrawer","#menuTitle,#menuDrawer > p,#menuDrawer > label[for=menuSearch],#menuContent .menu-branch-button strong,#menuContent .menu-branch-button small,#menuContent .menu-branch-back,#menuContent .menu-branch-title,#menuContent .menu-subgroup-title,#menuContent .menu-link strong,#menuContent .menu-link small"]
 });
+function publicMenuLeaf(el){
+ const rule=REGISTRY_FIELDS.menu;
+ return !!(el?.isConnected&&!el.children.length&&el.matches(rule[1])&&document.getElementById("menuDrawer")?.contains(el)&&el.closest("[role='dialog']")===document.getElementById("menuDrawer")&&el.closest("#menuOverlay")?.classList.contains("open")&&!el.closest("form,[contenteditable],[data-private],[data-learner],[data-student],[data-account],[data-i18n-no-online],[data-i18n-ignore],[data-vnv-no-dictionary],[autocomplete],#adminGate,dialog,[data-i18n-section='protected']"));
+}
+function registryBlocked(kind,el){return kind==="menu"?!publicMenuLeaf(el):ignored(el)||!!el.closest(PAGE_PRIVATE_SELECTOR)}
 let registryRefreshPending=false,registryRefreshDeferred=false;
 function registerRegistryDisplay(kind,element,source){
  if(!/^\/(?:index\.html)?$/.test(location.pathname)||!["vervenveda.com","www.vervenveda.com","vervenveda.github.io"].includes(location.hostname))return false;
  const rule=REGISTRY_FIELDS[kind];
- if(!rule||!element?.isConnected||element.children.length||!element.matches(rule[1])||!document.getElementById(rule[0])?.contains(element)||ignored(element)||element.closest(PAGE_PRIVATE_SELECTOR))return false;
+ if(!rule||!element?.isConnected||element.children.length||!element.matches(rule[1])||!document.getElementById(rule[0])?.contains(element)||registryBlocked(kind,element))return false;
  if(typeof source!=="string"||source!==normalize(element.textContent)||source.length<2||source.length>4000||sensitiveCandidate(source))return false;
  registrySources.set(element,{kind,source});
  translateTree(element);
@@ -99,7 +105,7 @@ function registerRegistryDisplay(kind,element,source){
 }
 function eligibleRegistrySource(n,source){
  const el=n.parentElement,entry=registrySources.get(el),rule=entry&&REGISTRY_FIELDS[entry.kind];
- return !!(rule&&n.isConnected&&!el.children.length&&el.matches(rule[1])&&document.getElementById(rule[0])?.contains(el)&&!ignored(el)&&!el.closest(PAGE_PRIVATE_SELECTOR)&&entry.source===normalize(source)&&(normalize(n.nodeValue)===entry.source||n.nodeValue===lastRendered.get(n)));
+ return !!(rule&&n.isConnected&&!el.children.length&&el.matches(rule[1])&&document.getElementById(rule[0])?.contains(el)&&!registryBlocked(entry.kind,el)&&entry.source===normalize(source)&&(normalize(n.nodeValue)===entry.source||n.nodeValue===lastRendered.get(n)));
 }
 function finishRegistryDisplay(){
  if(registryRefreshPending)return;
@@ -286,9 +292,9 @@ function translationEvidence(source,allowDraft=false){
 }
 function coverage(){
  const eligibleEvidence=Object.create(null);let eligibleTotal=0;
- const missing=new Set();let total=0,covered=0,ineligibleUntranslated=0,eligibleUntranslatedOccurrences=0;
+ const missing=new Set();let total=0,covered=0,ineligibleUntranslated=0,eligibleUntranslatedOccurrences=0,translatedWords=0,untranslatedWords=0;
  const evidence={"source-language":0,"locally-reviewed":0,"curated-public-copy":0,"composed-interface":0,"unreviewed-source-draft":0,"machine-or-browser-cache":0,"legacy-cache-draft":0,"untranslated":0};
- function count(source,eligible){const type=translationEvidence(source,eligible);if(eligible){eligibleTotal++;eligibleEvidence[type]=(eligibleEvidence[type]||0)+1;}total++;evidence[type]++;if(type==="untranslated"){if(eligible){missing.add(source);eligibleUntranslatedOccurrences++;}else ineligibleUntranslated++;}else covered++;}
+ function count(source,eligible){const type=translationEvidence(source,eligible);const words=(source.match(/[\p{L}\p{N}]+(?:[’\x27-][\p{L}\p{N}]+)*/gu)||[]).length;if(type==="untranslated")untranslatedWords+=words;else translatedWords+=words;if(eligible){eligibleTotal++;eligibleEvidence[type]=(eligibleEvidence[type]||0)+1;}total++;evidence[type]++;if(type==="untranslated"){if(eligible){missing.add(source);eligibleUntranslatedOccurrences++;}else ineligibleUntranslated++;}else covered++;}
 
  const walk=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;
  while((n=walk.nextNode())){if(!n.parentElement||ignored(n.parentElement))continue;
@@ -308,21 +314,27 @@ function coverage(){
  if(shouldTranslateText(titleState.source)){
   count(titleState.source,false);
  }
- return {language:lang,total,translated:covered,missing:missing.size,evidence,eligibleTotal,eligibleEvidence,eligibleUntranslatedOccurrences,ineligibleUntranslated,sovereignResources:{...sovereignResourceStatus},coverageMeaning:"Source-string lookup categories; missing list and samples contain explicitly marked static public display or vocabulary phrases, not private or dynamic content.",samples:[...missing].slice(0,20),untranslated:[...missing]};
+ return {language:lang,total,translated:covered,translatedWords,untranslatedWords,wordCountMeaning:"English source word occurrences in counted text and attributes; availability, not review accuracy",missing:missing.size,evidence,eligibleTotal,eligibleEvidence,eligibleUntranslatedOccurrences,ineligibleUntranslated,sovereignResources:{...sovereignResourceStatus},coverageMeaning:"Source-string lookup categories; missing list and samples contain explicitly marked static public display or vocabulary phrases, not private or dynamic content.",samples:[...missing].slice(0,20),untranslated:[...missing]};
 }
+const COMPACT_WORD_LABELS={"en":["words available","words remaining","Translation tools"],"es":["palabras disponibles","palabras pendientes","Herramientas de traducción"],"fr":["mots disponibles","mots restants","Outils de traduction"],"ar":["الكلمات المتاحة","الكلمات المتبقية","أدوات الترجمة"],"zh":["可用词数","剩余词数","翻译工具"],"de":["verfügbare Wörter","verbleibende Wörter","Übersetzungswerkzeuge"],"ru":["доступно слов","осталось слов","Инструменты перевода"],"pt":["palavras disponíveis","palavras restantes","Ferramentas de tradução"],"hi":["उपलब्ध शब्द","शेष शब्द","अनुवाद उपकरण"],"ja":["利用可能な単語","残りの単語","翻訳ツール"],"ko":["사용 가능한 단어","남은 단어","번역 도구"],"it":["parole disponibili","parole rimanenti","Strumenti di traduzione"],"bn":["উপলব্ধ শব্দ","অবশিষ্ট শব্দ","অনুবাদ সরঞ্জাম"]};
 function updateCoverage(){
  const c=coverage(),labels=CONTROL_LABELS[lang]||CONTROL_LABELS.en;
  for(const el of document.querySelectorAll("[data-vnv-coverage]")){
   // Show provenance rather than suggesting every available phrase is independently verified.
   const e=c.evidence;
   const drafts=e["unreviewed-source-draft"]+e["machine-or-browser-cache"]+e["legacy-cache-draft"];
-  const message=lang==="en"?labels[3]:
+  const compact=!!el.closest("[data-vnv-compact-translation]");
+  const message=compact?`${Math.round(100*c.translatedWords/Math.max(c.translatedWords+c.untranslatedWords,1))}% · ${c.translatedWords.toLocaleString(lang)} ✓ · ${c.untranslatedWords.toLocaleString(lang)} ${"×"}`:lang==="en"?labels[3]:
    `${Math.round(100*c.translated/Math.max(c.total,1))}% available · ${e["locally-reviewed"]} reviewed · ${e["curated-public-copy"]} curated · ${drafts} drafts · ${e.untranslated} untranslated`;
   if(el.textContent!==message)el.textContent=message;
   const hint="Source-string matches, not a human accuracy score. Composed interface: "+e["composed-interface"]+
    "; unreviewed source: "+e["unreviewed-source-draft"]+"; machine/browser cache: "+e["machine-or-browser-cache"]+
    "; original language: "+e["source-language"]+". Export Translation audit for full details.";
-  if(el.title!==hint)el.title=hint;
+  const words=COMPACT_WORD_LABELS[lang]||COMPACT_WORD_LABELS.en;
+  const detail=compact?`${words[0]}: ${c.translatedWords}; ${words[1]}: ${c.untranslatedWords}. English source word occurrences. `+hint:hint;
+  if(el.title!==detail)el.title=detail;
+  if(compact&&el.getAttribute("aria-label")!==detail)el.setAttribute("aria-label",detail);
+  if(compact){const summary=el.parentElement.querySelector(".vnv-compact-tools summary");if(summary){summary.title=words[2];if(summary.getAttribute("aria-label")!==words[2])summary.setAttribute("aria-label",words[2]);}}
   if(el.lang!=="en")el.lang="en";if(el.dir!=="ltr")el.dir="ltr";
  }
 }
@@ -399,7 +411,11 @@ function addCoverageControl(wrap){
  if(OFFLINE_ONLY){btn.title="Translate using an installed on-device browser model only";btn.textContent="On-device translation"}
  if(CURATED_ONLY)btn.hidden=true;
  const packs=document.createElement("button");packs.type="button";packs.className="vnv-translation-audit vnv-pack-control";packs.textContent="Packs";packs.setAttribute("data-i18n-ignore","");packs.setAttribute("aria-label","Public vocabulary packs");packs.addEventListener("click",openVocabularyPackControls);
- wrap.append(progress,btn,audit,packs);
+ if(document.querySelector("[data-vnv-compact-translation]")){
+  const details=document.createElement("details");details.className="vnv-compact-tools";
+  const summary=document.createElement("summary");summary.textContent="⋯";summary.setAttribute("aria-label","Translation tools");summary.title="Translation tools";
+  const panel=document.createElement("div");panel.className="vnv-compact-tools-panel";panel.append(btn,audit,packs);details.append(summary,panel);wrap.append(progress,details);
+ }else wrap.append(progress,btn,audit,packs);
 }
 async function localTranslator(target){
  const api=window.Translator;
@@ -430,7 +446,7 @@ async function onlineTranslate(src,target,allowed=()=>true){
  if(!txt||Number(payload.responseStatus||200)>=400)throw Error("Translation service rejected request");
  const holder=document.createElement("textarea");holder.innerHTML=txt;return holder.value;
 }
-function updateProgress(msg){for(const el of document.querySelectorAll("[data-vnv-coverage]"))el.textContent=msg}
+function updateProgress(msg){for(const el of document.querySelectorAll("[data-vnv-coverage]")){if(el.closest("[data-vnv-compact-translation]")){el.dataset.vnvProgress=msg;updateCoverage()}else el.textContent=msg}}
 async function completeMissingTranslations(options={}){
  const requestedLanguage=lang;
  await activateSovereignResources();
@@ -525,6 +541,7 @@ function translate(s,allowDraft=false){
  return sourceDictionaryDraft(source,sovereign)||retainedPublicDraft(source)||cachedTranslation(source,lang)||importedPublicDraft(source)||legacyPublicDraft(source)||null;
 }
 function ignored(el){
+ if(registrySources.get(el)?.kind==="menu"&&publicMenuLeaf(el))return false;
  return !!(el&&el.closest("script,style,noscript,svg,math,code,pre,textarea,select,option,form,[lang]:not(html):not([lang=en]),[contenteditable],#adminGate,[data-private],[data-student],[data-learner],[data-i18n-ignore],[data-account],[data-i18n-no-online],[data-vnv-no-dictionary],[autocomplete],dialog,[role='dialog'],.world-ribbon,.phrase-main,.phrase-translation,.phrase-language"));
 }
 function textTranslate(n){

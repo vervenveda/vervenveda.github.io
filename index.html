@@ -4340,6 +4340,14 @@ a.button,button.button {
   }
 </style>
 <style id="vnv-gateway-compact-header">
+/* Keep public drawer above both tickers without changing their closed-menu positions. */
+body.menu-open > #menuOverlay{z-index:2147482000!important}
+body > .site-header [data-vnv-compact-translation] #vnv-language-switch > label{display:none!important}
+body > .site-header [data-vnv-compact-translation] #vnv-language-switch{display:flex!important;align-items:center!important;justify-content:center!important;flex-wrap:nowrap!important;gap:7px!important;max-width:100%!important;overflow:visible!important;margin:0!important;padding:0!important}
+body > .site-header [data-vnv-compact-translation] [data-vnv-coverage]{max-width:none!important;white-space:nowrap!important;font-size:clamp(10px,1.1vw,16px)!important;color:inherit!important}
+body > .site-header [data-vnv-compact-translation] #vnv-language-select{min-width:0!important;width:auto!important;max-width:115px!important;font-size:16px!important}
+.vnv-compact-tools{position:relative;flex:none}.vnv-compact-tools summary{cursor:pointer;list-style:none;min-width:24px;text-align:center;font-size:18px}.vnv-compact-tools summary::-webkit-details-marker{display:none}.vnv-compact-tools-panel{position:absolute;top:100%;right:0;width:min(230px,calc(100vw - 24px));display:grid;gap:7px;padding:11px;background:#f5f0e4;color:#252b2b;border:1px solid #a89a79;border-radius:7px;z-index:10}.vnv-compact-tools-panel button{font-size:16px!important;white-space:normal!important}.vnv-compact-tools:not([open]) .vnv-compact-tools-panel{display:none}
+@media(max-width:480px){body > .site-header [data-vnv-compact-translation] #vnv-language-switch{gap:3px!important}body > .site-header [data-vnv-compact-translation] #vnv-language-select{max-width:82px!important;font-size:13px!important}}
 :root{--header-height:43px!important;--vnv-gateway-language-reserve:0px!important}
 body > .site-header{height:43px!important;min-height:43px!important}
 body > .site-header .shell.header-inner{display:grid!important;grid-template-columns:minmax(33px,1fr) minmax(0,max-content) minmax(33px,1fr)!important;column-gap:7px!important;height:100%!important}
@@ -4410,7 +4418,7 @@ body > .site-header :is(.brand-mark,.menu-button){width:33px!important;height:33
         <a href="#intelligence">NAIB</a>
       </nav>
 
-      <div class="vnv-header-language" data-vnv-language-slot data-i18n-ignore role="group" aria-label="Page translation tools"></div>
+      <div class="vnv-header-language" data-vnv-compact-translation data-vnv-language-slot data-i18n-ignore role="group" aria-label="Page translation tools"></div>
       <div class="header-actions">
         <a class="header-support" href="#support" aria-label="Support Verve N Veda Free Access">
           <span data-i18n-public data-i18n-domain="navigation">Support Free Access</span>
@@ -6008,6 +6016,22 @@ body > .site-header :is(.brand-mark,.menu-button){width:33px!important;height:33
         return sections;
       }
 
+      function registerPublicMenu(entries){
+        const api=window.VNVLanguage;
+        if(!api?.registerRegistryDisplay){
+          if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",()=>registerPublicMenu(entries),{once:true});
+          return;
+        }
+        for(const [el,source] of entries)if(el?.isConnected)api.registerRegistryDisplay("menu",el,String(source).replace(/\s+/g," ").trim());
+        api.finishRegistryDisplay();
+      }
+      function registerMenuChrome(){
+        registerPublicMenu([
+          [$("menuTitle"),"Verve N Veda Directory"],
+          [$("menuDrawer").querySelector(":scope > p"),"Choose a main folder to explore one branch of the ecosystem, or search across every connected public destination."],
+          [$("menuDrawer").querySelector("label[for='menuSearch']"),"Search the complete directory"]
+        ]);
+      }
       function renderMenuRoot(){
         activeMenuBranch="";
         const content=$("menuContent");
@@ -6024,6 +6048,7 @@ body > .site-header :is(.brand-mark,.menu-button){width:33px!important;height:33
                 <span class="menu-branch-arrow" aria-hidden="true">›</span>
               </button>`).join("")}
           </div>`;
+        registerPublicMenu([...content.querySelectorAll(".menu-branch-button")].flatMap((el,i)=>[[el.querySelector("strong"),MENU_BRANCHES[i].label],[el.querySelector("small"),MENU_BRANCHES[i].desc]]));
       }
 
       function renderMenuBranch(branchId){
@@ -6045,6 +6070,9 @@ body > .site-header :is(.brand-mark,.menu-button){width:33px!important;height:33
               </div>
             </section>`).join("") :
             '<p role="status" style="margin:22px 0;color:var(--ink-soft);font-size:13px">This branch is ready for registered destinations.</p>'}`;
+        const entries=[[content.querySelector(".menu-branch-back"),"← Main folders"],[content.querySelector(".menu-branch-title"),branch.label]];
+        [...content.querySelectorAll(".menu-subgroup")].forEach((el,i)=>{const section=sections[i];entries.push([el.querySelector(".menu-subgroup-title"),section.title]);[...el.querySelectorAll(".menu-link")].forEach((link,j)=>{const item=section.items[j];entries.push([link.querySelector("strong"),item.title],[link.querySelector("small"),item.desc||"Verve N Veda ecosystem destination."])})});
+        registerPublicMenu(entries);
         content.querySelector("[data-menu-home]")?.focus();
       }
 
@@ -6120,6 +6148,7 @@ body > .site-header :is(.brand-mark,.menu-button){width:33px!important;height:33
         const query = String(initialQuery || "");
         activeMenuBranch="";
         $("menuSearch").value = query;
+        registerMenuChrome();
         buildMenu(query);
         setTimeout(() => {
           $("menuSearch").focus();

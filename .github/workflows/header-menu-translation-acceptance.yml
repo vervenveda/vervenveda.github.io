@@ -1,0 +1,27 @@
+name: Header and menu translation acceptance
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'assets/vnv-language.js'
+      - 'scripts/header-menu-translation-acceptance.mjs'
+      - '.github/workflows/header-menu-translation-acceptance.yml'
+  pull_request:
+    paths:
+      - 'index.html'
+      - 'assets/vnv-language.js'
+      - 'scripts/header-menu-translation-acceptance.mjs'
+      - '.github/workflows/header-menu-translation-acceptance.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  isolated:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: node --check assets/vnv-language.js
+      - run: node --check scripts/header-menu-translation-acceptance.mjs
+      - run: node scripts/header-menu-translation-acceptance.mjs
