@@ -4,6 +4,11 @@
    Typography: Cinzel display; Brandon Grotesque / Nunito body.
    Minimum text size: 16px. No bold typography. */
 
+/* Self-hosted, unmodified SIL OFL fonts; licenses and source manifest in fonts/mathematics. */
+@font-face{font-family:Cinzel;src:url("./fonts/mathematics/cinzel-variable.ttf") format("truetype");font-style:normal;font-weight:400 900;font-display:swap}
+@font-face{font-family:Nunito;src:url("./fonts/mathematics/nunito-variable.ttf") format("truetype");font-style:normal;font-weight:200 1000;font-display:swap}
+@font-face{font-family:Nunito;src:url("./fonts/mathematics/nunito-italic-variable.ttf") format("truetype");font-style:italic;font-weight:200 1000;font-display:swap}
+
 :root{
   --kme-charcoal:#202724;
   --kme-charcoal-2:#303733;
