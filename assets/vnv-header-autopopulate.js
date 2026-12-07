@@ -268,6 +268,7 @@ function ensureLanguageSlot(root){
   const inner=root.querySelector(".vnv-header-inner");if(!inner)return;
   let slot=inner.querySelector("[data-vnv-language-slot]");
   if(!slot){slot=document.createElement("div");slot.className="vnv-header-language";slot.setAttribute("data-vnv-language-slot","");slot.setAttribute("data-i18n-ignore","");slot.setAttribute("role","group");slot.setAttribute("aria-label","Page translation tools");inner.insertBefore(slot,inner.querySelector(".vnv-header-menu-button"))}
+  slot.setAttribute("data-vnv-compact-translation","");
   document.dispatchEvent(new CustomEvent("vnv:header-ready"));
 }
 function update(root,options={}){
