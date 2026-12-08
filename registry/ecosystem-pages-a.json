@@ -1,6 +1,6 @@
 {
   "version": 4,
-  "generatedAt": "2026-12-07T08:56:56Z",
+  "generatedAt": "2026-12-08T02:35:31Z",
   "policy": "Automatically synchronized public HTML from approved Verve N Veda repositories; private/admin/backups/STOS/diagnostic/offline/helper/legacy surfaces excluded. New repositories require explicit ecosystem approval.",
   "part": "a",
   "pages": [
@@ -28653,6 +28653,14 @@
       "source": "Khaemenes Academy High School"
     },
     {
+      "title": "Entrance Recovery",
+      "url": "https://vervenveda.github.io/Khaemenes_High.github.io/courses/mathematics/algebra-1/entrance-recovery.html",
+      "repo": "Khaemenes_High.github.io",
+      "path": "courses/mathematics/algebra-1/entrance-recovery.html",
+      "category": "education",
+      "source": "Khaemenes Academy High School"
+    },
+    {
       "title": "Family",
       "url": "https://vervenveda.github.io/Khaemenes_High.github.io/courses/mathematics/algebra-1/family/",
       "repo": "Khaemenes_High.github.io",
@@ -30697,6 +30705,14 @@
       "url": "https://vervenveda.github.io/Khaemenes_High.github.io/courses/mathematics/algebra-2/assessments/weekly-mastery.html",
       "repo": "Khaemenes_High.github.io",
       "path": "courses/mathematics/algebra-2/assessments/weekly-mastery.html",
+      "category": "education",
+      "source": "Khaemenes Academy High School"
+    },
+    {
+      "title": "Entrance Recovery",
+      "url": "https://vervenveda.github.io/Khaemenes_High.github.io/courses/mathematics/algebra-2/entrance-recovery.html",
+      "repo": "Khaemenes_High.github.io",
+      "path": "courses/mathematics/algebra-2/entrance-recovery.html",
       "category": "education",
       "source": "Khaemenes Academy High School"
     },
@@ -33289,6 +33305,14 @@
       "url": "https://vervenveda.github.io/Khaemenes_High.github.io/courses/mathematics/geometry/assessments/weekly-mastery.html",
       "repo": "Khaemenes_High.github.io",
       "path": "courses/mathematics/geometry/assessments/weekly-mastery.html",
+      "category": "education",
+      "source": "Khaemenes Academy High School"
+    },
+    {
+      "title": "Entrance Recovery",
+      "url": "https://vervenveda.github.io/Khaemenes_High.github.io/courses/mathematics/geometry/entrance-recovery.html",
+      "repo": "Khaemenes_High.github.io",
+      "path": "courses/mathematics/geometry/entrance-recovery.html",
       "category": "education",
       "source": "Khaemenes Academy High School"
     },
@@ -48905,22 +48929,6 @@
       "url": "https://vervenveda.github.io/Khaemenes_High.github.io/courses/social-studies/grade-10/week-35/student-packet.html",
       "repo": "Khaemenes_High.github.io",
       "path": "courses/social-studies/grade-10/week-35/student-packet.html",
-      "category": "education",
-      "source": "Khaemenes Academy High School"
-    },
-    {
-      "title": "Teacher Guide",
-      "url": "https://vervenveda.github.io/Khaemenes_High.github.io/courses/social-studies/grade-10/week-35/teacher-guide.html",
-      "repo": "Khaemenes_High.github.io",
-      "path": "courses/social-studies/grade-10/week-35/teacher-guide.html",
-      "category": "education",
-      "source": "Khaemenes Academy High School"
-    },
-    {
-      "title": "Student Packet",
-      "url": "https://vervenveda.github.io/Khaemenes_High.github.io/courses/social-studies/grade-10/week-36/student-packet.html",
-      "repo": "Khaemenes_High.github.io",
-      "path": "courses/social-studies/grade-10/week-36/student-packet.html",
       "category": "education",
       "source": "Khaemenes Academy High School"
     }
