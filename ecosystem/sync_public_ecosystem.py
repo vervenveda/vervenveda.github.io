@@ -232,6 +232,8 @@ def main() -> int:
     generated_at = now_iso()
     master = json.loads(MASTER_PATH.read_text(encoding="utf-8"))
     entries = list(master.get("entries") or [])
+    # Scoped registry classifications override repository-wide defaults.
+    entry_by_path = {(str(e.get("repository", "")).lower(), str(e.get("path", ""))): e for e in entries}
     # The generated full-page catalog scans only this account. Other owners
     # may remain approved as curated public doorways in the same master.
     identities = {
@@ -319,6 +321,10 @@ def main() -> int:
             if item.get("type") != "blob":
                 continue
             path = str(item.get("path") or "")
+            registered = entry_by_path.get((key, path))
+            if registered and registered.get("status") == "internal":
+                catalog_excluded_count += 1
+                continue
             if not public_html_path(path):
                 if path.lower().endswith((".html", ".htm")):
                     catalog_excluded_count += 1
@@ -333,7 +339,7 @@ def main() -> int:
                 "url": page_url(repo_name, path),
                 "repo": repo_name,
                 "path": path,
-                "category": category,
+                "category": str(registered.get("category") or category) if registered else category,
                 "source": source,
             })
         synced_repositories.append(full_name)
