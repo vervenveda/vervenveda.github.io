@@ -22,6 +22,8 @@ from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 
+from directory_preflight import safe_path
+
 ROOT = Path(__file__).resolve().parents[1]
 MASTER_PATH = ROOT / "ecosystem" / "master-ecosystem-directory.json"
 CANDIDATES_PATH = ROOT / "ecosystem" / "discovered-candidates.json"
@@ -147,6 +149,8 @@ def recursive_tree(repo_full_name: str, branch: str) -> tuple[list[dict], bool]:
 
 def public_html_path(path: str) -> bool:
     normalized = path.strip("/")
+    if not safe_path(normalized):
+        return False
     if not normalized.lower().endswith((".html", ".htm")):
         return False
     parts = [part.lower() for part in normalized.split("/")]
