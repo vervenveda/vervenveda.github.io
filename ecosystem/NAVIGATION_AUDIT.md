@@ -1,6 +1,6 @@
 # Verve N Veda Public Navigation Audit
 
-Generated: 2026-12-08T16:40:40Z
+Generated: 2026-12-08T17:03:42Z
 
 STOS remains dormant and is excluded from this audit. No files are deleted or renamed automatically.
 
@@ -10,8 +10,8 @@ STOS remains dormant and is excluded from this audit. No files are deleted or re
 - Repository audit failures: 0
 - HTML files inspected: 13494
 - Broken local link references: 490
-- HTML pages not reachable from repository root index: 7839
-- HTML pages with no incoming in-repository link: 1970
+- HTML pages not reachable from repository root index: 7838
+- HTML pages with no incoming in-repository link: 1968
 - Exact duplicate groups: 0
 - Version/sibling groups requiring review: 5
 - Intentional semantic sibling groups: 6
@@ -29,7 +29,7 @@ STOS remains dormant and is excluded from this audit. No files are deleted or re
 - **artist1970/Hope.github.io** — broken 1; unreferenced 1; exact duplicates 0; version siblings 0.
 - **vervenveda/Khaemenes_Higher_Learning.github.io** — broken 0; unreferenced 305; exact duplicates 0; version siblings 0.
 - **vervenveda/Khaemenes_KinderGarden.github.io** — broken 0; unreferenced 123; exact duplicates 0; version siblings 0.
-- **vervenveda/proresource_hub.github.io** — broken 0; unreferenced 122; exact duplicates 0; version siblings 0.
+- **vervenveda/proresource_hub.github.io** — broken 0; unreferenced 120; exact duplicates 0; version siblings 0.
 - **vervenveda/aurora.github.io** — broken 0; unreferenced 44; exact duplicates 0; version siblings 0.
 - **vervenveda/Khaemenes_Preschool.github.io** — broken 0; unreferenced 37; exact duplicates 0; version siblings 0.
 - **vervenveda/theverifier.github.io** — broken 0; unreferenced 31; exact duplicates 0; version siblings 0.
