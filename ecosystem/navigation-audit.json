@@ -1,14 +1,14 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-07T16:57:34Z",
+  "generatedAt": "2026-12-08T16:40:40Z",
   "policy": "Read-only GitHub public navigation audit. STOS dormant/excluded. Findings are candidates for review, not automatic deletions.",
   "summary": {
     "repositoryCount": 41,
     "failedRepositoryCount": 0,
-    "htmlCount": 13491,
+    "htmlCount": 13494,
     "brokenLocalLinkCount": 490,
-    "rootOrphanHtmlCount": 7838,
-    "unreferencedHtmlCount": 1968,
+    "rootOrphanHtmlCount": 7839,
+    "unreferencedHtmlCount": 1970,
     "duplicateGroupCount": 0,
     "versionSiblingGroupCount": 5,
     "intentionalSiblingGroupCount": 6,
@@ -1363,11 +1363,11 @@
     },
     {
       "repository": "vervenveda/Khaemenes_High.github.io",
-      "htmlCount": 3791,
+      "htmlCount": 3794,
       "brokenLocalLinkCount": 27,
-      "rootReachableHtmlCount": 2473,
-      "rootOrphanHtmlCount": 1295,
-      "unreferencedHtmlCount": 554,
+      "rootReachableHtmlCount": 2474,
+      "rootOrphanHtmlCount": 1297,
+      "unreferencedHtmlCount": 556,
       "duplicateGroupCount": 0,
       "versionSiblingGroupCount": 5,
       "intentionalSiblingGroupCount": 6,
@@ -1578,6 +1578,7 @@
         "courses/language-arts/english-9/rubrics/speaking.html",
         "courses/language-arts/grades/grade-09/language-arts/index.html",
         "courses/mathematics/algebra-1/HIGH_SCHOOL_PROFILE_SNIPPET.html",
+        "courses/mathematics/algebra-1/entrance-recovery.html",
         "courses/mathematics/algebra-1/practice/core.html",
         "courses/mathematics/algebra-1/practice/extended.html",
         "courses/mathematics/algebra-1/practice/foundation.html",
@@ -1643,8 +1644,7 @@
         "courses/mathematics/algebra-1/units/unit-05/lessons/lesson-03-domain-range-from-tables-graphs-contexts.html",
         "courses/mathematics/algebra-1/units/unit-05/lessons/lesson-04-multiple-representations-function-rules.html",
         "courses/mathematics/algebra-1/units/unit-05/lessons/lesson-05-transformations-of-parent-functions.html",
-        "courses/mathematics/algebra-1/units/unit-05/lessons/lesson-06-piecewise-functions-discrete-models.html",
-        "courses/mathematics/algebra-1/units/unit-05/lessons/lesson-07-arithmetic-sequences-as-functions-inverse-thinking.html"
+        "courses/mathematics/algebra-1/units/unit-05/lessons/lesson-06-piecewise-functions-discrete-models.html"
       ],
       "unreferencedPages": [
         "assets/Learn-a-new-word.html",
@@ -1652,6 +1652,7 @@
         "courses/language-arts/english-9/grades/grade-09/index.html",
         "courses/language-arts/english-9/rubrics/index.html",
         "courses/mathematics/algebra-1/HIGH_SCHOOL_PROFILE_SNIPPET.html",
+        "courses/mathematics/algebra-1/entrance-recovery.html",
         "courses/mathematics/algebra-1/practice/core.html",
         "courses/mathematics/algebra-1/practice/extended.html",
         "courses/mathematics/algebra-1/practice/foundation.html",
@@ -1725,8 +1726,7 @@
         "courses/mathematics/algebra-1/units/unit-06/lessons/lesson-07-regression-residuals-model-limitations.html",
         "courses/mathematics/algebra-1/units/unit-06/lessons/lesson-08-linear-modelling-prediction-decision-making.html",
         "courses/mathematics/algebra-1/units/unit-06/practice/core.html",
-        "courses/mathematics/algebra-1/units/unit-06/practice/extended.html",
-        "courses/mathematics/algebra-1/units/unit-06/practice/foundation.html"
+        "courses/mathematics/algebra-1/units/unit-06/practice/extended.html"
       ],
       "duplicateGroups": [],
       "versionSiblingGroups": [
@@ -3398,8 +3398,8 @@
       "repository": "vervenveda/proresource_hub.github.io",
       "htmlCount": 157,
       "brokenLocalLinkCount": 0,
-      "rootReachableHtmlCount": 22,
-      "rootOrphanHtmlCount": 135,
+      "rootReachableHtmlCount": 23,
+      "rootOrphanHtmlCount": 134,
       "unreferencedHtmlCount": 122,
       "duplicateGroupCount": 0,
       "versionSiblingGroupCount": 0,
@@ -3410,7 +3410,6 @@
       "rootOrphans": [
         "ProResources_accessible_theme_index.html",
         "Protools/Atlas_Evidence_Analysis.html",
-        "Protools/Harmony's Haven Studio™ Multi-Track_index.html",
         "Protools/Khaemenes_Scientific_Calculator/Khaemenes_Scientific_Calculator_index.html",
         "Protools/PROSE/Editorial Suite/editingsuite_preview.html",
         "Protools/PROSE/Editorial Suite/suite-entrance_preview.html",
@@ -3487,7 +3486,8 @@
         "templates/packs/khaemenes-academic-core/student-reflection.html",
         "templates/packs/khaemenes-academic-core/study-guide.html",
         "templates/packs/khaemenes-mathematics-core/assessment-correction.html",
-        "templates/packs/khaemenes-mathematics-core/concept-reference.html"
+        "templates/packs/khaemenes-mathematics-core/concept-reference.html",
+        "templates/packs/khaemenes-mathematics-core/data-graph-study.html"
       ],
       "unreferencedPages": [
         "ProResources_accessible_theme_index.html",
