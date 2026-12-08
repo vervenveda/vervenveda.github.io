@@ -411,11 +411,27 @@ function addCoverageControl(wrap){
  if(OFFLINE_ONLY){btn.title="Translate using an installed on-device browser model only";btn.textContent="On-device translation"}
  if(CURATED_ONLY)btn.hidden=true;
  const packs=document.createElement("button");packs.type="button";packs.className="vnv-translation-audit vnv-pack-control";packs.textContent="Packs";packs.setAttribute("data-i18n-ignore","");packs.setAttribute("aria-label","Public vocabulary packs");packs.addEventListener("click",openVocabularyPackControls);
- if(document.querySelector("[data-vnv-compact-translation]")){
-  const details=document.createElement("details");details.className="vnv-compact-tools";
-  const summary=document.createElement("summary");summary.textContent="⋯";summary.setAttribute("aria-label","Translation tools");summary.title="Translation tools";
-  const panel=document.createElement("div");panel.className="vnv-compact-tools-panel";panel.append(btn,audit,packs);details.append(summary,panel);wrap.append(progress,details);
- }else wrap.append(progress,btn,audit,packs);
+ wrap.append(progress,btn,audit,packs);
+ if(document.querySelector("[data-vnv-compact-translation]"))compactControls(wrap);
+}
+function compactControls(wrap){
+ if(wrap.querySelector(".vnv-compact-tools"))return;
+ const controls=[...wrap.children].filter(el=>el.matches("button.vnv-translate-complete,button.vnv-translation-audit"));
+ if(!controls.length)return;
+ const details=document.createElement("details");details.className="vnv-compact-tools";
+ const summary=document.createElement("summary");summary.textContent="⋯";summary.setAttribute("aria-label","Translation tools");summary.title="Translation tools";
+ const panel=document.createElement("div");panel.className="vnv-compact-tools-panel";
+ // A top-layer popover escapes the header's intentionally clipped scrolling rail.
+ if(typeof panel.showPopover==="function"){
+  panel.setAttribute("popover","manual");
+  details.addEventListener("toggle",()=>{if(details.open){panel.showPopover();const r=summary.getBoundingClientRect();panel.style.top=Math.min(r.bottom+6,Math.max(0,innerHeight-panel.offsetHeight-8))+"px";panel.style.left=Math.max(8,Math.min(r.left,innerWidth-panel.offsetWidth-8))+"px"}else if(panel.matches(":popover-open"))panel.hidePopover()});
+  panel.addEventListener("click",e=>{if(e.target.closest("button"))details.open=false});
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&details.open){details.open=false;summary.focus()}});
+ }else{
+  // Older browsers retain accessible original controls rather than hide them in a clipped rail.
+  return;
+ }
+ panel.append(...controls);details.append(summary,panel);wrap.append(details);
 }
 async function localTranslator(target){
  const api=window.Translator;
@@ -878,6 +894,13 @@ html:root body :is(#vnv-language-switch,#vnv-language-switch-drawer) > :is(selec
  html:root body #vnv-language-rail #vnv-language-switch{justify-content:flex-start!important}
 }
 
+/* Compact tools remain in the top layer, outside the clipped header rail. */
+html:root body .vnv-compact-tools{flex:0 0 auto}
+html:root body .vnv-compact-tools>summary{cursor:pointer;list-style:none;font:400 18px/1.2 Nunito,Arial,sans-serif;padding:2px 8px;color:inherit}
+html:root body .vnv-compact-tools>summary::-webkit-details-marker{display:none}
+html:root body .vnv-compact-tools-panel[popover]{position:fixed;inset:auto;margin:0;padding:8px;border:1px solid #292827;border-radius:7px;background:#fffdf3;color:#292827;max-width:calc(100vw - 16px);max-height:calc(100vh - 16px);overflow:auto}
+html:root body .vnv-compact-tools-panel[popover]:popover-open{display:grid;gap:7px}
+html:root body .vnv-compact-tools-panel button{font:400 16px/1.4 Nunito,Arial,sans-serif;padding:7px 12px}
 /* Canonical header slot: keep the existing selector and all its event handlers. */
 html:root body [data-vnv-language-slot]{min-width:0;max-width:100%;width:max-content;height:33px;box-sizing:border-box;justify-self:center;overflow:hidden}
 html:root body [data-vnv-language-slot] #vnv-language-switch{height:33px!important;min-height:33px!important;max-height:33px!important;max-width:100%!important;margin:0!important;padding:2px 4px!important;gap:4px!important;position:static!important;overflow-x:auto!important;overflow-y:hidden!important;scrollbar-width:none;justify-content:safe center!important}
@@ -887,7 +910,7 @@ html:root body [data-vnv-language-slot] #vnv-language-switch > label{position:ab
 @media(max-width:1000px){html:root body [data-vnv-language-slot]{width:100%;max-width:max-content}html:root body [data-vnv-language-slot] #vnv-language-switch{justify-content:flex-start!important}}
 `;
 document.head.append(styles);
-function mountHeaderSelector(){const slot=document.querySelector("[data-vnv-language-slot]"),wrap=document.getElementById("vnv-language-switch");if(!slot||!wrap)return false;if(wrap.parentElement!==slot){const previous=wrap.parentElement;slot.append(wrap);if(previous?.id==="vnv-language-rail"&&!previous.children.length)previous.remove()}return true}
+function mountHeaderSelector(){const slot=document.querySelector("[data-vnv-language-slot]"),wrap=document.getElementById("vnv-language-switch");if(!slot||!wrap)return false;if(wrap.parentElement!==slot){const previous=wrap.parentElement;slot.append(wrap);if(previous?.id==="vnv-language-rail"&&!previous.children.length)previous.remove()}if(slot.hasAttribute("data-vnv-compact-translation"))compactControls(wrap);updateCoverage();return true}
 document.addEventListener("vnv:header-ready",mountHeaderSelector);
 function makeSelector(){
  if(document.getElementById("vnv-language-switch")){mountHeaderSelector();return}
