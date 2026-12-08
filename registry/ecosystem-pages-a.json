@@ -1,6 +1,6 @@
 {
   "version": 4,
-  "generatedAt": "2026-12-08T17:02:23Z",
+  "generatedAt": "2026-12-08T17:22:34Z",
   "policy": "Automatically synchronized public HTML from approved Verve N Veda repositories; private/admin/backups/STOS/diagnostic/offline/helper/legacy surfaces excluded. New repositories require explicit ecosystem approval.",
   "part": "a",
   "pages": [
@@ -2737,7 +2737,7 @@
       "url": "https://vervenveda.github.io/Khaemenes_Academy.github.io/Health_learning/Health_is_wealth_6weeks_index.html",
       "repo": "Khaemenes_Academy.github.io",
       "path": "Health_learning/Health_is_wealth_6weeks_index.html",
-      "category": "education",
+      "category": "health",
       "source": "Adult Scholar Enrollment"
     },
     {
@@ -2753,7 +2753,7 @@
       "url": "https://vervenveda.github.io/Khaemenes_Academy.github.io/Health_learning/wellness_workshop_index.html",
       "repo": "Khaemenes_Academy.github.io",
       "path": "Health_learning/wellness_workshop_index.html",
-      "category": "education",
+      "category": "health",
       "source": "Adult Scholar Enrollment"
     },
     {
@@ -2761,7 +2761,7 @@
       "url": "https://vervenveda.github.io/Khaemenes_Academy.github.io/Health_learning/workout_builder_index.html",
       "repo": "Khaemenes_Academy.github.io",
       "path": "Health_learning/workout_builder_index.html",
-      "category": "education",
+      "category": "health",
       "source": "Adult Scholar Enrollment"
     },
     {
@@ -20217,7 +20217,7 @@
       "url": "https://vervenveda.github.io/Khaemenes_Elementary.github.io/",
       "repo": "Khaemenes_Elementary.github.io",
       "path": "index.html",
-      "category": "civic",
+      "category": "education",
       "source": "Khaemenes Elementary"
     },
     {
@@ -48913,22 +48913,6 @@
       "url": "https://vervenveda.github.io/Khaemenes_High.github.io/courses/social-studies/grade-10/week-34/student-packet.html",
       "repo": "Khaemenes_High.github.io",
       "path": "courses/social-studies/grade-10/week-34/student-packet.html",
-      "category": "education",
-      "source": "Khaemenes Academy High School"
-    },
-    {
-      "title": "Teacher Guide",
-      "url": "https://vervenveda.github.io/Khaemenes_High.github.io/courses/social-studies/grade-10/week-34/teacher-guide.html",
-      "repo": "Khaemenes_High.github.io",
-      "path": "courses/social-studies/grade-10/week-34/teacher-guide.html",
-      "category": "education",
-      "source": "Khaemenes Academy High School"
-    },
-    {
-      "title": "Student Packet",
-      "url": "https://vervenveda.github.io/Khaemenes_High.github.io/courses/social-studies/grade-10/week-35/student-packet.html",
-      "repo": "Khaemenes_High.github.io",
-      "path": "courses/social-studies/grade-10/week-35/student-packet.html",
       "category": "education",
       "source": "Khaemenes Academy High School"
     }

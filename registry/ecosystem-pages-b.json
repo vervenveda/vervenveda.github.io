@@ -1,9 +1,25 @@
 {
   "version": 4,
-  "generatedAt": "2026-12-08T17:02:23Z",
+  "generatedAt": "2026-12-08T17:22:34Z",
   "policy": "Automatically synchronized public HTML from approved Verve N Veda repositories; private/admin/backups/STOS/diagnostic/offline/helper/legacy surfaces excluded. New repositories require explicit ecosystem approval.",
   "part": "b",
   "pages": [
+    {
+      "title": "Teacher Guide",
+      "url": "https://vervenveda.github.io/Khaemenes_High.github.io/courses/social-studies/grade-10/week-34/teacher-guide.html",
+      "repo": "Khaemenes_High.github.io",
+      "path": "courses/social-studies/grade-10/week-34/teacher-guide.html",
+      "category": "education",
+      "source": "Khaemenes Academy High School"
+    },
+    {
+      "title": "Student Packet",
+      "url": "https://vervenveda.github.io/Khaemenes_High.github.io/courses/social-studies/grade-10/week-35/student-packet.html",
+      "repo": "Khaemenes_High.github.io",
+      "path": "courses/social-studies/grade-10/week-35/student-packet.html",
+      "category": "education",
+      "source": "Khaemenes Academy High School"
+    },
     {
       "title": "Teacher Guide",
       "url": "https://vervenveda.github.io/Khaemenes_High.github.io/courses/social-studies/grade-10/week-35/teacher-guide.html",
@@ -28289,7 +28305,7 @@
       "url": "https://vervenveda.github.io/Khaemenes_KinderGarden.github.io/apps/Weather_planetarium_index.html",
       "repo": "Khaemenes_KinderGarden.github.io",
       "path": "apps/Weather_planetarium_index.html",
-      "category": "education",
+      "category": "weather",
       "source": "Khaemenes Kinder Garden"
     },
     {
@@ -44377,7 +44393,7 @@
       "url": "https://vervenveda.github.io/Khaemenes_Preschool.github.io/apps/art_drawing_tool_index.html",
       "repo": "Khaemenes_Preschool.github.io",
       "path": "apps/art_drawing_tool_index.html",
-      "category": "education",
+      "category": "creative",
       "source": "Khaemenes Preschool · Crechè"
     },
     {
@@ -45457,7 +45473,7 @@
       "url": "https://vervenveda.github.io/PLERASearch.github.io/apps/External_index.html",
       "repo": "PLERASearch.github.io",
       "path": "apps/External_index.html",
-      "category": "research",
+      "category": "professional",
       "source": "PLERA Search"
     },
     {
@@ -45465,7 +45481,7 @@
       "url": "https://vervenveda.github.io/PLERASearch.github.io/apps/Insurance_index.html",
       "repo": "PLERASearch.github.io",
       "path": "apps/Insurance_index.html",
-      "category": "research",
+      "category": "professional",
       "source": "PLERA Search"
     },
     {
@@ -45473,7 +45489,7 @@
       "url": "https://vervenveda.github.io/PLERASearch.github.io/apps/PLERA_Search_Gate_index.html",
       "repo": "PLERASearch.github.io",
       "path": "apps/PLERA_Search_Gate_index.html",
-      "category": "research",
+      "category": "professional",
       "source": "PLERA Search"
     },
     {
@@ -45481,7 +45497,7 @@
       "url": "https://vervenveda.github.io/PLERASearch.github.io/apps/PLERA_search_pro_index.html",
       "repo": "PLERASearch.github.io",
       "path": "apps/PLERA_search_pro_index.html",
-      "category": "research",
+      "category": "professional",
       "source": "PLERA Search"
     },
     {
@@ -45489,7 +45505,7 @@
       "url": "https://vervenveda.github.io/PLERASearch.github.io/apps/Shopping_index.html",
       "repo": "PLERASearch.github.io",
       "path": "apps/Shopping_index.html",
-      "category": "research",
+      "category": "professional",
       "source": "PLERA Search"
     },
     {
@@ -45497,7 +45513,7 @@
       "url": "https://vervenveda.github.io/PLERASearch.github.io/",
       "repo": "PLERASearch.github.io",
       "path": "index.html",
-      "category": "research",
+      "category": "professional",
       "source": "PLERA Search"
     },
     {
@@ -45505,7 +45521,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/categories/assets/",
       "repo": "proresource_hub.github.io",
       "path": "categories/assets/index.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -45513,7 +45529,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/categories/code/",
       "repo": "proresource_hub.github.io",
       "path": "categories/code/index.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -45521,7 +45537,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/categories/design/",
       "repo": "proresource_hub.github.io",
       "path": "categories/design/index.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -45529,7 +45545,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/categories/files/",
       "repo": "proresource_hub.github.io",
       "path": "categories/files/index.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -45537,7 +45553,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/categories/",
       "repo": "proresource_hub.github.io",
       "path": "categories/index.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -45545,7 +45561,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/categories/media/",
       "repo": "proresource_hub.github.io",
       "path": "categories/media/index.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -45553,7 +45569,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/categories/network/",
       "repo": "proresource_hub.github.io",
       "path": "categories/network/index.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -45561,7 +45577,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/categories/productivity/",
       "repo": "proresource_hub.github.io",
       "path": "categories/productivity/index.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -45569,7 +45585,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/categories/research/",
       "repo": "proresource_hub.github.io",
       "path": "categories/research/index.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -45577,7 +45593,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/categories/systems/",
       "repo": "proresource_hub.github.io",
       "path": "categories/systems/index.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -45585,7 +45601,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/categories/writing/",
       "repo": "proresource_hub.github.io",
       "path": "categories/writing/index.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -45601,7 +45617,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/ProResources_accessible_theme_index.html",
       "repo": "proresource_hub.github.io",
       "path": "ProResources_accessible_theme_index.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -45609,7 +45625,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/ProReSources_updated_index.html",
       "repo": "proresource_hub.github.io",
       "path": "ProReSources_updated_index.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -45617,7 +45633,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/Protools/Atlas_Evidence_Analysis.html",
       "repo": "proresource_hub.github.io",
       "path": "Protools/Atlas_Evidence_Analysis.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -45625,7 +45641,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/Protools/DailySpark%E2%84%A2_task_studio_index.html",
       "repo": "proresource_hub.github.io",
       "path": "Protools/DailySpark™_task_studio_index.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -45633,7 +45649,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/Protools/empire-systems-lab_index.html",
       "repo": "proresource_hub.github.io",
       "path": "Protools/empire-systems-lab_index.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -45641,7 +45657,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/Protools/Evidence_Citation_Studio/",
       "repo": "proresource_hub.github.io",
       "path": "Protools/Evidence_Citation_Studio/index.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -45649,7 +45665,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/Protools/Evidence_Citation_Studio/lab-resource-cloud.html",
       "repo": "proresource_hub.github.io",
       "path": "Protools/Evidence_Citation_Studio/lab-resource-cloud.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -45657,7 +45673,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/Protools/Evidence_Citation_Studio/studio-core.html",
       "repo": "proresource_hub.github.io",
       "path": "Protools/Evidence_Citation_Studio/studio-core.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -45665,7 +45681,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/Protools/FleaPit%E2%84%A2%20Protected%20Media%20Hub_index.html",
       "repo": "proresource_hub.github.io",
       "path": "Protools/FleaPit™ Protected Media Hub_index.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -45681,7 +45697,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/Protools/Harmony%27s%20Haven%20Studio%E2%84%A2%20Multi-Track_index.html",
       "repo": "proresource_hub.github.io",
       "path": "Protools/Harmony's Haven Studio™ Multi-Track_index.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -45689,7 +45705,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/Protools/KhaeClean%E2%84%A2_index.html",
       "repo": "proresource_hub.github.io",
       "path": "Protools/KhaeClean™_index.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -45697,7 +45713,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/Protools/Khaemenes_Scientific_Calculator/",
       "repo": "proresource_hub.github.io",
       "path": "Protools/Khaemenes_Scientific_Calculator/index.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -45705,7 +45721,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/Protools/Khaemenes_Scientific_Calculator/Khaemenes_Scientific_Calculator_index.html",
       "repo": "proresource_hub.github.io",
       "path": "Protools/Khaemenes_Scientific_Calculator/Khaemenes_Scientific_Calculator_index.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -45717,27 +45733,11 @@
       "source": "ProReSources"
     },
     {
-      "title": "Ohmic Cad",
-      "url": "https://vervenveda.github.io/proresource_hub.github.io/Protools/Ohmic_CAD_index.html",
-      "repo": "proresource_hub.github.io",
-      "path": "Protools/Ohmic_CAD_index.html",
-      "category": "professional",
-      "source": "ProReSources"
-    },
-    {
-      "title": "Ohmic Cad Studio",
-      "url": "https://vervenveda.github.io/proresource_hub.github.io/Protools/Ohmic_CAD_Studio.html",
-      "repo": "proresource_hub.github.io",
-      "path": "Protools/Ohmic_CAD_Studio.html",
-      "category": "professional",
-      "source": "ProReSources"
-    },
-    {
       "title": "Plera™ Search Gate",
       "url": "https://vervenveda.github.io/proresource_hub.github.io/Protools/PLERA%E2%84%A2%20Search%20Gate_index.html",
       "repo": "proresource_hub.github.io",
       "path": "Protools/PLERA™ Search Gate_index.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -45745,7 +45745,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/Protools/PROSE/Editorial%20Suite/editingsuite_index.html",
       "repo": "proresource_hub.github.io",
       "path": "Protools/PROSE/Editorial Suite/editingsuite_index.html",
-      "category": "professional",
+      "category": "editorial",
       "source": "ProReSources"
     },
     {
@@ -45753,7 +45753,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/Protools/PROSE/Editorial%20Suite/editingsuite_preview.html",
       "repo": "proresource_hub.github.io",
       "path": "Protools/PROSE/Editorial Suite/editingsuite_preview.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -45761,7 +45761,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/Protools/PROSE/Editorial%20Suite/editorial-suite_core.html",
       "repo": "proresource_hub.github.io",
       "path": "Protools/PROSE/Editorial Suite/editorial-suite_core.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -45769,7 +45769,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/Protools/PROSE/Editorial%20Suite/suite-entrance_preview.html",
       "repo": "proresource_hub.github.io",
       "path": "Protools/PROSE/Editorial Suite/suite-entrance_preview.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -45777,7 +45777,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/Protools/PROSE/editorial-gateway.html",
       "repo": "proresource_hub.github.io",
       "path": "Protools/PROSE/editorial-gateway.html",
-      "category": "professional",
+      "category": "editorial",
       "source": "ProReSources"
     },
     {
@@ -45785,7 +45785,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/Protools/PROSE/Handwriting%20Lab/handwriting-lab.html",
       "repo": "proresource_hub.github.io",
       "path": "Protools/PROSE/Handwriting Lab/handwriting-lab.html",
-      "category": "professional",
+      "category": "editorial",
       "source": "ProReSources"
     },
     {
@@ -45793,7 +45793,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/Protools/PROSE/writers-studio.html",
       "repo": "proresource_hub.github.io",
       "path": "Protools/PROSE/writers-studio.html",
-      "category": "professional",
+      "category": "editorial",
       "source": "ProReSources"
     },
     {
@@ -45809,7 +45809,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/Protools/SixBit_Bun_Studio_index.html",
       "repo": "proresource_hub.github.io",
       "path": "Protools/SixBit_Bun_Studio_index.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -45817,7 +45817,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/templates/after-action-review.html",
       "repo": "proresource_hub.github.io",
       "path": "templates/after-action-review.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -45825,7 +45825,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/templates/annotated-bibliography.html",
       "repo": "proresource_hub.github.io",
       "path": "templates/annotated-bibliography.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -45833,7 +45833,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/templates/annual-report.html",
       "repo": "proresource_hub.github.io",
       "path": "templates/annual-report.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -45841,7 +45841,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/templates/apology-letter.html",
       "repo": "proresource_hub.github.io",
       "path": "templates/apology-letter.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -45849,7 +45849,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/templates/appeal-letter.html",
       "repo": "proresource_hub.github.io",
       "path": "templates/appeal-letter.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -45857,7 +45857,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/templates/artist-statement.html",
       "repo": "proresource_hub.github.io",
       "path": "templates/artist-statement.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -45865,7 +45865,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/templates/board-resolution.html",
       "repo": "proresource_hub.github.io",
       "path": "templates/board-resolution.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -45873,7 +45873,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/templates/book-proposal.html",
       "repo": "proresource_hub.github.io",
       "path": "templates/book-proposal.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -45881,7 +45881,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/templates/book-review.html",
       "repo": "proresource_hub.github.io",
       "path": "templates/book-review.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -45889,7 +45889,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/templates/book-synopsis.html",
       "repo": "proresource_hub.github.io",
       "path": "templates/book-synopsis.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -45897,7 +45897,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/templates/business-plan.html",
       "repo": "proresource_hub.github.io",
       "path": "templates/business-plan.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -45905,7 +45905,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/templates/case-study.html",
       "repo": "proresource_hub.github.io",
       "path": "templates/case-study.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -45913,7 +45913,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/templates/change-request.html",
       "repo": "proresource_hub.github.io",
       "path": "templates/change-request.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -45921,7 +45921,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/templates/childrens-story.html",
       "repo": "proresource_hub.github.io",
       "path": "templates/childrens-story.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -45929,7 +45929,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/templates/community-proposal.html",
       "repo": "proresource_hub.github.io",
       "path": "templates/community-proposal.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -45937,7 +45937,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/templates/comparative-analysis.html",
       "repo": "proresource_hub.github.io",
       "path": "templates/comparative-analysis.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -45945,7 +45945,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/templates/complaint-letter.html",
       "repo": "proresource_hub.github.io",
       "path": "templates/complaint-letter.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -45953,7 +45953,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/templates/condolence-letter.html",
       "repo": "proresource_hub.github.io",
       "path": "templates/condolence-letter.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -45961,7 +45961,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/templates/course-syllabus.html",
       "repo": "proresource_hub.github.io",
       "path": "templates/course-syllabus.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -45969,7 +45969,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/templates/cover-letter.html",
       "repo": "proresource_hub.github.io",
       "path": "templates/cover-letter.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -45977,7 +45977,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/templates/curriculum-vitae.html",
       "repo": "proresource_hub.github.io",
       "path": "templates/curriculum-vitae.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -45985,7 +45985,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/templates/daily-checklist.html",
       "repo": "proresource_hub.github.io",
       "path": "templates/daily-checklist.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -45993,7 +45993,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/templates/decision-memo.html",
       "repo": "proresource_hub.github.io",
       "path": "templates/decision-memo.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -46001,7 +46001,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/templates/donor-thank-you-letter.html",
       "repo": "proresource_hub.github.io",
       "path": "templates/donor-thank-you-letter.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -46009,7 +46009,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/templates/editorial-calendar.html",
       "repo": "proresource_hub.github.io",
       "path": "templates/editorial-calendar.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -46017,7 +46017,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/templates/ethical-will.html",
       "repo": "proresource_hub.github.io",
       "path": "templates/ethical-will.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -46025,7 +46025,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/templates/eulogy.html",
       "repo": "proresource_hub.github.io",
       "path": "templates/eulogy.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -46033,7 +46033,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/templates/exhibition-proposal.html",
       "repo": "proresource_hub.github.io",
       "path": "templates/exhibition-proposal.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -46041,7 +46041,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/templates/family-history.html",
       "repo": "proresource_hub.github.io",
       "path": "templates/family-history.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -46049,7 +46049,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/templates/fundraising-letter.html",
       "repo": "proresource_hub.github.io",
       "path": "templates/fundraising-letter.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -46057,7 +46057,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/templates/grant-proposal.html",
       "repo": "proresource_hub.github.io",
       "path": "templates/grant-proposal.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -46065,7 +46065,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/templates/handoff-document.html",
       "repo": "proresource_hub.github.io",
       "path": "templates/handoff-document.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -46073,7 +46073,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/templates/implementation-plan.html",
       "repo": "proresource_hub.github.io",
       "path": "templates/implementation-plan.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -46081,7 +46081,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/templates/incident-report.html",
       "repo": "proresource_hub.github.io",
       "path": "templates/incident-report.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -46089,7 +46089,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/templates/interview-preparation.html",
       "repo": "proresource_hub.github.io",
       "path": "templates/interview-preparation.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -46097,7 +46097,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/templates/issue-log.html",
       "repo": "proresource_hub.github.io",
       "path": "templates/issue-log.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -46105,7 +46105,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/templates/job-description.html",
       "repo": "proresource_hub.github.io",
       "path": "templates/job-description.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -46113,7 +46113,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/templates/lab-report.html",
       "repo": "proresource_hub.github.io",
       "path": "templates/lab-report.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -46121,7 +46121,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/templates/lesson-plan.html",
       "repo": "proresource_hub.github.io",
       "path": "templates/lesson-plan.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -46129,7 +46129,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/templates/literature-review.html",
       "repo": "proresource_hub.github.io",
       "path": "templates/literature-review.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -46137,7 +46137,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/templates/media-kit.html",
       "repo": "proresource_hub.github.io",
       "path": "templates/media-kit.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -46145,7 +46145,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/templates/meeting-agenda.html",
       "repo": "proresource_hub.github.io",
       "path": "templates/meeting-agenda.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -46153,7 +46153,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/templates/meeting-brief.html",
       "repo": "proresource_hub.github.io",
       "path": "templates/meeting-brief.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -46161,7 +46161,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/templates/memoir-chapter.html",
       "repo": "proresource_hub.github.io",
       "path": "templates/memoir-chapter.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -46169,7 +46169,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/templates/newsletter.html",
       "repo": "proresource_hub.github.io",
       "path": "templates/newsletter.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -46177,7 +46177,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/templates/obituary.html",
       "repo": "proresource_hub.github.io",
       "path": "templates/obituary.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -46185,7 +46185,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/templates/offer-letter.html",
       "repo": "proresource_hub.github.io",
       "path": "templates/offer-letter.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -46193,7 +46193,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/templates/packs/khaemenes-academic-core/academic-notes.html",
       "repo": "proresource_hub.github.io",
       "path": "templates/packs/khaemenes-academic-core/academic-notes.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -46201,7 +46201,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/templates/packs/khaemenes-academic-core/assessment-rubric.html",
       "repo": "proresource_hub.github.io",
       "path": "templates/packs/khaemenes-academic-core/assessment-rubric.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -46209,7 +46209,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/templates/packs/khaemenes-academic-core/assignment-brief.html",
       "repo": "proresource_hub.github.io",
       "path": "templates/packs/khaemenes-academic-core/assignment-brief.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -46217,7 +46217,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/templates/packs/khaemenes-academic-core/exam-review-plan.html",
       "repo": "proresource_hub.github.io",
       "path": "templates/packs/khaemenes-academic-core/exam-review-plan.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -46225,7 +46225,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/templates/packs/khaemenes-academic-core/learning-goals-plan.html",
       "repo": "proresource_hub.github.io",
       "path": "templates/packs/khaemenes-academic-core/learning-goals-plan.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -46233,7 +46233,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/templates/packs/khaemenes-academic-core/peer-review.html",
       "repo": "proresource_hub.github.io",
       "path": "templates/packs/khaemenes-academic-core/peer-review.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -46241,7 +46241,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/templates/packs/khaemenes-academic-core/problem-set.html",
       "repo": "proresource_hub.github.io",
       "path": "templates/packs/khaemenes-academic-core/problem-set.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -46249,7 +46249,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/templates/packs/khaemenes-academic-core/project-reflection.html",
       "repo": "proresource_hub.github.io",
       "path": "templates/packs/khaemenes-academic-core/project-reflection.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -46257,7 +46257,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/templates/packs/khaemenes-academic-core/reading-response.html",
       "repo": "proresource_hub.github.io",
       "path": "templates/packs/khaemenes-academic-core/reading-response.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -46265,7 +46265,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/templates/packs/khaemenes-academic-core/seminar-discussion.html",
       "repo": "proresource_hub.github.io",
       "path": "templates/packs/khaemenes-academic-core/seminar-discussion.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -46273,7 +46273,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/templates/packs/khaemenes-academic-core/student-reflection.html",
       "repo": "proresource_hub.github.io",
       "path": "templates/packs/khaemenes-academic-core/student-reflection.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -46281,7 +46281,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/templates/packs/khaemenes-academic-core/study-guide.html",
       "repo": "proresource_hub.github.io",
       "path": "templates/packs/khaemenes-academic-core/study-guide.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -46289,7 +46289,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/templates/packs/khaemenes-mathematics-core/assessment-correction.html",
       "repo": "proresource_hub.github.io",
       "path": "templates/packs/khaemenes-mathematics-core/assessment-correction.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -46297,7 +46297,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/templates/packs/khaemenes-mathematics-core/concept-reference.html",
       "repo": "proresource_hub.github.io",
       "path": "templates/packs/khaemenes-mathematics-core/concept-reference.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -46305,7 +46305,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/templates/packs/khaemenes-mathematics-core/data-graph-study.html",
       "repo": "proresource_hub.github.io",
       "path": "templates/packs/khaemenes-mathematics-core/data-graph-study.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -46313,7 +46313,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/templates/packs/khaemenes-mathematics-core/error-analysis.html",
       "repo": "proresource_hub.github.io",
       "path": "templates/packs/khaemenes-mathematics-core/error-analysis.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -46321,7 +46321,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/templates/packs/khaemenes-mathematics-core/math-model-study.html",
       "repo": "proresource_hub.github.io",
       "path": "templates/packs/khaemenes-mathematics-core/math-model-study.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -46329,7 +46329,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/templates/packs/khaemenes-mathematics-core/mathematical-reasoning.html",
       "repo": "proresource_hub.github.io",
       "path": "templates/packs/khaemenes-mathematics-core/mathematical-reasoning.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -46337,7 +46337,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/templates/packs/khaemenes-mathematics-core/problem-solving-journal.html",
       "repo": "proresource_hub.github.io",
       "path": "templates/packs/khaemenes-mathematics-core/problem-solving-journal.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -46345,7 +46345,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/templates/packs/khaemenes-mathematics-core/proof-framework.html",
       "repo": "proresource_hub.github.io",
       "path": "templates/packs/khaemenes-mathematics-core/proof-framework.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -46353,7 +46353,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/templates/packs/khaemenes-mathematics-core/vocabulary-conjecture.html",
       "repo": "proresource_hub.github.io",
       "path": "templates/packs/khaemenes-mathematics-core/vocabulary-conjecture.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -46361,7 +46361,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/templates/packs/khaemenes-mathematics-core/worked-example.html",
       "repo": "proresource_hub.github.io",
       "path": "templates/packs/khaemenes-mathematics-core/worked-example.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -46369,7 +46369,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/templates/packs/khaemenes-scholarly-publishing/counterexample-studio.html",
       "repo": "proresource_hub.github.io",
       "path": "templates/packs/khaemenes-scholarly-publishing/counterexample-studio.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -46377,7 +46377,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/templates/packs/khaemenes-scholarly-publishing/course-reading.html",
       "repo": "proresource_hub.github.io",
       "path": "templates/packs/khaemenes-scholarly-publishing/course-reading.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -46385,7 +46385,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/templates/packs/khaemenes-scholarly-publishing/final-examination.html",
       "repo": "proresource_hub.github.io",
       "path": "templates/packs/khaemenes-scholarly-publishing/final-examination.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -46393,7 +46393,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/templates/packs/khaemenes-scholarly-publishing/instructor-guide.html",
       "repo": "proresource_hub.github.io",
       "path": "templates/packs/khaemenes-scholarly-publishing/instructor-guide.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -46401,7 +46401,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/templates/packs/khaemenes-scholarly-publishing/mastery-assessment.html",
       "repo": "proresource_hub.github.io",
       "path": "templates/packs/khaemenes-scholarly-publishing/mastery-assessment.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -46409,7 +46409,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/templates/packs/khaemenes-scholarly-publishing/mathematical-investigation-lab.html",
       "repo": "proresource_hub.github.io",
       "path": "templates/packs/khaemenes-scholarly-publishing/mathematical-investigation-lab.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -46417,7 +46417,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/templates/packs/khaemenes-scholarly-publishing/midterm-examination.html",
       "repo": "proresource_hub.github.io",
       "path": "templates/packs/khaemenes-scholarly-publishing/midterm-examination.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -46425,7 +46425,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/templates/packs/khaemenes-scholarly-publishing/proof-workshop.html",
       "repo": "proresource_hub.github.io",
       "path": "templates/packs/khaemenes-scholarly-publishing/proof-workshop.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -46433,7 +46433,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/templates/packs/khaemenes-scholarly-publishing/research-brief.html",
       "repo": "proresource_hub.github.io",
       "path": "templates/packs/khaemenes-scholarly-publishing/research-brief.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -46441,7 +46441,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/templates/packs/khaemenes-scholarly-publishing/solution-commentary.html",
       "repo": "proresource_hub.github.io",
       "path": "templates/packs/khaemenes-scholarly-publishing/solution-commentary.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -46449,7 +46449,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/templates/packs/khaemenes-scholarly-publishing/source-commentary.html",
       "repo": "proresource_hub.github.io",
       "path": "templates/packs/khaemenes-scholarly-publishing/source-commentary.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -46457,7 +46457,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/templates/packs/khaemenes-scholarly-publishing/theorem-proof-exposition.html",
       "repo": "proresource_hub.github.io",
       "path": "templates/packs/khaemenes-scholarly-publishing/theorem-proof-exposition.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -46465,7 +46465,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/templates/performance-review.html",
       "repo": "proresource_hub.github.io",
       "path": "templates/performance-review.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -46473,7 +46473,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/templates/personal-journal-entry.html",
       "repo": "proresource_hub.github.io",
       "path": "templates/personal-journal-entry.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -46481,7 +46481,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/templates/personal-statement.html",
       "repo": "proresource_hub.github.io",
       "path": "templates/personal-statement.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -46489,7 +46489,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/templates/petition.html",
       "repo": "proresource_hub.github.io",
       "path": "templates/petition.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -46497,7 +46497,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/templates/podcast-script.html",
       "repo": "proresource_hub.github.io",
       "path": "templates/podcast-script.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -46505,7 +46505,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/templates/policy-document.html",
       "repo": "proresource_hub.github.io",
       "path": "templates/policy-document.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -46513,7 +46513,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/templates/portfolio-narrative.html",
       "repo": "proresource_hub.github.io",
       "path": "templates/portfolio-narrative.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -46521,7 +46521,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/templates/press-release.html",
       "repo": "proresource_hub.github.io",
       "path": "templates/press-release.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -46529,7 +46529,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/templates/professional-bio.html",
       "repo": "proresource_hub.github.io",
       "path": "templates/professional-bio.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -46537,7 +46537,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/templates/professional-letter.html",
       "repo": "proresource_hub.github.io",
       "path": "templates/professional-letter.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -46545,7 +46545,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/templates/program-plan.html",
       "repo": "proresource_hub.github.io",
       "path": "templates/program-plan.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -46553,7 +46553,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/templates/project-brief.html",
       "repo": "proresource_hub.github.io",
       "path": "templates/project-brief.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -46561,7 +46561,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/templates/project-charter.html",
       "repo": "proresource_hub.github.io",
       "path": "templates/project-charter.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -46569,7 +46569,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/templates/project-proposal.html",
       "repo": "proresource_hub.github.io",
       "path": "templates/project-proposal.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -46577,7 +46577,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/templates/project-status-report.html",
       "repo": "proresource_hub.github.io",
       "path": "templates/project-status-report.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -46585,7 +46585,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/templates/public-comment.html",
       "repo": "proresource_hub.github.io",
       "path": "templates/public-comment.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -46593,7 +46593,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/templates/public-records-request.html",
       "repo": "proresource_hub.github.io",
       "path": "templates/public-records-request.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -46601,7 +46601,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/templates/query-letter.html",
       "repo": "proresource_hub.github.io",
       "path": "templates/query-letter.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -46609,7 +46609,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/templates/recommendation-letter.html",
       "repo": "proresource_hub.github.io",
       "path": "templates/recommendation-letter.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -46617,7 +46617,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/templates/representative-letter.html",
       "repo": "proresource_hub.github.io",
       "path": "templates/representative-letter.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -46625,7 +46625,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/templates/research-paper.html",
       "repo": "proresource_hub.github.io",
       "path": "templates/research-paper.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -46633,7 +46633,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/templates/resignation-letter.html",
       "repo": "proresource_hub.github.io",
       "path": "templates/resignation-letter.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -46641,7 +46641,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/templates/resume.html",
       "repo": "proresource_hub.github.io",
       "path": "templates/resume.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -46649,7 +46649,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/templates/risk-assessment.html",
       "repo": "proresource_hub.github.io",
       "path": "templates/risk-assessment.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -46657,7 +46657,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/templates/scholarship-essay.html",
       "repo": "proresource_hub.github.io",
       "path": "templates/scholarship-essay.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -46665,7 +46665,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/templates/speech-address.html",
       "repo": "proresource_hub.github.io",
       "path": "templates/speech-address.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -46673,7 +46673,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/templates/sponsorship-proposal.html",
       "repo": "proresource_hub.github.io",
       "path": "templates/sponsorship-proposal.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -46681,7 +46681,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/templates/standard-operating-procedure.html",
       "repo": "proresource_hub.github.io",
       "path": "templates/standard-operating-procedure.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -46689,7 +46689,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/templates/strategic-plan.html",
       "repo": "proresource_hub.github.io",
       "path": "templates/strategic-plan.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -46697,7 +46697,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/templates/testimony.html",
       "repo": "proresource_hub.github.io",
       "path": "templates/testimony.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -46705,7 +46705,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/templates/thank-you-letter.html",
       "repo": "proresource_hub.github.io",
       "path": "templates/thank-you-letter.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -46713,7 +46713,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/templates/thesis-proposal.html",
       "repo": "proresource_hub.github.io",
       "path": "templates/thesis-proposal.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -46721,7 +46721,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/templates/video-script.html",
       "repo": "proresource_hub.github.io",
       "path": "templates/video-script.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -46729,7 +46729,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/templates/volunteer-recruitment-letter.html",
       "repo": "proresource_hub.github.io",
       "path": "templates/volunteer-recruitment-letter.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -46737,7 +46737,7 @@
       "url": "https://vervenveda.github.io/proresource_hub.github.io/templates/wedding-vows.html",
       "repo": "proresource_hub.github.io",
       "path": "templates/wedding-vows.html",
-      "category": "professional",
+      "category": "education",
       "source": "ProReSources"
     },
     {
@@ -48829,35 +48829,11 @@
       "source": "Verve N Veda Public Gateway"
     },
     {
-      "title": "Matrix",
-      "url": "https://vervenveda.com/assessment-engine/mentor/matrix/",
-      "repo": "vervenveda.github.io",
-      "path": "assessment-engine/mentor/matrix/index.html",
-      "category": "education",
-      "source": "Verve N Veda Public Gateway"
-    },
-    {
       "title": "Beta",
       "url": "https://vervenveda.com/beta/",
       "repo": "vervenveda.github.io",
       "path": "beta/index.html",
-      "category": "education",
-      "source": "Verve N Veda Public Gateway"
-    },
-    {
-      "title": "Cloud",
-      "url": "https://vervenveda.com/cloud/",
-      "repo": "vervenveda.github.io",
-      "path": "cloud/index.html",
-      "category": "education",
-      "source": "Verve N Veda Public Gateway"
-    },
-    {
-      "title": "Directory Agi",
-      "url": "https://vervenveda.com/core/directory-agi/",
-      "repo": "vervenveda.github.io",
-      "path": "core/directory-agi/index.html",
-      "category": "education",
+      "category": "civic",
       "source": "Verve N Veda Public Gateway"
     },
     {
@@ -48865,7 +48841,7 @@
       "url": "https://vervenveda.com/",
       "repo": "vervenveda.github.io",
       "path": "index.html",
-      "category": "education",
+      "category": "gateway",
       "source": "Verve N Veda Public Gateway"
     },
     {
@@ -48881,7 +48857,7 @@
       "url": "https://vervenveda.com/privacy-policy.html",
       "repo": "vervenveda.github.io",
       "path": "privacy-policy.html",
-      "category": "education",
+      "category": "civic",
       "source": "Verve N Veda Public Gateway"
     },
     {
@@ -48889,7 +48865,7 @@
       "url": "https://vervenveda.com/privacy_policy.html",
       "repo": "vervenveda.github.io",
       "path": "privacy_policy.html",
-      "category": "education",
+      "category": "civic",
       "source": "Verve N Veda Public Gateway"
     },
     {
