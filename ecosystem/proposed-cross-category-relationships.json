@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "status": "proposed",
+  "status": "implemented",
   "purpose": "Owner-directed primary category classification for the scoped application set; no runtime activation yet.",
   "sourceRegistryBlob": "20db490098bf50dbbf6c45231f8d344fa893534f",
   "categoryLabels": {
@@ -108,12 +108,14 @@
     {
       "id": "pro-ohmic-gateway",
       "currentCategory": "professional",
-      "proposedCategory": "education"
+      "proposedCategory": "professional",
+      "disposition": "internal; excluded from public discovery"
     },
     {
       "id": "pro-ohmic",
       "currentCategory": "professional",
-      "proposedCategory": "education"
+      "proposedCategory": "professional",
+      "disposition": "internal; excluded from public discovery"
     },
     {
       "id": "pro-empire",
@@ -141,6 +143,8 @@
     "unlistedEntries": "Retain existing classifications, including other 333 infrastructure and unrelated ecosystem branches.",
     "templates": "Discover through PROSE gateway and suite; no separate canonical template-library identity or route established.",
     "localPlera": "Keep distinct local route pending lineage verification.",
-    "protectedStudios": "Retain dedicated gateways and existing access paths."
+    "protectedStudios": "Retain dedicated gateways and existing access paths.",
+    "ohmic": "Preserve both source routes; exclude from public discovery; not an access-control change.",
+    "aranaea": "Pending exact approved diagnostic entry point; no new registration."
   }
 }
