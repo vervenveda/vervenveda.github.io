@@ -29,6 +29,9 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: Test catalog boundary contract
+        run: python3 -m unittest discover -s ecosystem/tests -p test_catalog_boundary.py
+
       - name: Synchronize approved public ecosystem
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -72,6 +75,9 @@ jobs:
               f"{status['syncedRepositoryCount']} approved repositories."
           )
           PY
+
+      - name: Verify canonical directory boundary before publication
+        run: python3 ecosystem/directory_preflight.py
 
       - name: Commit synchronized registries
         shell: bash
