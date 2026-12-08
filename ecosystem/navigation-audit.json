@@ -1,13 +1,13 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-08T17:03:42Z",
+  "generatedAt": "2026-12-08T17:22:21Z",
   "policy": "Read-only GitHub public navigation audit. STOS dormant/excluded. Findings are candidates for review, not automatic deletions.",
   "summary": {
     "repositoryCount": 41,
     "failedRepositoryCount": 0,
     "htmlCount": 13494,
     "brokenLocalLinkCount": 490,
-    "rootOrphanHtmlCount": 7838,
+    "rootOrphanHtmlCount": 7840,
     "unreferencedHtmlCount": 1968,
     "duplicateGroupCount": 0,
     "versionSiblingGroupCount": 5,
@@ -3398,8 +3398,8 @@
       "repository": "vervenveda/proresource_hub.github.io",
       "htmlCount": 157,
       "brokenLocalLinkCount": 0,
-      "rootReachableHtmlCount": 24,
-      "rootOrphanHtmlCount": 133,
+      "rootReachableHtmlCount": 22,
+      "rootOrphanHtmlCount": 135,
       "unreferencedHtmlCount": 120,
       "duplicateGroupCount": 0,
       "versionSiblingGroupCount": 0,
@@ -3411,6 +3411,8 @@
         "ProReSources_updated_index.html",
         "ProResources_accessible_theme_index.html",
         "Protools/Khaemenes_Scientific_Calculator/Khaemenes_Scientific_Calculator_index.html",
+        "Protools/Ohmic_CAD_Studio.html",
+        "Protools/Ohmic_CAD_index.html",
         "Protools/PROSE/Editorial Suite/editingsuite_preview.html",
         "Protools/PROSE/Editorial Suite/suite-entrance_preview.html",
         "categories/assets/index.html",
@@ -3485,9 +3487,7 @@
         "templates/packs/khaemenes-academic-core/student-reflection.html",
         "templates/packs/khaemenes-academic-core/study-guide.html",
         "templates/packs/khaemenes-mathematics-core/assessment-correction.html",
-        "templates/packs/khaemenes-mathematics-core/concept-reference.html",
-        "templates/packs/khaemenes-mathematics-core/data-graph-study.html",
-        "templates/packs/khaemenes-mathematics-core/error-analysis.html"
+        "templates/packs/khaemenes-mathematics-core/concept-reference.html"
       ],
       "unreferencedPages": [
         "ProResources_accessible_theme_index.html",
