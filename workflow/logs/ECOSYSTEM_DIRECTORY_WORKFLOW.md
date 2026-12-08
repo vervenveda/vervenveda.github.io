@@ -21,8 +21,8 @@
 | PRH-FA02A/A.1 | Read-only inventory and lineage inspection | 939 tree entries at inspected snapshot; no deletions |
 | VNV-ED01 | Source audit complete | Master registry 198 entries, 185 public; professional branch 8 |
 | VNV-ED01A/B | MERGED; static post-merge verification PASS | VNV PR #61 |
-| VNV-ED01C | PROPOSED | Cross-category relationships |
-| VNV-ED01D | PROPOSED | Complete public page catalog audit |
+| VNV-ED01C | PROPOSAL RECORDED | 18 canonical ID relationships; runtime activation pending |
+| VNV-ED01D | ENUMERATION PASS; BOUNDARY HOLD | 12,232 records; two boundary exceptions, four unmatched mentor entries |
 | VNV-ED02A/B | PROPOSED | Hamburger/search and ticker/toolbar connectivity |
 | VNV-ED03 | PROPOSED | Comprehensive cross-repository regression |
 
@@ -65,3 +65,24 @@ Documentation-only ledger addition; no application, registry, public catalog or 
 ### Next work
 
 VNV-ED01C: determine cross-category relationships without duplicate IDs or URLs. VNV-ED01D: independently verify catalog shards, counts, route lineage and public eligibility. Inspect live directory and workflows before claiming runtime certification.
+
+## 2026-12-08 · VNV-ED01C/D
+
+PR #62 merge verified: a79bcf4eb63415a30cc07d08b7202e7cf218d069.
+
+## Snapshot
+Master registry blob: 20db490098bf50dbbf6c45231f8d344fa893534f; 208 entries, 195 active public. Catalog A blob 6d8657b9b88edd6cfd25ed095e8c64bc77740bf5; B blob 35e7537172a274a145cfa4aa820ab98463ef3f3a. Both generated 2026-12-08T17:02:23Z.
+
+## Verification
+- Both catalog JSON documents parsed: 6,116 each, 12,232 total, 36 distinct repository labels, 12,232 distinct exact URLs. Counts and timestamps agree with master metadata.
+- Normalized repository basename and trailing-directory index.html matching: 191/195 visible master entries represented, including 18/18 professional. This is path coverage, not live HTTP certification; repository basename matching may not disambiguate owners.
+- Four unmatched mentor entries: mentor-zelle, mentor-archaemenes, mentor-eiren, mentor-hope. Review cross-account catalog discovery; preserve their active master entries.
+- Two catalog records fail a static reproduction of the preflight path-boundary rules, one in Khaemenes_Academy.github.io and one in Khaemenes_High.github.io. Do not republish their paths here. Inspect generator/validator parity and regenerate only after review. Full Python preflight not executed.
+- ProReSources: 155 records, including 116 templates and 39 other HTML surfaces. Includes alternative gateways, preview recovery and engine documents. Preserve underlying files; determine catalog eligibility individually.
+- Cross-category proposal: 18 existing canonical IDs, no new application identities or URLs. All source IDs verified active/free-public/visible, primary category retained. See ecosystem/proposed-cross-category-relationships.json. This is a proposal, not runtime activation; protected studios retain existing gateway navigation.
+- Local PLERA Search Gate and master PLERA Search Gate are different paths; equivalence not established.
+
+## Next
+Prioritize catalog boundary correction and mentor coverage investigation, then implement relationship rendering after policy review. No source files, catalog shards, master registry, access controls or applications changed. Full CI/browser/HTTP checks not run.
+
+Detailed record: [VNV-ED01CD](../../docs/workflows/VNV-ED01CD-20261208.md). Relationship proposal: [canonical ID map](../../ecosystem/proposed-cross-category-relationships.json).
