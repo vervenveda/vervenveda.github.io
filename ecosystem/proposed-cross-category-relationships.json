@@ -1,141 +1,146 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "status": "proposed",
-  "purpose": "Reviewable cross-category discovery relationships keyed only to existing master directory IDs; not consumed by live navigation yet.",
+  "purpose": "Owner-directed primary category classification for the scoped application set; no runtime activation yet.",
   "sourceRegistryBlob": "20db490098bf50dbbf6c45231f8d344fa893534f",
-  "relationships": [
-    {
-      "id": "pro-citation",
-      "primaryCategory": "professional",
-      "relatedCategories": [
-        "research",
-        "education"
-      ]
-    },
-    {
-      "id": "pro-cloud",
-      "primaryCategory": "professional",
-      "relatedCategories": [
-        "research",
-        "education"
-      ]
-    },
-    {
-      "id": "pro-atlas",
-      "primaryCategory": "professional",
-      "relatedCategories": [
-        "research"
-      ]
-    },
+  "categoryLabels": {
+    "editorial": "Editorial",
+    "communication": "Communication",
+    "professional": "Professional",
+    "education": "Education"
+  },
+  "assignments": [
     {
       "id": "pro-prose-gateway",
-      "primaryCategory": "professional",
-      "relatedCategories": [
-        "creative",
-        "education"
-      ]
+      "currentCategory": "professional",
+      "proposedCategory": "editorial"
     },
     {
       "id": "pro-prose-suite",
-      "primaryCategory": "professional",
-      "relatedCategories": [
-        "creative",
-        "education"
-      ]
+      "currentCategory": "professional",
+      "proposedCategory": "editorial"
     },
     {
       "id": "pro-handwriting",
-      "primaryCategory": "professional",
-      "relatedCategories": [
-        "education"
-      ]
+      "currentCategory": "professional",
+      "proposedCategory": "editorial"
     },
     {
       "id": "pro-writers",
-      "primaryCategory": "professional",
-      "relatedCategories": [
-        "creative"
-      ]
-    },
-    {
-      "id": "pro-harmony",
-      "primaryCategory": "professional",
-      "relatedCategories": [
-        "creative"
-      ]
-    },
-    {
-      "id": "pro-sixbit-gateway",
-      "primaryCategory": "professional",
-      "relatedCategories": [
-        "creative"
-      ]
-    },
-    {
-      "id": "pro-fleapit-gateway",
-      "primaryCategory": "professional",
-      "relatedCategories": [
-        "creative"
-      ]
-    },
-    {
-      "id": "pro-calculator",
-      "primaryCategory": "professional",
-      "relatedCategories": [
-        "education"
-      ]
-    },
-    {
-      "id": "pro-empire",
-      "primaryCategory": "professional",
-      "relatedCategories": [
-        "education",
-        "research"
-      ]
-    },
-    {
-      "id": "pro-ohmic-gateway",
-      "primaryCategory": "professional",
-      "relatedCategories": [
-        "creative",
-        "education"
-      ]
+      "currentCategory": "professional",
+      "proposedCategory": "editorial"
     },
     {
       "id": "network-333",
-      "primaryCategory": "communication",
-      "relatedCategories": [
-        "professional"
-      ]
+      "currentCategory": "communication",
+      "proposedCategory": "communication"
     },
     {
       "id": "333-hollo",
-      "primaryCategory": "communication",
-      "relatedCategories": [
-        "professional"
-      ]
+      "currentCategory": "communication",
+      "proposedCategory": "communication"
+    },
+    {
+      "id": "333-even",
+      "currentCategory": "communication",
+      "proposedCategory": "communication"
     },
     {
       "id": "333-kansee",
-      "primaryCategory": "communication",
-      "relatedCategories": [
-        "professional"
-      ]
+      "currentCategory": "communication",
+      "proposedCategory": "communication"
     },
     {
       "id": "333-bazaar",
-      "primaryCategory": "communication",
-      "relatedCategories": [
-        "creative",
-        "professional"
-      ]
+      "currentCategory": "communication",
+      "proposedCategory": "communication"
+    },
+    {
+      "id": "plera",
+      "currentCategory": "research",
+      "proposedCategory": "professional"
     },
     {
       "id": "plera-gate",
-      "primaryCategory": "research",
-      "relatedCategories": [
-        "professional"
-      ]
+      "currentCategory": "research",
+      "proposedCategory": "professional"
+    },
+    {
+      "id": "plera-pro",
+      "currentCategory": "research",
+      "proposedCategory": "professional"
+    },
+    {
+      "id": "pro-sixbit-gateway",
+      "currentCategory": "professional",
+      "proposedCategory": "professional"
+    },
+    {
+      "id": "pro-khaezip",
+      "currentCategory": "professional",
+      "proposedCategory": "professional"
+    },
+    {
+      "id": "pro-fleapit-gateway",
+      "currentCategory": "professional",
+      "proposedCategory": "professional"
+    },
+    {
+      "id": "pro-citation",
+      "currentCategory": "professional",
+      "proposedCategory": "education"
+    },
+    {
+      "id": "pro-cloud",
+      "currentCategory": "professional",
+      "proposedCategory": "education"
+    },
+    {
+      "id": "pro-atlas",
+      "currentCategory": "professional",
+      "proposedCategory": "education"
+    },
+    {
+      "id": "pro-calculator",
+      "currentCategory": "professional",
+      "proposedCategory": "education"
+    },
+    {
+      "id": "pro-ohmic-gateway",
+      "currentCategory": "professional",
+      "proposedCategory": "education"
+    },
+    {
+      "id": "pro-ohmic",
+      "currentCategory": "professional",
+      "proposedCategory": "education"
+    },
+    {
+      "id": "pro-empire",
+      "currentCategory": "professional",
+      "proposedCategory": "education"
+    },
+    {
+      "id": "pro-harmony",
+      "currentCategory": "professional",
+      "proposedCategory": "education"
+    },
+    {
+      "id": "pro-dailyspark",
+      "currentCategory": "professional",
+      "proposedCategory": "education"
+    },
+    {
+      "id": "pro-khaeclean",
+      "currentCategory": "professional",
+      "proposedCategory": "education"
     }
-  ]
+  ],
+  "preservation": {
+    "unchangedGateway": "proresources",
+    "unlistedEntries": "Retain existing classifications, including other 333 infrastructure and unrelated ecosystem branches.",
+    "templates": "Discover through PROSE gateway and suite; no separate canonical template-library identity or route established.",
+    "localPlera": "Keep distinct local route pending lineage verification.",
+    "protectedStudios": "Retain dedicated gateways and existing access paths."
+  }
 }
