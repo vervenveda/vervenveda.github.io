@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 1,
+  "status": "proposed",
+  "purpose": "Reviewable cross-category discovery relationships keyed only to existing master directory IDs; not consumed by live navigation yet.",
+  "sourceRegistryBlob": "20db490098bf50dbbf6c45231f8d344fa893534f",
+  "relationships": [
+    {
+      "id": "pro-citation",
+      "primaryCategory": "professional",
+      "relatedCategories": [
+        "research",
+        "education"
+      ]
+    },
+    {
+      "id": "pro-cloud",
+      "primaryCategory": "professional",
+      "relatedCategories": [
+        "research",
+        "education"
+      ]
+    },
+    {
+      "id": "pro-atlas",
+      "primaryCategory": "professional",
+      "relatedCategories": [
+        "research"
+      ]
+    },
+    {
+      "id": "pro-prose-gateway",
+      "primaryCategory": "professional",
+      "relatedCategories": [
+        "creative",
+        "education"
+      ]
+    },
+    {
+      "id": "pro-prose-suite",
+      "primaryCategory": "professional",
+      "relatedCategories": [
+        "creative",
+        "education"
+      ]
+    },
+    {
+      "id": "pro-handwriting",
+      "primaryCategory": "professional",
+      "relatedCategories": [
+        "education"
+      ]
+    },
+    {
+      "id": "pro-writers",
+      "primaryCategory": "professional",
+      "relatedCategories": [
+        "creative"
+      ]
+    },
+    {
+      "id": "pro-harmony",
+      "primaryCategory": "professional",
+      "relatedCategories": [
+        "creative"
+      ]
+    },
+    {
+      "id": "pro-sixbit-gateway",
+      "primaryCategory": "professional",
+      "relatedCategories": [
+        "creative"
+      ]
+    },
+    {
+      "id": "pro-fleapit-gateway",
+      "primaryCategory": "professional",
+      "relatedCategories": [
+        "creative"
+      ]
+    },
+    {
+      "id": "pro-calculator",
+      "primaryCategory": "professional",
+      "relatedCategories": [
+        "education"
+      ]
+    },
+    {
+      "id": "pro-empire",
+      "primaryCategory": "professional",
+      "relatedCategories": [
+        "education",
+        "research"
+      ]
+    },
+    {
+      "id": "pro-ohmic-gateway",
+      "primaryCategory": "professional",
+      "relatedCategories": [
+        "creative",
+        "education"
+      ]
+    },
+    {
+      "id": "network-333",
+      "primaryCategory": "communication",
+      "relatedCategories": [
+        "professional"
+      ]
+    },
+    {
+      "id": "333-hollo",
+      "primaryCategory": "communication",
+      "relatedCategories": [
+        "professional"
+      ]
+    },
+    {
+      "id": "333-kansee",
+      "primaryCategory": "communication",
+      "relatedCategories": [
+        "professional"
+      ]
+    },
+    {
+      "id": "333-bazaar",
+      "primaryCategory": "communication",
+      "relatedCategories": [
+        "creative",
+        "professional"
+      ]
+    },
+    {
+      "id": "plera-gate",
+      "primaryCategory": "research",
+      "relatedCategories": [
+        "professional"
+      ]
+    }
+  ]
+}
