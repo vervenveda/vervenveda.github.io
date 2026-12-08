@@ -21,7 +21,7 @@
 | PRH-FA02A/A.1 | Read-only inventory and lineage inspection | 939 tree entries at inspected snapshot; no deletions |
 | VNV-ED01 | Source audit complete | Master registry 198 entries, 185 public; professional branch 8 |
 | VNV-ED01A/B | MERGED; static post-merge verification PASS | VNV PR #61 |
-| VNV-ED01C | PROPOSAL RECORDED | 18 canonical ID relationships; runtime activation pending |
+| VNV-ED01C | PROPOSAL RECORDED | Owner-directed four-category classification; runtime activation pending |
 | VNV-ED01D | ENUMERATION PASS; BOUNDARY HOLD | 12,232 records; two boundary exceptions, four unmatched mentor entries |
 | VNV-ED02A/B | PROPOSED | Hamburger/search and ticker/toolbar connectivity |
 | VNV-ED03 | PROPOSED | Comprehensive cross-repository regression |
@@ -86,3 +86,7 @@ Master registry blob: 20db490098bf50dbbf6c45231f8d344fa893534f; 208 entries, 195
 Prioritize catalog boundary correction and mentor coverage investigation, then implement relationship rendering after policy review. No source files, catalog shards, master registry, access controls or applications changed. Full CI/browser/HTTP checks not run.
 
 Detailed record: [VNV-ED01CD](../../docs/workflows/VNV-ED01CD-20261208.md). Relationship proposal: [canonical ID map](../../ecosystem/proposed-cross-category-relationships.json).
+
+## Owner classification revision — 2026-12-08
+
+Owner replaced the earlier cross-category proposal with four primary categories: Editorial (PROSE gateway/suite, Handwriting Lab, Writers Studio); Communication (333 Network, HOLLO, E=Ven Mail, KANSEE, Bazaar Art Live); Professional (PLERA Search family, SixBit Bun, KhaeZip, FleaPit); Education (remaining scoped professional applications: Evidence Studio, Lab Resource Cloud, Atlas, calculator, OHMIC gateway/studio, Empire Systems Lab, Harmony's Haven, DailySpark, KhaeClean). 25 existing IDs checked, each assigned once. ProReSources umbrella gateway and unrelated existing categories/333 infrastructure retained. Template Library remains reachable through PROSE; standalone identity not verified. PLERA local route remains distinct pending lineage review. Supersedes the initial 18-ID relationship proposal. No live registry or rendering changes; new Editorial category support, fallback and catalog classification synchronization require subsequent implementation and tests.
