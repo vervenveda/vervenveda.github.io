@@ -33,7 +33,7 @@
     "studio",
     "network"
   ],
-  "entryCount": 198,
+  "entryCount": 208,
   "entries": [
     {
       "id": "gateway-verve",
@@ -2439,14 +2439,14 @@
       "id": "proresources",
       "title": "ProReSources",
       "repository": "vervenveda/proresource_hub.github.io",
-      "path": "ProReSources_updated_index.html",
+      "path": "index.html",
       "type": "gateway",
       "category": "professional",
       "access": "free-public",
       "status": "active",
       "directoryVisible": true,
-      "url": "https://vervenveda.github.io/proresource_hub.github.io/ProReSources_updated_index.html",
-      "description": "Gateway in the Verve N Veda professional ecosystem.",
+      "url": "https://vervenveda.github.io/proresource_hub.github.io/",
+      "description": "Professional resource gateway for research, writing, design, media and technical work.",
       "descriptionSource": "gateway-presentation-fallback",
       "keywords": [
         "professional",
@@ -3808,6 +3808,196 @@
         "education",
         "archive"
       ]
+    },
+    {
+      "id": "pro-prose-gateway",
+      "title": "PROSE Editorial & Inspiration Gateway",
+      "repository": "vervenveda/proresource_hub.github.io",
+      "path": "Protools/PROSE/editorial-gateway.html",
+      "type": "gateway",
+      "category": "professional",
+      "access": "free-public",
+      "status": "active",
+      "directoryVisible": true,
+      "url": "https://vervenveda.github.io/proresource_hub.github.io/Protools/PROSE/editorial-gateway.html",
+      "description": "Writing and editorial gateway to the PROSE suite.",
+      "descriptionSource": "gateway-presentation-fallback",
+      "keywords": [
+        "professional",
+        "gateway"
+      ],
+      "developmentStatus": "unassessed"
+    },
+    {
+      "id": "pro-prose-suite",
+      "title": "PROSE Sovereign Editorial Suite",
+      "repository": "vervenveda/proresource_hub.github.io",
+      "path": "Protools/PROSE/Editorial Suite/editingsuite_index.html",
+      "type": "studio",
+      "category": "professional",
+      "access": "free-public",
+      "status": "active",
+      "directoryVisible": true,
+      "url": "https://vervenveda.github.io/proresource_hub.github.io/Protools/PROSE/Editorial%20Suite/editingsuite_index.html",
+      "description": "Writing, editing and publishing workspace.",
+      "descriptionSource": "gateway-presentation-fallback",
+      "keywords": [
+        "professional",
+        "studio"
+      ],
+      "developmentStatus": "unassessed"
+    },
+    {
+      "id": "pro-handwriting",
+      "title": "Handwriting Lab",
+      "repository": "vervenveda/proresource_hub.github.io",
+      "path": "Protools/PROSE/Handwriting Lab/handwriting-lab.html",
+      "type": "tool",
+      "category": "professional",
+      "access": "free-public",
+      "status": "active",
+      "directoryVisible": true,
+      "url": "https://vervenveda.github.io/proresource_hub.github.io/Protools/PROSE/Handwriting%20Lab/handwriting-lab.html",
+      "description": "Handwriting workspace within PROSE.",
+      "descriptionSource": "gateway-presentation-fallback",
+      "keywords": [
+        "professional",
+        "tool"
+      ],
+      "developmentStatus": "unassessed"
+    },
+    {
+      "id": "pro-writers",
+      "title": "Writers Studio",
+      "repository": "vervenveda/proresource_hub.github.io",
+      "path": "Protools/PROSE/writers-studio.html",
+      "type": "studio",
+      "category": "professional",
+      "access": "free-public",
+      "status": "active",
+      "directoryVisible": true,
+      "url": "https://vervenveda.github.io/proresource_hub.github.io/Protools/PROSE/writers-studio.html",
+      "description": "Creative writing workspace within PROSE.",
+      "descriptionSource": "gateway-presentation-fallback",
+      "keywords": [
+        "professional",
+        "studio"
+      ],
+      "developmentStatus": "unassessed"
+    },
+    {
+      "id": "pro-sixbit-gateway",
+      "title": "SixBit Bun — Protected Asset Gateway",
+      "repository": "vervenveda/proresource_hub.github.io",
+      "path": "Protools/SixBit_Bun_index.html",
+      "type": "gateway",
+      "category": "professional",
+      "access": "free-public",
+      "status": "active",
+      "directoryVisible": true,
+      "url": "https://vervenveda.github.io/proresource_hub.github.io/Protools/SixBit_Bun_index.html",
+      "description": "Asset preparation and protected conversion gateway.",
+      "descriptionSource": "gateway-presentation-fallback",
+      "keywords": [
+        "professional",
+        "gateway"
+      ],
+      "developmentStatus": "unassessed"
+    },
+    {
+      "id": "pro-fleapit-gateway",
+      "title": "FleaPit Media Hub",
+      "repository": "vervenveda/proresource_hub.github.io",
+      "path": "Protools/FleaPit™_media_hub_Index.html",
+      "type": "gateway",
+      "category": "professional",
+      "access": "free-public",
+      "status": "active",
+      "directoryVisible": true,
+      "url": "https://vervenveda.github.io/proresource_hub.github.io/Protools/FleaPit%E2%84%A2_media_hub_Index.html",
+      "description": "Gateway to media organization and playback.",
+      "descriptionSource": "gateway-presentation-fallback",
+      "keywords": [
+        "professional",
+        "gateway"
+      ],
+      "developmentStatus": "unassessed"
+    },
+    {
+      "id": "pro-harmony",
+      "title": "Harmony's Haven Studio Multi-Track",
+      "repository": "vervenveda/proresource_hub.github.io",
+      "path": "Protools/Harmony's Haven Studio™ Multi-Track_index.html",
+      "type": "studio",
+      "category": "professional",
+      "access": "free-public",
+      "status": "active",
+      "directoryVisible": true,
+      "url": "https://vervenveda.github.io/proresource_hub.github.io/Protools/Harmony's%20Haven%20Studio%E2%84%A2%20Multi-Track_index.html",
+      "description": "Multitrack audio creation and arrangement workspace.",
+      "descriptionSource": "gateway-presentation-fallback",
+      "keywords": [
+        "professional",
+        "studio"
+      ],
+      "developmentStatus": "unassessed"
+    },
+    {
+      "id": "pro-atlas",
+      "title": "Atlas Evidence Analysis",
+      "repository": "vervenveda/proresource_hub.github.io",
+      "path": "Protools/Atlas_Evidence_Analysis.html",
+      "type": "tool",
+      "category": "professional",
+      "access": "free-public",
+      "status": "active",
+      "directoryVisible": true,
+      "url": "https://vervenveda.github.io/proresource_hub.github.io/Protools/Atlas_Evidence_Analysis.html",
+      "description": "Evidence analysis beta workspace.",
+      "descriptionSource": "gateway-presentation-fallback",
+      "keywords": [
+        "professional",
+        "tool"
+      ],
+      "developmentStatus": "unassessed"
+    },
+    {
+      "id": "pro-empire",
+      "title": "Empire Systems Lab",
+      "repository": "vervenveda/proresource_hub.github.io",
+      "path": "Protools/empire-systems-lab_index.html",
+      "type": "tool",
+      "category": "professional",
+      "access": "free-public",
+      "status": "active",
+      "directoryVisible": true,
+      "url": "https://vervenveda.github.io/proresource_hub.github.io/Protools/empire-systems-lab_index.html",
+      "description": "Systems and simulation workspace.",
+      "descriptionSource": "gateway-presentation-fallback",
+      "keywords": [
+        "professional",
+        "tool"
+      ],
+      "developmentStatus": "unassessed"
+    },
+    {
+      "id": "pro-ohmic-gateway",
+      "title": "OHMIC Foundry CAD Gateway",
+      "repository": "vervenveda/proresource_hub.github.io",
+      "path": "Protools/Ohmic_CAD_index.html",
+      "type": "gateway",
+      "category": "professional",
+      "access": "free-public",
+      "status": "active",
+      "directoryVisible": true,
+      "url": "https://vervenveda.github.io/proresource_hub.github.io/Protools/Ohmic_CAD_index.html",
+      "description": "Dedicated entrance to the OHMIC CAD and planning environment.",
+      "descriptionSource": "gateway-presentation-fallback",
+      "keywords": [
+        "professional",
+        "gateway"
+      ],
+      "developmentStatus": "unassessed"
     }
   ],
   "pageCatalog": {
