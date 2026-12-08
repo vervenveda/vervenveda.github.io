@@ -1833,7 +1833,7 @@
       "repository": "vervenveda/PLERASearch.github.io",
       "path": "index.html",
       "type": "gateway",
-      "category": "research",
+      "category": "professional",
       "access": "free-public",
       "status": "active",
       "directoryVisible": true,
@@ -1842,7 +1842,7 @@
       "description": "Gateway in the Verve N Veda research ecosystem.",
       "descriptionSource": "gateway-presentation-fallback",
       "keywords": [
-        "research",
+        "professional",
         "gateway"
       ]
     },
@@ -1852,7 +1852,7 @@
       "repository": "vervenveda/PLERASearch.github.io",
       "path": "apps/PLERA_Search_Gate_index.html",
       "type": "tool",
-      "category": "research",
+      "category": "professional",
       "access": "free-public",
       "status": "active",
       "directoryVisible": true,
@@ -1860,7 +1860,7 @@
       "description": "Tool in the Verve N Veda research ecosystem.",
       "descriptionSource": "gateway-presentation-fallback",
       "keywords": [
-        "research",
+        "professional",
         "tool"
       ],
       "developmentStatus": "unassessed"
@@ -1871,7 +1871,7 @@
       "repository": "vervenveda/PLERASearch.github.io",
       "path": "apps/PLERA_search_pro_index.html",
       "type": "tool",
-      "category": "research",
+      "category": "professional",
       "access": "free-public",
       "status": "active",
       "directoryVisible": true,
@@ -1879,7 +1879,7 @@
       "description": "Tool in the Verve N Veda research ecosystem.",
       "descriptionSource": "gateway-presentation-fallback",
       "keywords": [
-        "research",
+        "professional",
         "tool"
       ],
       "developmentStatus": "unassessed"
@@ -2460,7 +2460,7 @@
       "repository": "vervenveda/proresource_hub.github.io",
       "path": "Protools/DailySpark™_task_studio_index.html",
       "type": "tool",
-      "category": "professional",
+      "category": "education",
       "access": "free-public",
       "status": "active",
       "directoryVisible": true,
@@ -2468,7 +2468,7 @@
       "description": "Tool in the Verve N Veda professional ecosystem.",
       "descriptionSource": "gateway-presentation-fallback",
       "keywords": [
-        "professional",
+        "education",
         "tool"
       ],
       "developmentStatus": "unassessed"
@@ -2479,7 +2479,7 @@
       "repository": "vervenveda/proresource_hub.github.io",
       "path": "Protools/Evidence_Citation_Studio/index.html",
       "type": "studio",
-      "category": "professional",
+      "category": "education",
       "access": "free-public",
       "status": "active",
       "directoryVisible": true,
@@ -2487,7 +2487,7 @@
       "description": "Studio in the Verve N Veda professional ecosystem.",
       "descriptionSource": "gateway-presentation-fallback",
       "keywords": [
-        "professional",
+        "education",
         "studio"
       ],
       "developmentStatus": "unassessed"
@@ -2498,7 +2498,7 @@
       "repository": "vervenveda/proresource_hub.github.io",
       "path": "Protools/Evidence_Citation_Studio/lab-resource-cloud.html",
       "type": "resource",
-      "category": "professional",
+      "category": "education",
       "access": "free-public",
       "status": "active",
       "directoryVisible": true,
@@ -2506,7 +2506,7 @@
       "description": "Resource in the Verve N Veda professional ecosystem.",
       "descriptionSource": "gateway-presentation-fallback",
       "keywords": [
-        "professional",
+        "education",
         "resource"
       ],
       "developmentStatus": "unassessed"
@@ -2517,7 +2517,7 @@
       "repository": "vervenveda/proresource_hub.github.io",
       "path": "Protools/KhaeClean™_index.html",
       "type": "tool",
-      "category": "professional",
+      "category": "education",
       "access": "free-public",
       "status": "active",
       "directoryVisible": true,
@@ -2525,7 +2525,7 @@
       "description": "Tool in the Verve N Veda professional ecosystem.",
       "descriptionSource": "gateway-presentation-fallback",
       "keywords": [
-        "professional",
+        "education",
         "tool"
       ],
       "developmentStatus": "unassessed"
@@ -2555,7 +2555,7 @@
       "repository": "vervenveda/proresource_hub.github.io",
       "path": "Protools/Khaemenes_Scientific_Calculator/index.html",
       "type": "tool",
-      "category": "professional",
+      "category": "education",
       "access": "free-public",
       "status": "active",
       "directoryVisible": true,
@@ -2563,7 +2563,7 @@
       "description": "Tool in the Verve N Veda professional ecosystem.",
       "descriptionSource": "gateway-presentation-fallback",
       "keywords": [
-        "professional",
+        "education",
         "tool"
       ],
       "developmentStatus": "unassessed"
@@ -2576,8 +2576,8 @@
       "type": "studio",
       "category": "professional",
       "access": "free-public",
-      "status": "active",
-      "directoryVisible": true,
+      "status": "internal",
+      "directoryVisible": false,
       "url": "https://vervenveda.github.io/proresource_hub.github.io/Protools/Ohmic_CAD_Studio.html",
       "description": "Studio in the Verve N Veda professional ecosystem.",
       "descriptionSource": "gateway-presentation-fallback",
@@ -3815,7 +3815,7 @@
       "repository": "vervenveda/proresource_hub.github.io",
       "path": "Protools/PROSE/editorial-gateway.html",
       "type": "gateway",
-      "category": "professional",
+      "category": "editorial",
       "access": "free-public",
       "status": "active",
       "directoryVisible": true,
@@ -3823,7 +3823,7 @@
       "description": "Writing and editorial gateway to the PROSE suite.",
       "descriptionSource": "gateway-presentation-fallback",
       "keywords": [
-        "professional",
+        "editorial",
         "gateway"
       ],
       "developmentStatus": "unassessed"
@@ -3834,7 +3834,7 @@
       "repository": "vervenveda/proresource_hub.github.io",
       "path": "Protools/PROSE/Editorial Suite/editingsuite_index.html",
       "type": "studio",
-      "category": "professional",
+      "category": "editorial",
       "access": "free-public",
       "status": "active",
       "directoryVisible": true,
@@ -3842,7 +3842,7 @@
       "description": "Writing, editing and publishing workspace.",
       "descriptionSource": "gateway-presentation-fallback",
       "keywords": [
-        "professional",
+        "editorial",
         "studio"
       ],
       "developmentStatus": "unassessed"
@@ -3853,7 +3853,7 @@
       "repository": "vervenveda/proresource_hub.github.io",
       "path": "Protools/PROSE/Handwriting Lab/handwriting-lab.html",
       "type": "tool",
-      "category": "professional",
+      "category": "editorial",
       "access": "free-public",
       "status": "active",
       "directoryVisible": true,
@@ -3861,7 +3861,7 @@
       "description": "Handwriting workspace within PROSE.",
       "descriptionSource": "gateway-presentation-fallback",
       "keywords": [
-        "professional",
+        "editorial",
         "tool"
       ],
       "developmentStatus": "unassessed"
@@ -3872,7 +3872,7 @@
       "repository": "vervenveda/proresource_hub.github.io",
       "path": "Protools/PROSE/writers-studio.html",
       "type": "studio",
-      "category": "professional",
+      "category": "editorial",
       "access": "free-public",
       "status": "active",
       "directoryVisible": true,
@@ -3880,7 +3880,7 @@
       "description": "Creative writing workspace within PROSE.",
       "descriptionSource": "gateway-presentation-fallback",
       "keywords": [
-        "professional",
+        "editorial",
         "studio"
       ],
       "developmentStatus": "unassessed"
@@ -3929,7 +3929,7 @@
       "repository": "vervenveda/proresource_hub.github.io",
       "path": "Protools/Harmony's Haven Studio™ Multi-Track_index.html",
       "type": "studio",
-      "category": "professional",
+      "category": "education",
       "access": "free-public",
       "status": "active",
       "directoryVisible": true,
@@ -3937,7 +3937,7 @@
       "description": "Multitrack audio creation and arrangement workspace.",
       "descriptionSource": "gateway-presentation-fallback",
       "keywords": [
-        "professional",
+        "education",
         "studio"
       ],
       "developmentStatus": "unassessed"
@@ -3948,7 +3948,7 @@
       "repository": "vervenveda/proresource_hub.github.io",
       "path": "Protools/Atlas_Evidence_Analysis.html",
       "type": "tool",
-      "category": "professional",
+      "category": "education",
       "access": "free-public",
       "status": "active",
       "directoryVisible": true,
@@ -3956,7 +3956,7 @@
       "description": "Evidence analysis beta workspace.",
       "descriptionSource": "gateway-presentation-fallback",
       "keywords": [
-        "professional",
+        "education",
         "tool"
       ],
       "developmentStatus": "unassessed"
@@ -3967,7 +3967,7 @@
       "repository": "vervenveda/proresource_hub.github.io",
       "path": "Protools/empire-systems-lab_index.html",
       "type": "tool",
-      "category": "professional",
+      "category": "education",
       "access": "free-public",
       "status": "active",
       "directoryVisible": true,
@@ -3975,7 +3975,7 @@
       "description": "Systems and simulation workspace.",
       "descriptionSource": "gateway-presentation-fallback",
       "keywords": [
-        "professional",
+        "education",
         "tool"
       ],
       "developmentStatus": "unassessed"
@@ -3988,8 +3988,8 @@
       "type": "gateway",
       "category": "professional",
       "access": "free-public",
-      "status": "active",
-      "directoryVisible": true,
+      "status": "internal",
+      "directoryVisible": false,
       "url": "https://vervenveda.github.io/proresource_hub.github.io/Protools/Ohmic_CAD_index.html",
       "description": "Dedicated entrance to the OHMIC CAD and planning environment.",
       "descriptionSource": "gateway-presentation-fallback",
