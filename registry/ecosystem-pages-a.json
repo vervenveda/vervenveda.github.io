@@ -1,6 +1,6 @@
 {
   "version": 4,
-  "generatedAt": "2026-12-09T11:59:19Z",
+  "generatedAt": "2026-12-09T23:50:54Z",
   "policy": "Automatically synchronized public HTML from approved Verve N Veda repositories; private/admin/backups/STOS/diagnostic/offline/helper/legacy surfaces excluded. New repositories require explicit ecosystem approval.",
   "part": "a",
   "pages": [
@@ -2777,14 +2777,6 @@
       "url": "https://vervenveda.github.io/Khaemenes_Academy.github.io/mentor/",
       "repo": "Khaemenes_Academy.github.io",
       "path": "mentor/index.html",
-      "category": "education",
-      "source": "Adult Scholar Enrollment"
-    },
-    {
-      "title": "Offline",
-      "url": "https://vervenveda.github.io/Khaemenes_Academy.github.io/offline/",
-      "repo": "Khaemenes_Academy.github.io",
-      "path": "offline/index.html",
       "category": "education",
       "source": "Adult Scholar Enrollment"
     },
