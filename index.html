@@ -1304,7 +1304,8 @@
       position:fixed;inset:0;z-index:3000;
       visibility:hidden;opacity:0;
       background:rgba(6,15,12,.72);
-      transition:.2s;
+      /* Stack immediately; never interpolate z-index while opening. */
+      transition:opacity .2s,visibility .2s;
     }
     .menu-overlay.open{visibility:visible;opacity:1}
     .drawer{
