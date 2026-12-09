@@ -5349,11 +5349,11 @@ body > .site-header :is(.brand-mark,.menu-button){width:33px!important;height:33
         gateway:"Gateways",network:"Networks",page:"Pages",app:"Apps",tool:"Tools",
         game:"Games",hall:"Halls",portal:"Portals",course:"Courses",
         assessment:"Assessments",archive:"Archives",mentor:"Mentors",
-        resource:"Resources",workshop:"Workshops",studio:"Studios"
+        resource:"Resources",workshop:"Workshops",studio:"Studios",hub:"Hubs"
       });
       const ECOSYSTEM_TYPE_ORDER = Object.freeze([
         "gateway","network","page","app","tool","game","hall","portal",
-        "course","assessment","archive","mentor","resource","workshop","studio"
+        "course","assessment","archive","mentor","resource","workshop","studio","hub"
       ]);
       const ECOSYSTEM_CATEGORY_ORDER = Object.freeze([
         "news","weather","creative","editorial","professional","education","games",
@@ -5495,7 +5495,7 @@ body > .site-header :is(.brand-mark,.menu-button){width:33px!important;height:33
             .filter(id=>byCategory.has(id))
             .map(id=>{
               const typeMap=byCategory.get(id);
-              const groups=ECOSYSTEM_TYPE_ORDER
+              const groups=[...new Set([...ECOSYSTEM_TYPE_ORDER,...typeMap.keys()])]
                 .filter(type=>typeMap.has(type))
                 .map(type=>({
                   title:ECOSYSTEM_TYPE_GROUPS[type] || type,
@@ -5887,67 +5887,119 @@ body > .site-header :is(.brand-mark,.menu-button){width:33px!important;height:33
          Uses the primary SITES registry so the drawer remains a concise
          gateway while the larger ecosystem directory handles deep links. */
       const MENU_BRANCHES = Object.freeze([
-        {
-          id:"home",
-          label:"Verve N Veda Home",
-          desc:"Main gateway, ecosystem search, and network entry points.",
-          categoryIds:[],
-          special:"home"
-        },
-        {
-          id:"academy",
-          label:"Khaemenes Academy",
-          desc:"Schools, courses, learning portals, assessments, and academic tools.",
-          categoryIds:["education"]
-        },
-        {
-          id:"editorial",
-          label:"Editorial",
-          desc:"Writing, editing, handwriting, and publishing workspaces.",
-          categoryIds:["editorial"]
-        },
-        {
-          id:"professional",
-          label:"Professional",
-          desc:"Professional studios, practical tools, resources, and workspaces.",
-          categoryIds:["professional"]
-        },
-        {
-          id:"creative",
-          label:"Creative",
-          desc:"Art, music, studios, creative tools, galleries, and games.",
-          categoryIds:["creative","games"]
-        },
-        {
-          id:"communication",
-          label:"Communication",
-          desc:"Networks, mail, meetings, publishing, and connected communication tools.",
-          categoryIds:["communication"],
-          siteTitles:["333 Network"]
-        },
-        {
-          id:"citizen",
-          label:"Citizen Resources",
-          desc:"Health, finance, weather, Earth, legal, veteran, research, and practical public resources.",
-          categoryIds:["health","finance","weather","environmental","research"],
-          siteTitles:["Firmament Law","Veterans"]
-        },
-        {
-          id:"civic",
-          label:"Civic and Political",
-          desc:"Civic learning, public policy, elections, diplomacy, campaigns, and news.",
-          categoryIds:["civic","diplomacy","news"],
-          siteTitles:["One Nation for All","Jennifer Pearl 2028 · Campaign Home","Jennifer Pearl 2028 · Campaign Home"]
-        },
-        {
-          id:"ai",
-          label:"AI Mentors",
-          desc:"NAIB and the ecosystem's registered mentors, guides, and AI learning companions.",
-          categoryIds:[],
-          siteTitles:["NAIB"],
-          special:"mentors"
-        }
-      ]);
+  {
+    "id": "home",
+    "label": "Verve N Veda Home",
+    "desc": "Main gateway, ecosystem search, and network entry points.",
+    "categoryIds": [],
+    "special": "home"
+  },
+  {
+    "id": "academy",
+    "label": "Khaemenes Academy",
+    "desc": "Schools, courses, learning portals, assessments, and academic tools.",
+    "categoryIds": [
+      "education"
+    ]
+  },
+  {
+    "id": "editorial",
+    "label": "Editorial",
+    "desc": "Writing, editing, handwriting, and publishing workspaces.",
+    "categoryIds": [
+      "editorial"
+    ]
+  },
+  {
+    "id": "professional",
+    "label": "Professional",
+    "desc": "Professional studios, practical tools, resources, and workspaces.",
+    "categoryIds": [
+      "professional"
+    ]
+  },
+  {
+    "id": "creative",
+    "label": "Creative",
+    "desc": "Art, music, studios, creative tools, and galleries.",
+    "categoryIds": [
+      "creative"
+    ]
+  },
+  {
+    "id": "communication",
+    "label": "Communication",
+    "desc": "Networks, mail, meetings, publishing, and communication tools.",
+    "categoryIds": [
+      "communication"
+    ],
+    "siteTitles": [
+      "333 Network"
+    ]
+  },
+  {
+    "id": "citizen",
+    "label": "Citizen Resources",
+    "desc": "Health, finance, weather, Earth, legal, veteran, and practical public resources.",
+    "categoryIds": [
+      "health",
+      "finance",
+      "weather",
+      "environmental"
+    ],
+    "siteTitles": [
+      "Firmament Law",
+      "Veterans"
+    ]
+  },
+  {
+    "id": "civic",
+    "label": "Civic and Political",
+    "desc": "Civic learning, public policy, elections, and diplomacy.",
+    "categoryIds": [
+      "civic",
+      "diplomacy"
+    ],
+    "siteTitles": [
+      "One Nation for All",
+      "Jennifer Pearl 2028 · Campaign Home"
+    ]
+  },
+  {
+    "id": "ai",
+    "label": "AI Mentors",
+    "desc": "NAIB and the ecosystem's registered mentors, guides, and AI learning companions.",
+    "categoryIds": [],
+    "siteTitles": [
+      "NAIB"
+    ],
+    "special": "mentors"
+  },
+  {
+    "id": "research",
+    "label": "Research & Archives",
+    "desc": "Research halls, archives, discovery, and reference resources.",
+    "categoryIds": [
+      "research"
+    ]
+  },
+  {
+    "id": "games",
+    "label": "Games & Recreation",
+    "desc": "Educational games, arcade, and recreational resources.",
+    "categoryIds": [
+      "games"
+    ]
+  },
+  {
+    "id": "news",
+    "label": "News & Information",
+    "desc": "News, verification, and public information resources.",
+    "categoryIds": [
+      "news"
+    ]
+  }
+]);
 
       let activeMenuBranch = "";
 

@@ -165,3 +165,33 @@ test('Sovereign Translator is a single visible canonical Linguistics tool in the
  }
  assert.equal(manifest.integrity.counts.reservedModules,manifest.reservedModules.length);
  });
+
+ 
+// VNV-HM01A/B: keep the two existing renderers aligned while preserving their shell owners.
+test('HM01: canonical branch topology is identical, even, and covers every eligible category',()=>{
+ const native=JSON.parse(html.match(/const MENU_BRANCHES = Object\.freeze\((\[[\s\S]*?\])\);/)[1]);
+ const shared=JSON.parse(header.match(/const BRANCHES=Object\.freeze\((\[[\s\S]*?\])\);/)[1]);
+ assert.deepEqual(native,shared);
+ assert.equal(native.length,12);
+ assert.equal(new Set(native.map(b=>b.id)).size,12);
+ const categories=native.flatMap(b=>b.categoryIds);
+ assert.equal(new Set(categories).size,categories.length);
+ for(const e of directory.filter(eligible)){
+  if(e.id==='gateway-verve'){assert.ok(native.some(b=>b.special==='home'));continue}
+  assert.ok(categories.includes(e.category),'Unmapped public category: '+e.id);
+ }
+ const order=html.match(/const ECOSYSTEM_TYPE_ORDER = Object\.freeze\(\[([\s\S]*?)\]\)/)[1];
+ assert.match(order,/"hub"/);
+ assert.ok(html.includes('...typeMap.keys()'),'New resource types must not disappear');
+ assert.ok(directory.some(e=>e.id==='higher-life-skills'&&eligible(e)&&e.type==='hub'));
+ assert.ok(header.includes('branch.categoryIds||[]'));
+ assert.ok(header.includes('branchSections(BRANCHES.find(b=>b.id==="academy"))'));
+});
+test('HM01: downstream Academy navigation has balanced repository and folder grids',()=>{
+ const repos=header.match(/const ACADEMY_REPOSITORIES=Object\.freeze\(\[([\s\S]*?)\]\);/)[1];
+ const folders=header.match(/const ACADEMY_FOLDERS=Object\.freeze\(\[([\s\S]*?)\]\);/)[1];
+ assert.equal((repos.match(/\{id:"/g)||[]).length,12);
+ assert.equal((folders.match(/\{id:"/g)||[]).length,8);
+ assert.match(repos,/Khaemenes_HL_Associates-Level\.github\.io/);
+ assert.match(folders,/id:"all"/);
+});
