@@ -448,17 +448,123 @@ const CATALOG_FALLBACK=[
   HOME+"registry/ecosystem-pages-2026-10-14-g.json"
 ];
 const BRANCHES=Object.freeze([
- {id:"home",label:"Verve N Veda Home",desc:"Main gateway, ecosystem search, and network entry points.",special:"home"},
- {id:"academy",label:"Khaemenes Academy",desc:"Schools, courses, learning portals, assessments, and academic tools.",categories:["education"]},
- {id:"professional",label:"Professional",desc:"Professional studios, practical tools, resources, and workspaces.",categories:["professional"]},
- {id:"creative",label:"Creative",desc:"Art, music, studios, creative tools, galleries, and games.",categories:["creative","games"]},
- {id:"communication",label:"Communication",desc:"Networks, mail, meetings, publishing, and connected communication tools.",categories:["communication"],titles:["333 Network"]},
- {id:"citizen",label:"Citizen Resources",desc:"Health, finance, weather, Earth, legal, veteran, research, and practical public resources.",categories:["health","finance","weather","environmental","research"],titles:["Firmament Law","Veterans"]},
- {id:"civic",label:"Civic and Political",desc:"Civic learning, public policy, elections, diplomacy, campaigns, and news.",categories:["civic","diplomacy","news"],titles:["One Nation for All","Jennifer Pearl 2028 · GitHub","Jennifer Pearl 2028 · Campaign Home"]},
- {id:"ai",label:"AI Mentors",desc:"NAIB and the ecosystem's registered mentors, guides, and AI learning companions.",special:"mentors",titles:["NAIB"]}
+  {
+    "id": "home",
+    "label": "Verve N Veda Home",
+    "desc": "Main gateway, ecosystem search, and network entry points.",
+    "categoryIds": [],
+    "special": "home"
+  },
+  {
+    "id": "academy",
+    "label": "Khaemenes Academy",
+    "desc": "Schools, courses, learning portals, assessments, and academic tools.",
+    "categoryIds": [
+      "education"
+    ]
+  },
+  {
+    "id": "editorial",
+    "label": "Editorial",
+    "desc": "Writing, editing, handwriting, and publishing workspaces.",
+    "categoryIds": [
+      "editorial"
+    ]
+  },
+  {
+    "id": "professional",
+    "label": "Professional",
+    "desc": "Professional studios, practical tools, resources, and workspaces.",
+    "categoryIds": [
+      "professional"
+    ]
+  },
+  {
+    "id": "creative",
+    "label": "Creative",
+    "desc": "Art, music, studios, creative tools, and galleries.",
+    "categoryIds": [
+      "creative"
+    ]
+  },
+  {
+    "id": "communication",
+    "label": "Communication",
+    "desc": "Networks, mail, meetings, publishing, and communication tools.",
+    "categoryIds": [
+      "communication"
+    ],
+    "siteTitles": [
+      "333 Network"
+    ]
+  },
+  {
+    "id": "citizen",
+    "label": "Citizen Resources",
+    "desc": "Health, finance, weather, Earth, legal, veteran, and practical public resources.",
+    "categoryIds": [
+      "health",
+      "finance",
+      "weather",
+      "environmental"
+    ],
+    "siteTitles": [
+      "Firmament Law",
+      "Veterans"
+    ]
+  },
+  {
+    "id": "civic",
+    "label": "Civic and Political",
+    "desc": "Civic learning, public policy, elections, and diplomacy.",
+    "categoryIds": [
+      "civic",
+      "diplomacy"
+    ],
+    "siteTitles": [
+      "One Nation for All",
+      "Jennifer Pearl 2028 · Campaign Home"
+    ]
+  },
+  {
+    "id": "ai",
+    "label": "AI Mentors",
+    "desc": "NAIB and the ecosystem's registered mentors, guides, and AI learning companions.",
+    "categoryIds": [],
+    "siteTitles": [
+      "NAIB"
+    ],
+    "special": "mentors"
+  },
+  {
+    "id": "research",
+    "label": "Research & Archives",
+    "desc": "Research halls, archives, discovery, and reference resources.",
+    "categoryIds": [
+      "research"
+    ]
+  },
+  {
+    "id": "games",
+    "label": "Games & Recreation",
+    "desc": "Educational games, arcade, and recreational resources.",
+    "categoryIds": [
+      "games"
+    ]
+  },
+  {
+    "id": "news",
+    "label": "News & Information",
+    "desc": "News, verification, and public information resources.",
+    "categoryIds": [
+      "news"
+    ]
+  }
 ]);
 
 const ACADEMY_REPOSITORIES=Object.freeze([
+ {id:"academy-home",label:"Academy Home",desc:"Main Academy gateway and public learning resources.",root:"https://vervenveda.com/KhaemenesAcademy_Home.github.io/",patterns:["khaemenesacademy_home.github.io"]},
+ {id:"associates",label:"Associates-Level Higher Learning",desc:"Associate-level certificate and collegiate pathways.",root:"https://vervenveda.com/Khaemenes_HL_Associates-Level.github.io/",patterns:["khaemenes_hl_associates-level.github.io"]},
  {id:"preschool",label:"PreK / Crèche",desc:"Preschool, Crèche, early learning, family and teacher resources.",root:"https://vervenveda.com/Khaemenes_Preschool.github.io/",patterns:["khaemenes_preschool.github.io","khaemenes preschool","crèche","creche"]},
  {id:"kindergarten",label:"Kindergarten",desc:"Kindergarten profile, lessons, curriculum, games and family tools.",root:"https://vervenveda.com/Khaemenes_KinderGarden.github.io/",patterns:["khaemenes_kindergarden.github.io","khaemenes kinder garden","kindergarten"]},
  {id:"elementary",label:"Elementary",desc:"Grades 1–5 learning, student profile, curriculum and resources.",root:"https://vervenveda.com/Khaemenes_Elementary.github.io/",patterns:["khaemenes_elementary.github.io","khaemenes elementary"]},
@@ -471,6 +577,7 @@ const ACADEMY_REPOSITORIES=Object.freeze([
  {id:"arcade",label:"Arcade / Games",desc:"Learning games, practice environments and playful study tools.",root:"https://vervenveda.github.io/arcade.github.io/",patterns:["arcade.github.io","arcade"]}
 ]);
 const ACADEMY_FOLDERS=Object.freeze([
+ {id:"all",label:"All indexed pages",desc:"Browse indexed public pages for this repository.",match:/./},
  {id:"profile",label:"Profile",desc:"Student profiles, accounts, dashboards and learner identity.",match:/profile|account|dashboard|learner|student[-_ ]?portal/i},
  {id:"lessons",label:"Lessons",desc:"Lessons, units, weeks, curriculum and daily learning.",match:/lesson|week|unit|curriculum|daily|roadmap/i},
  {id:"courses",label:"Courses",desc:"Courses, subjects, departments, halls and academic pathways.",match:/course|subject|department|hall|class|101|102|201|202/i},
@@ -556,7 +663,9 @@ function renderAcademyRoot(){
  box.innerHTML='<div class="vnv-menu-toolbar"><button class="vnv-menu-back" type="button" data-vnv-home>← Main folders</button><div class="vnv-menu-title">Khaemenes Academy</div></div>'+
  '<div class="menu-subgroup-title">Academy Repositories</div><div class="vnv-menu-branch-home">'+
  ACADEMY_REPOSITORIES.map(repo=>'<button class="vnv-menu-branch-button" type="button" data-academy-repo="'+esc(repo.id)+'"><span><strong>'+esc(repo.label)+'</strong><small>'+esc(repo.desc)+'</small></span><span class="vnv-menu-arrow">›</span></button>').join("")+
- '</div>';
+ '</div>'+
+ '<div class="vnv-menu-subgroup-title">Registered Academy resources</div>'+
+ branchSections(BRANCHES.find(b=>b.id==="academy")).map(s=>'<section><div class="vnv-menu-subgroup-title">'+esc(s.title)+'</div><div class="vnv-menu-list">'+s.items.map(linkHtml).join("")+'</div></section>').join("");
  scheduleAutoContrast();
 }
 function renderAcademyRepository(repoId){
@@ -597,11 +706,11 @@ function branchSections(branch){
    const unique=items.filter(x=>{const u=safeUrl(x.url);if(!u||seen.has(u))return false;seen.add(u);x.url=u;return true});
    if(unique.length)sections.push({title,items:unique});
  };
- for(const cat of branch.categories||[]){
+ for(const cat of branch.categoryIds||[]){
    const items=entries.filter(e=>e.category===cat).map(e=>({...e,desc:e.description||e.type,icon:initials(e.title)}));
    add(cat.replace(/(^|[-_ ])\w/g,m=>m.toUpperCase()),items);
  }
- if(branch.titles?.length)add("Gateways",entries.filter(e=>branch.titles.includes(e.title)).map(e=>({...e,desc:e.description||e.type,icon:initials(e.title)})));
+ if(branch.siteTitles?.length)add("Gateways",entries.filter(e=>branch.siteTitles.includes(e.title)).map(e=>({...e,desc:e.description||e.type,icon:initials(e.title)})));
  if(branch.special==="mentors"){
    const mentor=entries.filter(e=>/(mentor|guide|naib|assistant|companion)/i.test([e.title,e.description,e.type].join(" "))).map(e=>({...e,desc:e.description||e.type,icon:initials(e.title)}));
    add("Mentors & Guides",mentor);
