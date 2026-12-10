@@ -1,0 +1,8 @@
+# VNV-CORE02A/B — first pilot boundary
+
+Contract PR 69 merged at fdd4375aca9d0ea0168a2751efbc507acbcee8f1. Canonical header and menu remain the sole desired ecosystem navigation owner. Source review of three pilot gateways:
+- Arshif: universal header and both canonical toolbars already present. Its separate archive index is an intentional page tool reached by #archive-menu; preserve this purpose-specific search drawer and archive/favorite/export logic. Its local layer is below the canonical ticker.
+- Palestine: universal header mounts with replaceLegacy:true; authored Arabic/English controls reference the removed header button. Preserve local language behavior before declaring a single translator owner. The residual local drawer uses low z-index and unrestricted transition.
+- Iran: native header, native Persian/English translator and native menu. The shared translator does not currently advertise Persian; do not discard authored Persian language support. Preserve local content, locale and navigation during a later verified header adapter migration.
+
+CORE02B adds opt-in shared toolbar CSS and interaction coordination only. Fixed 44px peer tile height, matching grid widths and 72×44px toggles; small-screen two-column reflow and one expanded toolbar at a time. No canonical engine is forked or globally altered. Unit tests exercise narrow/desktop behavior, not actual computed CSS sizes. Actual desktop/tablet/mobile browser measurement and visual approval required on each pilot; this asset is not active on any page until opted in. Country translator integration and duplicate local header retirement remain separate HOLDs. No changes to learner records or public registry.
