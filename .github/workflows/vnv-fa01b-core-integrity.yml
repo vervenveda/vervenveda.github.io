@@ -1,0 +1,46 @@
+name: VNV-FA01B Core integrity
+on:
+  pull_request:
+    paths:
+      - 'index.html'
+      - 'assets/vnv-ticker-autopopulate.js'
+      - 'assets/vnv-class-tools-toolbar.js'
+      - 'assets/vnv-ecosystem-toolbar.js'
+      - 'assets/vnv-language.js'
+      - 'assets/vnv-gateway-chrome-forensic-probe.js'
+      - 'scripts/vnv-core-toolbar-browser-acceptance.mjs'
+      - '.github/workflows/vnv-fa01b-core-integrity.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Source ownership and asset fingerprints
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          import {createHash} from 'node:crypto';
+          const h=fs.readFileSync('index.html','utf8');
+          for(const id of ['networkTicker','vnvGatewayAutoTickerSlot','menuButton','menuOverlay','gatewayTitle']){
+            assert.equal([...h.matchAll(/<[^!\/][^>]*>/g)].filter(m=>m[0].includes('id="'+id+'"')).length,1,id);
+          }
+          for(const token of ['data-vnv-language-slot','VNVGatewayBootstrap?.mountTicker()','KhaemenesClassToolsConfigV1','await loadCanonicalNavigation();']) assert.ok(h.includes(token),token);
+          for(const name of ['vnv-ticker-autopopulate.js','vnv-class-tools-toolbar.js','vnv-ecosystem-toolbar.js','vnv-language.js','vnv-gateway-chrome-forensic-probe.js']){
+            const p='assets/'+name;
+            const bytes=fs.readFileSync(p);
+            console.log(createHash('sha256').update(bytes).digest('hex'),p);
+            if(!name.includes('probe')) assert.equal([...h.matchAll(/<script\b[^>]*\bsrc=["']([^"']+)["']/g)].filter(m=>m[1].split('?')[0].endsWith('/'+name)).length,1,name);
+          }
+          NODE
+      - run: node --test tests/vnv-core-toolbar-pilot.test.mjs
+      - run: node scripts/vnv-core-toolbar-browser-acceptance.mjs
