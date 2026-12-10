@@ -1,0 +1,30 @@
+name: VNV Universal Page Contract
+on:
+  pull_request:
+    paths:
+      - 'contracts/VNV_UNIVERSAL_PAGE_CONTRACT_V1.json'
+      - 'ecosystem/UNIVERSAL_PAGE_ARCHITECTURE.md'
+      - 'tests/vnv-universal-page-contract.test.mjs'
+      - '.github/workflows/vnv-universal-page-contract.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'contracts/VNV_UNIVERSAL_PAGE_CONTRACT_V1.json'
+      - 'ecosystem/UNIVERSAL_PAGE_ARCHITECTURE.md'
+      - 'tests/vnv-universal-page-contract.test.mjs'
+      - '.github/workflows/vnv-universal-page-contract.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/vnv-universal-page-contract.test.mjs
