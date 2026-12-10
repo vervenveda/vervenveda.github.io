@@ -1,0 +1,216 @@
+{
+  "schema": "vnv-universal-page-contract-v1",
+  "version": "1.0.0",
+  "effectiveDate": "2026-12-09",
+  "authority": "vervenveda/vervenveda.github.io",
+  "status": "normative-design-target",
+  "runtimeCertification": "not-performed",
+  "source": {
+    "title": "Core features on every page.pdf",
+    "pages": 3,
+    "ownerClarification": "Only designated children's pages exclude the 333 ticker; every page uses a universal header; all buttons are symmetrical."
+  },
+  "scope": {
+    "include": "Every eligible public-facing ecosystem page; page-specific instructional and specialist engines remain intact.",
+    "exclude": [
+      "private and dormant infrastructure",
+      "source snippets, diagnostics and non-interactive utility responses"
+    ],
+    "protectedAssessment": "Retain existing closed-book and protected-assessment tool restrictions; inspect before adoption. No new exemption or weakening of assessment restrictions.",
+    "classification": "Explicit page-level audience and purpose; never infer a children's profile solely from repository membership.",
+    "unclassified": "Review required; do not automatically mutate or disable components."
+  },
+  "owners": {
+    "directory": "ecosystem/master-ecosystem-directory.json",
+    "ticker333": "assets/vnv-333-ticker.js",
+    "tickerAuto": "assets/vnv-ticker-autopopulate.js",
+    "header": "assets/vnv-header-autopopulate.js",
+    "menu": "assets/vnv-header-autopopulate.js",
+    "translator": "assets/vnv-language.js",
+    "leftToolbar": "assets/vnv-class-tools-toolbar.js",
+    "rightToolbar": "assets/vnv-ecosystem-toolbar.js"
+  },
+  "componentRules": {
+    "headerInstances": 1,
+    "menuInstances": 1,
+    "autoTickerInstances": 1,
+    "leftToolbarInstances": 1,
+    "rightToolbarInstances": 1,
+    "menuPrincipalFolders": 12,
+    "headerMenuPosition": "top-right",
+    "breadcrumbsPosition": "centered immediately beneath header",
+    "translatorVisibleControls": [
+      "language dropdown",
+      "percent translated",
+      "translated and non-translated counts"
+    ],
+    "tickerOrder": [
+      "333",
+      "auto"
+    ],
+    "leftToolbarPosition": "lower-left",
+    "rightToolbarPosition": "lower-right",
+    "leftToolbarContext": "page-specific real tools",
+    "toolbarButtonDimensions": "equal computed width and height across both sides at each viewport",
+    "overlay": {
+      "aboveBothTickers": true,
+      "immediate": true,
+      "transitionProperties": [
+        "opacity",
+        "visibility"
+      ],
+      "verifiedGatewayOpenZIndex": 2147483000,
+      "verifiedAutoTickerZIndex": 2147481000
+    },
+    "duplicatesAllowed": false
+  },
+  "profiles": {
+    "standard": {
+      "audience": "general",
+      "ticker333": true,
+      "autoTicker": true,
+      "universalHeader": true,
+      "embeddedTranslator": true,
+      "branchedMenu": true,
+      "leftToolbar": "page-tools",
+      "rightToolbar": "ecosystem-six-controls",
+      "hero": {
+        "background": "charcoal",
+        "eyebrowPx": 33,
+        "titlePx": 66,
+        "descriptorPx": 24
+      },
+      "footer": {
+        "background": "charcoal",
+        "text": "cream",
+        "fontPx": 14,
+        "alignment": "center"
+      }
+    },
+    "children": {
+      "audience": "children",
+      "gradeBands": [
+        "PreK",
+        "K",
+        "1",
+        "2",
+        "3"
+      ],
+      "ticker333": false,
+      "autoTicker": true,
+      "universalHeader": true,
+      "embeddedTranslator": false,
+      "branchedMenu": true,
+      "leftToolbar": "universal-toolbar-button",
+      "rightToolbar": "ecosystem-six-controls",
+      "hero": {
+        "background": "approved grade-specific vivid palette",
+        "eyebrowPx": 33,
+        "titlePx": 77,
+        "descriptorPx": 24
+      },
+      "footer": {
+        "background": "approved grade-specific vivid palette",
+        "alignment": "center"
+      },
+      "imageIconPx": 66,
+      "buttonSizing": "larger age-appropriate equal dimensions",
+      "adjacentIdenticalColors": false,
+      "visibleButtonText": true
+    }
+  },
+  "reading": {
+    "sectionTitleFont": "Cinzel",
+    "instructionalFonts": [
+      "Brandon Grotesque",
+      "Nunito"
+    ],
+    "defaultPx": 18,
+    "minimumPx": 16,
+    "lineHeight": {
+      "min": 1.65,
+      "max": 1.75
+    },
+    "fontWeight": {
+      "min": 400,
+      "max": 444
+    },
+    "paragraphAlignment": "left",
+    "sectionTitleAlignment": "center",
+    "lineLengthCharacters": {
+      "min": 60,
+      "max": 75,
+      "approximate": true
+    },
+    "paragraphSpacing": "generous and consistent",
+    "backgrounds": [
+      "light cream",
+      "charcoal"
+    ],
+    "textColors": [
+      "charcoal",
+      "light cream"
+    ],
+    "contrast": "contrasting foreground/background",
+    "browserZoom": "no clipping or lost controls",
+    "footerExceptionPx": 14,
+    "ageAppropriateLargerText": true
+  },
+  "design": {
+    "palette": [
+      "charcoal",
+      "light cream",
+      "khaki parchment"
+    ],
+    "radiusPx": 7,
+    "buttonShape": "short elegant horizontal; equal dimensions within a group",
+    "allButtonsSymmetrical": true,
+    "cardGridEven": true,
+    "cardGridSymmetrical": true,
+    "cardDimensions": "equal within a peer group",
+    "oddDataHandling": "Preserve all real destinations; functional navigation completion or centered/full-span final item, never dummy duplicates.",
+    "mobile": "responsive reflow with symmetry and no clipping",
+    "sixControlGrid": {
+      "controls": 6,
+      "columns": 2,
+      "rows": 3,
+      "layoutStatus": "proposed orientation; six equal controls mandatory; preserve existing approved 3-column x 2-row arrangement until visually approved"
+    }
+  },
+  "academyLanding": {
+    "appliesTo": "Academy course and division landing pages where appropriate, not every utility or lesson",
+    "heroIdentity": "actual course or division title and descriptor",
+    "accessButtons": [
+      "Learner Profile",
+      "Parent Profile",
+      "Enrollment"
+    ],
+    "accessAlignment": "centered three equal controls",
+    "aboutSections": 1,
+    "courseFeatures": {
+      "count": 4,
+      "rows": 2,
+      "columns": 2,
+      "popups": true,
+      "verifiedLinks": true
+    }
+  },
+  "migration": {
+    "legacyReferences": [
+      "data/vervenveda-network-standard-manifest.json",
+      "tools/vervenveda-network-standard-audit.mjs",
+      "assets/vnv-global-standard.css",
+      "assets/vervenveda-global-standard.css",
+      "assets/KHAEMENES-LESSON-STANDARD-v1.md"
+    ],
+    "rule": "This contract is the normative target; legacy manifests and styles describe historical implementations, not proof of compliance. Audit and reconcile in controlled pilots before changing shared CSS or retiring components.",
+    "nativeGateway": "Current verified native header remains in place until single-owner universal-header parity is proven; no second header mounted.",
+    "nonGoals": [
+      "no changes to published destinations or learner records",
+      "no forced replacement of subject engines",
+      "no global CSS or runtime rollout in CORE01A/B",
+      "no private or dormant system activation"
+    ],
+    "knownHold": "Academy origin continuity requires separate route and storage verification."
+  }
+}
