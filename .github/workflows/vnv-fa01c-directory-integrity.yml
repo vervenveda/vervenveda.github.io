@@ -1,0 +1,34 @@
+name: VNV-FA01C Directory integrity
+on:
+  pull_request:
+    paths:
+      - 'ecosystem/**'
+      - 'registry/ecosystem-pages-*.json'
+      - 'index.html'
+      - '.github/workflows/vnv-fa01c-directory-integrity.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python3 -m unittest discover -s ecosystem/tests -p "test_directory_preflight.py" -v
+      - name: Validate master and catalog shards
+        run: |
+          set -o pipefail
+          python3 ecosystem/directory_preflight.py | tee directory-preflight-report.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: vnv-fa01c-directory-preflight
+          path: directory-preflight-report.json
+          if-no-files-found: warn
+          retention-days: 14
