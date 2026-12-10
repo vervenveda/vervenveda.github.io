@@ -1,0 +1,22 @@
+/* VNV-CORE02B pilot: opt-in presentation only; existing engines own all actions. */
+html:root body[data-vnv-core-toolbar-pilot="v1"] :is(#vnvClassToolsToolbar,#vnvEcosystemUtilityDock){
+ width:min(240px,calc(100vw - 104px))!important;
+}
+html:root body[data-vnv-core-toolbar-pilot="v1"] :is(#vnvClassToolsPanel,#vnvEcosystemUtilityDock){
+ box-sizing:border-box!important;padding:7px!important;border-width:1px!important;gap:5px!important;
+}
+html:root body[data-vnv-core-toolbar-pilot="v1"] #vnvClassToolsPanel .vct-grid,
+html:root body[data-vnv-core-toolbar-pilot="v1"] #vnvEcosystemUtilityDock{
+ grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:5px!important;
+}
+html:root body[data-vnv-core-toolbar-pilot="v1"] #vnvClassToolsPanel .vct-grid .vct-tool,
+html:root body[data-vnv-core-toolbar-pilot="v1"] #vnvEcosystemUtilityDock > :is(a,button){
+ box-sizing:border-box!important;width:100%!important;height:44px!important;min-height:44px!important;max-height:44px!important;border-radius:7px!important;
+}
+html:root body[data-vnv-core-toolbar-pilot="v1"] :is(#vnvClassToolsToggle,#vnvEcosystemDockToggle){
+ box-sizing:border-box!important;width:72px!important;min-width:72px!important;max-width:72px!important;height:44px!important;min-height:44px!important;max-height:44px!important;border-radius:7px!important;
+}
+@media(max-width:380px){
+ html:root body[data-vnv-core-toolbar-pilot="v1"] #vnvClassToolsPanel .vct-grid,
+ html:root body[data-vnv-core-toolbar-pilot="v1"] #vnvEcosystemUtilityDock{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
