@@ -1,0 +1,36 @@
+name: VNV-FA01D Dynamic translation integrity
+on:
+  pull_request:
+    paths:
+      - 'index.html'
+      - 'assets/vnv-language.js'
+      - 'scripts/feature-privacy-translation-acceptance.mjs'
+      - 'scripts/header-menu-translation-acceptance.mjs'
+      - 'scripts/translator-runtime-acceptance.mjs'
+      - 'scripts/audit-translation-coverage.mjs'
+      - '.github/workflows/vnv-fa01d-translation-integrity.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check assets/vnv-language.js
+      - run: node scripts/feature-privacy-translation-acceptance.mjs
+      - run: node scripts/header-menu-translation-acceptance.mjs
+      - run: node scripts/translator-runtime-acceptance.mjs
+      - name: Source coverage inventory
+        run: node scripts/audit-translation-coverage.mjs > translation-inventory.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vnv-fa01d-source-coverage
+          path: translation-inventory.json
+          retention-days: 14
