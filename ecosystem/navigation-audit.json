@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-09T18:56:10Z",
+  "generatedAt": "2026-12-10T20:51:03Z",
   "policy": "Read-only GitHub public navigation audit. STOS dormant/excluded. Findings are candidates for review, not automatic deletions.",
   "summary": {
     "repositoryCount": 41,
@@ -245,9 +245,9 @@
       "repository": "vervenveda/Arshif.github.io",
       "htmlCount": 44,
       "brokenLocalLinkCount": 0,
-      "rootReachableHtmlCount": 42,
-      "rootOrphanHtmlCount": 2,
-      "unreferencedHtmlCount": 2,
+      "rootReachableHtmlCount": 43,
+      "rootOrphanHtmlCount": 1,
+      "unreferencedHtmlCount": 1,
       "duplicateGroupCount": 0,
       "versionSiblingGroupCount": 0,
       "intentionalSiblingGroupCount": 0,
@@ -255,12 +255,10 @@
       "supersededNameCount": 0,
       "brokenLocalLinks": [],
       "rootOrphans": [
-        "tools/PLERA_Search_index.html",
-        "tools/field-lab/index.html"
+        "tools/PLERA_Search_index.html"
       ],
       "unreferencedPages": [
-        "tools/PLERA_Search_index.html",
-        "tools/field-lab/index.html"
+        "tools/PLERA_Search_index.html"
       ],
       "duplicateGroups": [],
       "versionSiblingGroups": [],
@@ -3713,9 +3711,9 @@
       "repository": "vervenveda/theverifier.github.io",
       "htmlCount": 43,
       "brokenLocalLinkCount": 0,
-      "rootReachableHtmlCount": 10,
-      "rootOrphanHtmlCount": 32,
-      "unreferencedHtmlCount": 31,
+      "rootReachableHtmlCount": 9,
+      "rootOrphanHtmlCount": 33,
+      "unreferencedHtmlCount": 32,
       "duplicateGroupCount": 0,
       "versionSiblingGroupCount": 0,
       "intentionalSiblingGroupCount": 0,
@@ -3733,6 +3731,7 @@
         "apps/news_feed_index.html",
         "apps/news_ticker_index.html",
         "apps/science_daily_index.html",
+        "apps/ultimate_news_index.html",
         "apps/vintage_news_digest_index.html",
         "apps/vintage_news_index.html",
         "apps/violence_data_index.html",
@@ -3766,6 +3765,7 @@
         "apps/live_news_index.html",
         "apps/news_feed_index.html",
         "apps/science_daily_index.html",
+        "apps/ultimate_news_index.html",
         "apps/vintage_news_digest_index.html",
         "apps/vintage_news_index.html",
         "apps/violence_data_index.html",
