@@ -41,7 +41,11 @@ if(fs.existsSync(languageAsset)){
  for(const key of ['"locally-reviewed"','"curated-public-copy"','"unreviewed-source-draft"','"machine-or-browser-cache"','"untranslated"']){
   if(!js.includes(key))throw Error("Missing translation provenance category: "+key);
  }
- if(!js.includes('el.lang="en";el.dir="ltr";'))throw Error("Coverage status language/direction annotation missing");
+ const coverageBody=js.slice(js.indexOf("function updateCoverage(){"),js.indexOf("function scheduleCoverage(){"));
+ for(const [attribute,value] of [["lang","en"],["dir","ltr"]]){
+  const assignment=new RegExp("\\bel\\s*\\.\\s*"+attribute+"\\s*=\\s*['\"]"+value+"['\"]\\s*;");
+  if(!assignment.test(coverageBody))throw Error("Coverage status "+attribute+" annotation missing");
+ }
  if(!js.includes('coverageMeaning:'))throw Error("Translation audit evidence disclaimer missing");
  console.error("TRANSLATION_AUDIT_GUARDS=PASS (source assertions only)");
 }
