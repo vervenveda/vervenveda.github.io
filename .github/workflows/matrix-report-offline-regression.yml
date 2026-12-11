@@ -1,0 +1,24 @@
+name: Matrix and reporting offline regression
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Canonical matrix synthetic fixtures
+        run: node assessment-engine/mentor/matrix/fixtures/validate-matrix.mjs
+      - name: Compatibility matrix synthetic fixtures
+        run: node matrix/fixtures/validate-matrix.mjs
+      - name: Report transport safety and compatibility
+        run: python3 -m unittest discover -s ecosystem/tests -p test_report_transport_reconciliation.py
+      - name: Existing beta reporting regressions
+        run: python3 -m unittest discover -s reports/tests
