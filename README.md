@@ -1,63 +1,42 @@
 # Verve N Veda
 
-Verve N Veda is a public digital gateway connecting educational spaces, creative tools, civic resources, wellness hubs, research portals, and community-centered projects.
+**One gateway. A world of learning, creativity and discovery.**
 
-## Protected Production Artifact
+Verve N Veda is a public digital gateway founded by Jennifer Pearl, connecting educational spaces, creative tools, research, civic information, wellness resources and community-centered projects.
 
-`index.html` is a **Protected Production Artifact — Surgical Changes Only**.
+Our mission is to make knowledge and creative opportunity accessible to children and adults, wherever they live. The gateway and Khaemenes Academy's public educational resources are intended to be freely accessible.
 
-Do not perform broad refactors, formatting sweeps, framework migrations, dependency substitutions, automated rewrites, or unrelated cleanup on the production page.
+## Explore the gateway
 
-Any approved change should identify the exact target, preserve a known-good version, use the smallest practical diff, receive security and functional review, be tested before deployment, and have a rollback path.
+Visit **[vervenveda.com](https://vervenveda.com/)** to begin.
 
-AI assistants, automated coding tools, formatters, and refactoring tools must follow the same restrictions.
+| Where to begin | What you will find |
+| --- | --- |
+| [Ecosystem Directory](https://vervenveda.com/#directory) | Discover the network's educational, creative and informational destinations. |
+| [Khaemenes Academy](https://vervenveda.com/Khaemenes_Academy.github.io/) | Explore learning opportunities and Academy resources. |
+| [Complete Page Index](https://vervenveda.com/#completePageIndex) | Search the public resource collection. |
+| [Featured Resources](https://vervenveda.com/#featured) | Discover selected projects and tools. |
+| [Support Free Access](https://vervenveda.com/#support) | Learn how to support the continuation of public resources. |
 
-## Public / Private Boundary
+Use the gateway menu to explore connected destinations, and the language selector to choose an available translation language. Translation availability and coverage may vary by page.
 
-This repository is public-facing and must remain credential-free. It may provide navigation, presentation, public resources, local-only browser features, and links to separately secured services.
+## Our commitments
 
-Never place production secrets, administrator credentials, API keys, private keys, access tokens, cloud/server/database credentials, recovery information, authenticated session material, or privileged remote-execution authority in this repository.
+- Free access to public learning and creative resources.
+- Respect for individual privacy and educational independence.
+- Accessible, responsive and multilingual participation.
+- Local-first tools where practical and responsible use of technology.
 
-Browser-only PINs, passwords, hidden menus, obscured routes, and JavaScript checks are not authoritative security controls. Privileged services must remain behind separately authenticated infrastructure.
+## Public repository information
 
-## Core Principles
+This repository supports the official public gateway. Production changes must follow the project's [change-control policy](CHANGE_CONTROL.md).
 
-- Public access
-- Clear navigation
-- Educational value
-- Creative independence
-- Privacy-conscious design
-- Local-first tools where practical
-- Accessible, responsive presentation
-- Least privilege
-- Minimal external dependencies
-- Reversible production changes
+For additional information, see [Accessibility](ACCESSIBILITY.md), [Privacy](https://vervenveda.com/privacy-policy.html), [Security](SECURITY.md), [Contribution guidance](CONTRIBUTING.md) and [Incident response](INCIDENT_RESPONSE.md).
 
-## Main Files
+## Ownership and license
 
-- `index.html` — Protected production landing page
-- `404.html` — Custom error page
-- `CNAME` — Custom-domain configuration
-- `robots.txt` — Search-engine crawler guidance
-- `sitemap.xml` — Search-engine sitemap
-- `site.webmanifest` — Web-app metadata
-- `privacy-policy.html` — Privacy information
-- `SECURITY.md` — Security and trust-boundary policy
-- `CHANGE_CONTROL.md` — Production change-control procedure
-- `INCIDENT_RESPONSE.md` — Public-repository incident procedure
-- `CONTRIBUTING.md` — Contribution guidance
-- `LICENSE.md` — Repository license
+Copyright © 2026 Jennifer Pearl. All rights reserved.
 
-## Development and Deployment
+Free public access does not make the original materials open source or public domain. Use of the website and its materials is subject to the [Verve N Veda Proprietary License](LICENSE.md).
 
-Keep the site lightweight and GitHub Pages compatible. Prefer standard HTML, CSS, and vanilla JavaScript. Experimental work should occur away from the protected production artifact whenever practical.
-
-Production changes should follow `CHANGE_CONTROL.md`.
-
-## Security
-
-For security concerns, follow `SECURITY.md`. For suspected secret exposure or unexpected production changes, follow `INCIDENT_RESPONSE.md`.
-
-## License
-
-See `LICENSE.md`.
+**Begin your journey at [vervenveda.com](https://vervenveda.com/).**
