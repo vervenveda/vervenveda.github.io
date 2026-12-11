@@ -41,6 +41,11 @@ try{
 const formatted=el('formatted'),link=formatted.querySelector('a'),strong=formatted.querySelector('strong'),node=formatted.firstChild,original=formatted.innerHTML;
 const legacy=localStorage.getItem('vnv_translated_phrases_v2');
 const codes=['en','es','fr','ar','zh','de','ru','pt','hi','ja','ko','it','bn'];
+results.coverageAnnotations=codes.every(code=>{
+ api.setLanguage(code);
+ const statuses=[...document.querySelectorAll('[data-vnv-coverage]')];
+ return statuses.length>0&&statuses.every(status=>status.lang==='en'&&status.dir==='ltr');
+});
 results.languages=JSON.stringify(api.availableLanguages())===JSON.stringify(codes)&&codes.every(code=>{api.setLanguage(code);return api.getLanguage()===code&&document.documentElement.lang===code&&document.documentElement.dir===(code==='ar'?'rtl':'ltr')});
 api.setLanguage('en');api.setLanguage('fr');
 results.display=el('display').textContent===pairs['Fixture public phrase'];
