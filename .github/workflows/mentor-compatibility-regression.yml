@@ -14,5 +14,13 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-      - run: node --experimental-default-type=module --test ecosystem/tests/test_mentor_compatibility.mjs
-      - run: node --test assessment-engine/mentor/tests/*.test.mjs
+      - name: Setup Node
+        uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+      - name: Runtime version
+        run: node --version
+      - name: Compatibility tests
+        run: node --test ecosystem/tests/test_mentor_compatibility.mjs
+      - name: Mentor Core tests
+        run: node --test assessment-engine/mentor/tests/*.test.mjs
