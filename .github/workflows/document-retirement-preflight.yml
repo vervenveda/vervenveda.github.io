@@ -1,0 +1,23 @@
+name: Documentation retirement preflight
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'ecosystem/document_retirement_preflight.py'
+      - 'ecosystem/tests/test_document_retirement_preflight.py'
+      - '.github/workflows/document-retirement-preflight.yml'
+permissions:
+  contents: read
+jobs:
+  reference-inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Synthetic reference preflight tests
+        run: python3 -m unittest discover -s ecosystem/tests -p test_document_retirement_preflight.py
+      - name: Committed reference inventory (aggregate only)
+        run: python3 ecosystem/document_retirement_preflight.py
