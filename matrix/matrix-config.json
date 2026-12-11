@@ -1,7 +1,7 @@
 {
   "version": 1,
   "name": "Verve N Veda Mentor Matrix Validator",
-  "registryBase": "../registry/",
+  "registryBase": "../assessment-engine/mentor/registry/",
   "githubApiBase": "https://api.github.com",
   "publicHost": "vervenveda.com",
   "urlConcurrency": 6,

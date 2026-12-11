@@ -18,6 +18,8 @@ jobs:
         run: node assessment-engine/mentor/matrix/fixtures/validate-matrix.mjs
       - name: Compatibility matrix synthetic fixtures
         run: node matrix/fixtures/validate-matrix.mjs
+      - name: Matrix registry routing
+        run: node --test ecosystem/tests/test_matrix_registry_routing.mjs
       - name: Report transport safety and compatibility
         run: python3 -m unittest discover -s ecosystem/tests -p test_report_transport_reconciliation.py
       - name: Existing beta reporting regressions
