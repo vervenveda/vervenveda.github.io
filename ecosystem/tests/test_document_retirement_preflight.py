@@ -65,6 +65,24 @@ class PreflightTests(unittest.TestCase):
         report, _ = preflight.scan(str(self.root), {"alpha.md": "0" * 40})
         self.assertEqual(report["status"], "INCOMPLETE")
 
+    def test_retired_path_absent_or_reintroduced(self):
+        self.put("safe.md", b"public information")
+        self.commit()
+        targets = {"old/alpha.md": None}
+        report, _ = preflight.scan(str(self.root), targets)
+        self.assertEqual(report["status"], "NO_LITERAL_RETAINED_REFERENCES")
+        self.assertEqual(report["targets"]["old/alpha.md"]["expected_state"], "absent")
+        self.put("old/alpha.md", b"reintroduced")
+        self.commit()
+        report, _ = preflight.scan(str(self.root), targets)
+        self.assertEqual(report["status"], "SOURCE_DRIFT")
+
+    def test_retired_reference_is_rejected_even_in_candidate(self):
+        self.put("old/beta.md", b"alpha.md")
+        self.commit()
+        report, _ = preflight.scan(str(self.root), {"old/alpha.md": None, "old/beta.md": self.oid("old/beta.md")})
+        self.assertEqual(report["status"], "RETIRED_REFERENCE")
+
 
 if __name__ == "__main__":
     unittest.main()
