@@ -83,6 +83,12 @@ class PreflightTests(unittest.TestCase):
         report, _ = preflight.scan(str(self.root), {"old/alpha.md": None, "old/beta.md": self.oid("old/beta.md")})
         self.assertEqual(report["status"], "RETIRED_REFERENCE")
 
+    def test_path_hints_and_ambiguous_names(self):
+        self.assertEqual(preflight.classify_reference(b"../admin/VALIDATION.md", "docs/index.md", "admin/VALIDATION.md"), "path_hint")
+        self.assertEqual(preflight.classify_reference(b"VALIDATION.md", "reports/index.md", "admin/VALIDATION.md"), "ambiguous")
+        self.assertEqual(preflight.classify_reference(b"admin/VALIDATION.md and VALIDATION.md", "index.md", "admin/VALIDATION.md"), "mixed")
+        self.assertEqual(preflight.classify_reference(b"reports/VALIDATION.md", "index.md", "admin/VALIDATION.md"), "ambiguous")
+
 
 if __name__ == "__main__":
     unittest.main()
