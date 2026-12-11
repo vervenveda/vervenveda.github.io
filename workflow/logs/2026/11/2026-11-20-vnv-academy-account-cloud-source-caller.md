@@ -8,7 +8,7 @@
 - `tools/account-cloud-source-caller.mjs`: Node standard library; exact two-repository identity allowlist, read-only GitHub API GET, pinned commit ref, bounded four-file allowlist, SHA-256 fingerprints, sanitized failures and fail-closed report.
 - `tests/account-cloud-source-caller.test.mjs`: four synthetic tests for read-only two-repository success, denied private repo, repository substitution and rejected non-file response.
 - `.github/workflows/account-cloud-source-caller-tests.yml`: isolated mock-only Node test job; `contents: read`; no configured private credentials, network read or write to Academy Account Cloud.
-- `tools/ACCOUNT_CLOUD_SOURCE_CALLER.md`: operator boundary and instructions.
+- Historical operator guidance: preserved in the internal development archive.
 - **No** modification to `index.html`, public cloud gateway, live Academy, T01/T03, protected records, GitHub credentials or STOS runtime.
 
 ## Evidence / interpretation
