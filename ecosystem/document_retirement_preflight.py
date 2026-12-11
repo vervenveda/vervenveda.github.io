@@ -2,6 +2,7 @@
 """Read-only literal documentation reference preflight; no deletion or source excerpts."""
 import collections
 import json
+import posixpath
 import re
 import subprocess
 import sys
@@ -22,6 +23,28 @@ SELF = {"ecosystem/document_retirement_preflight.py",
 def git(root, *args):
     return subprocess.run(["git", "--no-replace-objects", "-C", root, *args],
                           check=True, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL).stdout
+
+
+def classify_reference(data, source, target):
+    """Conservative literal path hints, not a full language parser."""
+    basename = target.rsplit("/", 1)[-1]
+    # A basename-only occurrence stays ambiguous even if a sibling exists.
+    pattern = rb"[A-Za-z0-9_./-]*" + re.escape(basename.encode())
+    matches = re.findall(pattern, data, re.I)
+    resolved = False
+    ambiguous = False
+    for raw in matches:
+        value = raw.decode("ascii")
+        if "/" not in value:
+            ambiguous = True
+            continue
+        candidates = {posixpath.normpath(value.lstrip("/")),
+                      posixpath.normpath(posixpath.join(posixpath.dirname(source), value))}
+        if target in candidates:
+            resolved = True
+        else:
+            ambiguous = True
+    return "path_hint" if resolved and not ambiguous else "mixed" if resolved else "ambiguous"
 
 
 def scan(root, targets=None):
@@ -55,10 +78,12 @@ def scan(root, targets=None):
                 continue
             if oid not in cache:
                 data = git(root, "cat-file", "blob", oid.decode("ascii"))
-                cache[oid] = [target for target, needle in needles.items() if needle.search(data)]
-            for target in cache[oid]:
+                cache[oid] = (data, [target for target, needle in needles.items() if needle.search(data)])
+            data, matched = cache[oid]
+            for target in matched:
                 if path != target:
-                    refs[target].append({"path": path, "candidate": path in targets})
+                    refs[target].append({"path": path, "candidate": path in targets,
+                                         "classification": classify_reference(data, path, target)})
             scanned += 1
         complete = total > 0 and unsupported == 0 and scanned + excluded == total
     except (OSError, ValueError, subprocess.SubprocessError):
@@ -68,6 +93,8 @@ def scan(root, targets=None):
                         "candidate_reference_count": sum(x["candidate"] for x in refs[target])}
                for target in targets}
     for target in targets:
+        results[target]["path_hint_count"] = sum(x["classification"] in {"path_hint", "mixed"} for x in refs[target])
+        results[target]["ambiguous_count"] = sum(x["classification"] in {"ambiguous", "mixed"} for x in refs[target])
         results[target]["expected_state"] = "absent" if targets[target] is None else "present"
     # Public CI prints aggregate counts only, not matching paths or text.
     status = ("INCOMPLETE" if not complete else "SOURCE_DRIFT" if not all(verified.get(t, targets[t] is None) for t in targets)
