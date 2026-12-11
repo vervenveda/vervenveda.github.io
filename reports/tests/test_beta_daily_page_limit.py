@@ -2,6 +2,8 @@
 """Offline checks: distinct Beta issues retain stable IDs and safe retry semantics."""
 from pathlib import Path
 import unittest
+from html.parser import HTMLParser
+import subprocess
 
 ROOT = Path(__file__).resolve().parents[2]
 BETA = ROOT / "beta" / "index.html"
@@ -48,8 +50,40 @@ class BetaIssueIdentity(unittest.TestCase):
         self.assertNotIn('encodeURIComponent(location.href)', self.toolbar)
 
     def test_no_broken_print_script_boundary(self):
-        self.assertEqual(self.html.count('<script>'), 1)
-        self.assertEqual(self.html.count('</script>'), 1)
+        class Scripts(HTMLParser):
+            def __init__(self):
+                super().__init__()
+                self.current = None
+                self.inline = []
+                self.opened = self.closed = 0
+
+            def handle_starttag(self, tag, attrs):
+                if tag == "script":
+                    self.opened += 1
+                    self.current = [] if not dict(attrs).get("src") else None
+
+            def handle_data(self, data):
+                if self.current is not None:
+                    self.current.append(data)
+
+            def handle_endtag(self, tag):
+                if tag == "script":
+                    self.closed += 1
+                    if self.current is not None:
+                        self.inline.append("".join(self.current))
+                    self.current = None
+
+        parser = Scripts()
+        parser.feed(self.html)
+        parser.close()
+        self.assertEqual(parser.opened, parser.closed)
+        self.assertTrue(any('printBtn.addEventListener' in s and 'w.print()' in s
+                            for s in parser.inline))
+        self.assertTrue(any('VNV_HEADER' in s for s in parser.inline))
+        for script in parser.inline:
+            result = subprocess.run(["node", "--check"], input=script,
+                                    text=True, capture_output=True)
+            self.assertEqual(result.returncode, 0, result.stderr)
 
 if __name__ == "__main__":
     unittest.main()
