@@ -7,13 +7,13 @@ import subprocess
 import sys
 
 TARGETS = {
-    "workflow/logs/2026/11/2026-11-24-gateway-deep-forensic-audit.md": "3e8dc7d68a02e436bd283f4713d740f62322ce7c",
+    "workflow/logs/2026/11/2026-11-24-gateway-deep-forensic-audit.md": None,
     "admin/ADMIN-INTEGRATION.txt": None,
     "admin/MENTOR-COUNCIL.md": None,
     "admin/VALIDATION.md": "0d71f22ad509085132365e2520239ac3f9133266",
     "ecosystem/STOS_MIGRATION_EVIDENCE.md": None,
     "migration/STOS_PUBLIC_GATEWAY_CUTOVER.md": None,
-    "tools/ACCOUNT_CLOUD_SOURCE_CALLER.md": "e7aa3acb3cb63e68649954f8270f52787d9cdbb0",
+    "tools/ACCOUNT_CLOUD_SOURCE_CALLER.md": None,
 }
 SELF = {"ecosystem/document_retirement_preflight.py",
         "ecosystem/tests/test_document_retirement_preflight.py"}
