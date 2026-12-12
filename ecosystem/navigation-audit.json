@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-11T21:56:52Z",
+  "generatedAt": "2026-12-12T20:42:40Z",
   "policy": "Read-only GitHub public navigation audit. STOS dormant/excluded. Findings are candidates for review, not automatic deletions.",
   "summary": {
     "repositoryCount": 41,
@@ -860,13 +860,6 @@
       "supersededNameCount": 0,
       "brokenLocalLinks": [
         {
-          "source": "games/elementary_geometry/index.html",
-          "target": "assets/elementary-landing-chrome.css",
-          "raw": "../../assets/elementary-landing-chrome.css",
-          "tag": "link",
-          "attr": "href"
-        },
-        {
           "source": "games/elementary_vocabulary_garden/index.html",
           "target": "assets/elementary-landing-chrome.css",
           "raw": "../../assets/elementary-landing-chrome.css",
@@ -888,7 +881,7 @@
           "attr": "href"
         },
         {
-          "source": "games/math-market/index.html",
+          "source": "games/elementary_geometry/index.html",
           "target": "assets/elementary-landing-chrome.css",
           "raw": "../../assets/elementary-landing-chrome.css",
           "tag": "link",
@@ -909,91 +902,133 @@
           "attr": "href"
         },
         {
-          "source": "grades/grade-04/teacher-tools/index.html",
+          "source": "games/math-market/index.html",
+          "target": "assets/elementary-landing-chrome.css",
+          "raw": "../../assets/elementary-landing-chrome.css",
+          "tag": "link",
+          "attr": "href"
+        },
+        {
+          "source": "grades/grade-03/teacher-tools/index.html",
           "target": "assets/elementary-landing-chrome.css",
           "raw": "../../../assets/elementary-landing-chrome.css",
           "tag": "link",
           "attr": "href"
         },
         {
-          "source": "grades/grade-04/subjects/language-arts/index.html",
+          "source": "grades/grade-03/subjects/integrated-projects/index.html",
           "target": "assets/elementary-landing-chrome.css",
           "raw": "../../../../assets/elementary-landing-chrome.css",
           "tag": "link",
           "attr": "href"
         },
         {
-          "source": "grades/grade-04/subjects/mathematics/index.html",
+          "source": "grades/grade-03/subjects/language-arts/index.html",
           "target": "assets/elementary-landing-chrome.css",
           "raw": "../../../../assets/elementary-landing-chrome.css",
           "tag": "link",
           "attr": "href"
         },
         {
-          "source": "grades/grade-04/subjects/integrated-projects/index.html",
+          "source": "grades/grade-03/subjects/science/index.html",
           "target": "assets/elementary-landing-chrome.css",
           "raw": "../../../../assets/elementary-landing-chrome.css",
           "tag": "link",
           "attr": "href"
         },
         {
-          "source": "grades/grade-04/subjects/technology-tools/index.html",
+          "source": "grades/grade-03/subjects/technology-tools/index.html",
           "target": "assets/elementary-landing-chrome.css",
           "raw": "../../../../assets/elementary-landing-chrome.css",
           "tag": "link",
           "attr": "href"
         },
         {
-          "source": "grades/grade-04/subjects/arts-music/index.html",
+          "source": "grades/grade-03/subjects/social-studies/index.html",
           "target": "assets/elementary-landing-chrome.css",
           "raw": "../../../../assets/elementary-landing-chrome.css",
           "tag": "link",
           "attr": "href"
         },
         {
-          "source": "grades/grade-04/subjects/health-pe-sel/index.html",
+          "source": "grades/grade-03/subjects/mathematics/index.html",
           "target": "assets/elementary-landing-chrome.css",
           "raw": "../../../../assets/elementary-landing-chrome.css",
           "tag": "link",
           "attr": "href"
         },
         {
-          "source": "grades/grade-04/subjects/science/index.html",
+          "source": "grades/grade-03/subjects/health-pe-sel/index.html",
           "target": "assets/elementary-landing-chrome.css",
           "raw": "../../../../assets/elementary-landing-chrome.css",
           "tag": "link",
           "attr": "href"
         },
         {
-          "source": "grades/grade-04/subjects/social-studies/index.html",
+          "source": "grades/grade-03/subjects/arts-music/index.html",
           "target": "assets/elementary-landing-chrome.css",
           "raw": "../../../../assets/elementary-landing-chrome.css",
           "tag": "link",
           "attr": "href"
         },
         {
-          "source": "grades/grade-01/teacher-tools/index.html",
+          "source": "grades/grade-05/teacher-tools/index.html",
           "target": "assets/elementary-landing-chrome.css",
           "raw": "../../../assets/elementary-landing-chrome.css",
           "tag": "link",
           "attr": "href"
         },
         {
-          "source": "grades/grade-01/subjects/math/index.html",
+          "source": "grades/grade-05/subjects/integrated-projects/index.html",
           "target": "assets/elementary-landing-chrome.css",
           "raw": "../../../../assets/elementary-landing-chrome.css",
           "tag": "link",
           "attr": "href"
         },
         {
-          "source": "grades/grade-01/subjects/science/index.html",
+          "source": "grades/grade-05/subjects/language-arts/index.html",
           "target": "assets/elementary-landing-chrome.css",
           "raw": "../../../../assets/elementary-landing-chrome.css",
           "tag": "link",
           "attr": "href"
         },
         {
-          "source": "grades/grade-01/subjects/social-studies/index.html",
+          "source": "grades/grade-05/subjects/science/index.html",
+          "target": "assets/elementary-landing-chrome.css",
+          "raw": "../../../../assets/elementary-landing-chrome.css",
+          "tag": "link",
+          "attr": "href"
+        },
+        {
+          "source": "grades/grade-05/subjects/technology-tools/index.html",
+          "target": "assets/elementary-landing-chrome.css",
+          "raw": "../../../../assets/elementary-landing-chrome.css",
+          "tag": "link",
+          "attr": "href"
+        },
+        {
+          "source": "grades/grade-05/subjects/social-studies/index.html",
+          "target": "assets/elementary-landing-chrome.css",
+          "raw": "../../../../assets/elementary-landing-chrome.css",
+          "tag": "link",
+          "attr": "href"
+        },
+        {
+          "source": "grades/grade-05/subjects/mathematics/index.html",
+          "target": "assets/elementary-landing-chrome.css",
+          "raw": "../../../../assets/elementary-landing-chrome.css",
+          "tag": "link",
+          "attr": "href"
+        },
+        {
+          "source": "grades/grade-05/subjects/health-pe-sel/index.html",
+          "target": "assets/elementary-landing-chrome.css",
+          "raw": "../../../../assets/elementary-landing-chrome.css",
+          "tag": "link",
+          "attr": "href"
+        },
+        {
+          "source": "grades/grade-05/subjects/arts-music/index.html",
           "target": "assets/elementary-landing-chrome.css",
           "raw": "../../../../assets/elementary-landing-chrome.css",
           "tag": "link",
@@ -1007,20 +1042,6 @@
           "attr": "href"
         },
         {
-          "source": "grades/grade-02/subjects/language-arts/index.html",
-          "target": "assets/elementary-landing-chrome.css",
-          "raw": "../../../../assets/elementary-landing-chrome.css",
-          "tag": "link",
-          "attr": "href"
-        },
-        {
-          "source": "grades/grade-02/subjects/mathematics/index.html",
-          "target": "assets/elementary-landing-chrome.css",
-          "raw": "../../../../assets/elementary-landing-chrome.css",
-          "tag": "link",
-          "attr": "href"
-        },
-        {
           "source": "grades/grade-02/subjects/integrated-projects/index.html",
           "target": "assets/elementary-landing-chrome.css",
           "raw": "../../../../assets/elementary-landing-chrome.css",
@@ -1028,21 +1049,14 @@
           "attr": "href"
         },
         {
+          "source": "grades/grade-02/subjects/language-arts/index.html",
+          "target": "assets/elementary-landing-chrome.css",
+          "raw": "../../../../assets/elementary-landing-chrome.css",
+          "tag": "link",
+          "attr": "href"
+        },
+        {
           "source": "grades/grade-02/subjects/technology/index.html",
-          "target": "assets/elementary-landing-chrome.css",
-          "raw": "../../../../assets/elementary-landing-chrome.css",
-          "tag": "link",
-          "attr": "href"
-        },
-        {
-          "source": "grades/grade-02/subjects/arts-music/index.html",
-          "target": "assets/elementary-landing-chrome.css",
-          "raw": "../../../../assets/elementary-landing-chrome.css",
-          "tag": "link",
-          "attr": "href"
-        },
-        {
-          "source": "grades/grade-02/subjects/health-pe-sel/index.html",
           "target": "assets/elementary-landing-chrome.css",
           "raw": "../../../../assets/elementary-landing-chrome.css",
           "tag": "link",
@@ -1063,126 +1077,112 @@
           "attr": "href"
         },
         {
-          "source": "grades/grade-03/teacher-tools/index.html",
+          "source": "grades/grade-02/subjects/mathematics/index.html",
+          "target": "assets/elementary-landing-chrome.css",
+          "raw": "../../../../assets/elementary-landing-chrome.css",
+          "tag": "link",
+          "attr": "href"
+        },
+        {
+          "source": "grades/grade-02/subjects/health-pe-sel/index.html",
+          "target": "assets/elementary-landing-chrome.css",
+          "raw": "../../../../assets/elementary-landing-chrome.css",
+          "tag": "link",
+          "attr": "href"
+        },
+        {
+          "source": "grades/grade-02/subjects/arts-music/index.html",
+          "target": "assets/elementary-landing-chrome.css",
+          "raw": "../../../../assets/elementary-landing-chrome.css",
+          "tag": "link",
+          "attr": "href"
+        },
+        {
+          "source": "grades/grade-01/teacher-tools/index.html",
           "target": "assets/elementary-landing-chrome.css",
           "raw": "../../../assets/elementary-landing-chrome.css",
           "tag": "link",
           "attr": "href"
         },
         {
-          "source": "grades/grade-03/subjects/language-arts/index.html",
+          "source": "grades/grade-01/subjects/science/index.html",
           "target": "assets/elementary-landing-chrome.css",
           "raw": "../../../../assets/elementary-landing-chrome.css",
           "tag": "link",
           "attr": "href"
         },
         {
-          "source": "grades/grade-03/subjects/mathematics/index.html",
+          "source": "grades/grade-01/subjects/social-studies/index.html",
           "target": "assets/elementary-landing-chrome.css",
           "raw": "../../../../assets/elementary-landing-chrome.css",
           "tag": "link",
           "attr": "href"
         },
         {
-          "source": "grades/grade-03/subjects/integrated-projects/index.html",
+          "source": "grades/grade-01/subjects/math/index.html",
           "target": "assets/elementary-landing-chrome.css",
           "raw": "../../../../assets/elementary-landing-chrome.css",
           "tag": "link",
           "attr": "href"
         },
         {
-          "source": "grades/grade-03/subjects/technology-tools/index.html",
-          "target": "assets/elementary-landing-chrome.css",
-          "raw": "../../../../assets/elementary-landing-chrome.css",
-          "tag": "link",
-          "attr": "href"
-        },
-        {
-          "source": "grades/grade-03/subjects/arts-music/index.html",
-          "target": "assets/elementary-landing-chrome.css",
-          "raw": "../../../../assets/elementary-landing-chrome.css",
-          "tag": "link",
-          "attr": "href"
-        },
-        {
-          "source": "grades/grade-03/subjects/health-pe-sel/index.html",
-          "target": "assets/elementary-landing-chrome.css",
-          "raw": "../../../../assets/elementary-landing-chrome.css",
-          "tag": "link",
-          "attr": "href"
-        },
-        {
-          "source": "grades/grade-03/subjects/science/index.html",
-          "target": "assets/elementary-landing-chrome.css",
-          "raw": "../../../../assets/elementary-landing-chrome.css",
-          "tag": "link",
-          "attr": "href"
-        },
-        {
-          "source": "grades/grade-03/subjects/social-studies/index.html",
-          "target": "assets/elementary-landing-chrome.css",
-          "raw": "../../../../assets/elementary-landing-chrome.css",
-          "tag": "link",
-          "attr": "href"
-        },
-        {
-          "source": "grades/grade-05/teacher-tools/index.html",
+          "source": "grades/grade-04/teacher-tools/index.html",
           "target": "assets/elementary-landing-chrome.css",
           "raw": "../../../assets/elementary-landing-chrome.css",
           "tag": "link",
           "attr": "href"
         },
         {
-          "source": "grades/grade-05/subjects/language-arts/index.html",
+          "source": "grades/grade-04/subjects/integrated-projects/index.html",
           "target": "assets/elementary-landing-chrome.css",
           "raw": "../../../../assets/elementary-landing-chrome.css",
           "tag": "link",
           "attr": "href"
         },
         {
-          "source": "grades/grade-05/subjects/mathematics/index.html",
+          "source": "grades/grade-04/subjects/language-arts/index.html",
           "target": "assets/elementary-landing-chrome.css",
           "raw": "../../../../assets/elementary-landing-chrome.css",
           "tag": "link",
           "attr": "href"
         },
         {
-          "source": "grades/grade-05/subjects/integrated-projects/index.html",
+          "source": "grades/grade-04/subjects/science/index.html",
           "target": "assets/elementary-landing-chrome.css",
           "raw": "../../../../assets/elementary-landing-chrome.css",
           "tag": "link",
           "attr": "href"
         },
         {
-          "source": "grades/grade-05/subjects/technology-tools/index.html",
+          "source": "grades/grade-04/subjects/technology-tools/index.html",
           "target": "assets/elementary-landing-chrome.css",
           "raw": "../../../../assets/elementary-landing-chrome.css",
           "tag": "link",
           "attr": "href"
         },
         {
-          "source": "grades/grade-05/subjects/arts-music/index.html",
+          "source": "grades/grade-04/subjects/social-studies/index.html",
           "target": "assets/elementary-landing-chrome.css",
           "raw": "../../../../assets/elementary-landing-chrome.css",
           "tag": "link",
           "attr": "href"
         },
         {
-          "source": "grades/grade-05/subjects/health-pe-sel/index.html",
+          "source": "grades/grade-04/subjects/mathematics/index.html",
           "target": "assets/elementary-landing-chrome.css",
           "raw": "../../../../assets/elementary-landing-chrome.css",
           "tag": "link",
           "attr": "href"
         },
         {
-          "source": "grades/grade-05/subjects/science/index.html",
+          "source": "grades/grade-04/subjects/health-pe-sel/index.html",
           "target": "assets/elementary-landing-chrome.css",
           "raw": "../../../../assets/elementary-landing-chrome.css",
           "tag": "link",
           "attr": "href"
         },
         {
-          "source": "grades/grade-05/subjects/social-studies/index.html",
+          "source": "grades/grade-04/subjects/arts-music/index.html",
           "target": "assets/elementary-landing-chrome.css",
           "raw": "../../../../assets/elementary-landing-chrome.css",
           "tag": "link",
@@ -1729,14 +1729,6 @@
       "duplicateGroups": [],
       "versionSiblingGroups": [
         [
-          "courses/social-studies/grade-09/week-09/student-packet-v2.html",
-          "courses/social-studies/grade-09/week-09/student-packet.html"
-        ],
-        [
-          "courses/social-studies/grade-09/week-27/student-packet-v2.html",
-          "courses/social-studies/grade-09/week-27/student-packet.html"
-        ],
-        [
           "courses/social-studies/grade-09/week-10/student-packet-v2.html",
           "courses/social-studies/grade-09/week-10/student-packet.html"
         ],
@@ -1745,21 +1737,19 @@
           "courses/social-studies/grade-09/week-06/student-packet.html"
         ],
         [
+          "courses/social-studies/grade-09/week-27/student-packet-v2.html",
+          "courses/social-studies/grade-09/week-27/student-packet.html"
+        ],
+        [
           "courses/social-studies/grade-09/week-07/student-packet-v2.html",
           "courses/social-studies/grade-09/week-07/student-packet.html"
+        ],
+        [
+          "courses/social-studies/grade-09/week-09/student-packet-v2.html",
+          "courses/social-studies/grade-09/week-09/student-packet.html"
         ]
       ],
       "intentionalSiblingGroups": [
-        {
-          "pages": [
-            "courses/social-studies/grade-09/week-08/student-assessment-v2.html",
-            "courses/social-studies/grade-09/week-08/student-assessment.html"
-          ],
-          "roles": {
-            "courses/social-studies/grade-09/week-08/student-assessment-v2.html": "",
-            "courses/social-studies/grade-09/week-08/student-assessment.html": "canonical-assessment"
-          }
-        },
         {
           "pages": [
             "courses/social-studies/grade-09/week-05/student-assessment-v2.html",
@@ -1772,12 +1762,12 @@
         },
         {
           "pages": [
-            "courses/social-studies/grade-09/weeks/week-09/student-packet-v2.html",
-            "courses/social-studies/grade-09/weeks/week-09/student-packet.html"
+            "courses/social-studies/grade-09/week-08/student-assessment-v2.html",
+            "courses/social-studies/grade-09/week-08/student-assessment.html"
           ],
           "roles": {
-            "courses/social-studies/grade-09/weeks/week-09/student-packet-v2.html": "canonical-assessment",
-            "courses/social-studies/grade-09/weeks/week-09/student-packet.html": ""
+            "courses/social-studies/grade-09/week-08/student-assessment-v2.html": "",
+            "courses/social-studies/grade-09/week-08/student-assessment.html": "canonical-assessment"
           }
         },
         {
@@ -1809,6 +1799,16 @@
             "courses/social-studies/grade-09/weeks/week-07/student-packet-v2.html": "canonical-assessment",
             "courses/social-studies/grade-09/weeks/week-07/student-packet.html": ""
           }
+        },
+        {
+          "pages": [
+            "courses/social-studies/grade-09/weeks/week-09/student-packet-v2.html",
+            "courses/social-studies/grade-09/weeks/week-09/student-packet.html"
+          ],
+          "roles": {
+            "courses/social-studies/grade-09/weeks/week-09/student-packet-v2.html": "canonical-assessment",
+            "courses/social-studies/grade-09/weeks/week-09/student-packet.html": ""
+          }
         }
       ],
       "canonicalAliases": [
@@ -1817,16 +1817,16 @@
           "canonical": "courses/social-studies/grade-09/assessments/readiness-v3.html"
         },
         {
-          "alias": "courses/social-studies/grade-09/weeks/week-08/student-assessment-v2.html",
-          "canonical": "courses/social-studies/grade-09/weeks/week-08/student-assessment.html"
-        },
-        {
           "alias": "courses/social-studies/grade-09/weeks/week-27/student-packet-v2.html",
           "canonical": "courses/social-studies/grade-09/weeks/week-27/student-packet.html"
         },
         {
           "alias": "courses/social-studies/grade-09/weeks/week-05/student-assessment-v2.html",
           "canonical": "courses/social-studies/grade-09/weeks/week-05/student-assessment.html"
+        },
+        {
+          "alias": "courses/social-studies/grade-09/weeks/week-08/student-assessment-v2.html",
+          "canonical": "courses/social-studies/grade-09/weeks/week-08/student-assessment.html"
         }
       ],
       "supersededNames": [
@@ -2037,49 +2037,14 @@
           "attr": "href"
         },
         {
-          "source": "courses/core/quantitative-reasoning/lessons/m09-l01.html",
+          "source": "courses/core/quantitative-reasoning/lessons/m04-l03.html",
           "target": "courses/core/assets/course.css",
           "raw": "../../assets/course.css",
           "tag": "link",
           "attr": "href"
         },
         {
-          "source": "courses/core/quantitative-reasoning/lessons/m04-l01.html",
-          "target": "courses/core/assets/course.css",
-          "raw": "../../assets/course.css",
-          "tag": "link",
-          "attr": "href"
-        },
-        {
-          "source": "courses/core/quantitative-reasoning/lessons/m03-l01.html",
-          "target": "courses/core/assets/course.css",
-          "raw": "../../assets/course.css",
-          "tag": "link",
-          "attr": "href"
-        },
-        {
-          "source": "courses/core/quantitative-reasoning/lessons/m09-l03.html",
-          "target": "courses/core/assets/course.css",
-          "raw": "../../assets/course.css",
-          "tag": "link",
-          "attr": "href"
-        },
-        {
-          "source": "courses/core/quantitative-reasoning/lessons/m07-l02.html",
-          "target": "courses/core/assets/course.css",
-          "raw": "../../assets/course.css",
-          "tag": "link",
-          "attr": "href"
-        },
-        {
-          "source": "courses/core/quantitative-reasoning/lessons/m07-l01.html",
-          "target": "courses/core/assets/course.css",
-          "raw": "../../assets/course.css",
-          "tag": "link",
-          "attr": "href"
-        },
-        {
-          "source": "courses/core/quantitative-reasoning/lessons/m03-l03.html",
+          "source": "courses/core/quantitative-reasoning/lessons/m05-l02.html",
           "target": "courses/core/assets/course.css",
           "raw": "../../assets/course.css",
           "tag": "link",
@@ -2093,20 +2058,6 @@
           "attr": "href"
         },
         {
-          "source": "courses/core/quantitative-reasoning/lessons/m06-l02.html",
-          "target": "courses/core/assets/course.css",
-          "raw": "../../assets/course.css",
-          "tag": "link",
-          "attr": "href"
-        },
-        {
-          "source": "courses/core/quantitative-reasoning/lessons/m08-l03.html",
-          "target": "courses/core/assets/course.css",
-          "raw": "../../assets/course.css",
-          "tag": "link",
-          "attr": "href"
-        },
-        {
           "source": "courses/core/quantitative-reasoning/lessons/m12-l02.html",
           "target": "courses/core/assets/course.css",
           "raw": "../../assets/course.css",
@@ -2114,14 +2065,42 @@
           "attr": "href"
         },
         {
-          "source": "courses/core/quantitative-reasoning/lessons/m01-l01.html",
+          "source": "courses/core/quantitative-reasoning/lessons/m04-l01.html",
           "target": "courses/core/assets/course.css",
           "raw": "../../assets/course.css",
           "tag": "link",
           "attr": "href"
         },
         {
-          "source": "courses/core/quantitative-reasoning/lessons/m02-l01.html",
+          "source": "courses/core/quantitative-reasoning/lessons/m04-l02.html",
+          "target": "courses/core/assets/course.css",
+          "raw": "../../assets/course.css",
+          "tag": "link",
+          "attr": "href"
+        },
+        {
+          "source": "courses/core/quantitative-reasoning/lessons/m06-l02.html",
+          "target": "courses/core/assets/course.css",
+          "raw": "../../assets/course.css",
+          "tag": "link",
+          "attr": "href"
+        },
+        {
+          "source": "courses/core/quantitative-reasoning/lessons/m09-l01.html",
+          "target": "courses/core/assets/course.css",
+          "raw": "../../assets/course.css",
+          "tag": "link",
+          "attr": "href"
+        },
+        {
+          "source": "courses/core/quantitative-reasoning/lessons/m09-l03.html",
+          "target": "courses/core/assets/course.css",
+          "raw": "../../assets/course.css",
+          "tag": "link",
+          "attr": "href"
+        },
+        {
+          "source": "courses/core/quantitative-reasoning/lessons/m03-l01.html",
           "target": "courses/core/assets/course.css",
           "raw": "../../assets/course.css",
           "tag": "link",
@@ -2135,14 +2114,14 @@
           "attr": "href"
         },
         {
-          "source": "courses/core/quantitative-reasoning/lessons/m09-l02.html",
+          "source": "courses/core/quantitative-reasoning/lessons/m02-l03.html",
           "target": "courses/core/assets/course.css",
           "raw": "../../assets/course.css",
           "tag": "link",
           "attr": "href"
         },
         {
-          "source": "courses/core/quantitative-reasoning/lessons/m02-l03.html",
+          "source": "courses/core/quantitative-reasoning/lessons/m09-l02.html",
           "target": "courses/core/assets/course.css",
           "raw": "../../assets/course.css",
           "tag": "link",
@@ -2156,14 +2135,7 @@
           "attr": "href"
         },
         {
-          "source": "courses/core/quantitative-reasoning/lessons/m11-l03.html",
-          "target": "courses/core/assets/course.css",
-          "raw": "../../assets/course.css",
-          "tag": "link",
-          "attr": "href"
-        },
-        {
-          "source": "courses/core/quantitative-reasoning/lessons/m04-l02.html",
+          "source": "courses/core/quantitative-reasoning/lessons/m03-l03.html",
           "target": "courses/core/assets/course.css",
           "raw": "../../assets/course.css",
           "tag": "link",
@@ -2184,70 +2156,21 @@
           "attr": "href"
         },
         {
-          "source": "courses/core/quantitative-reasoning/lessons/m02-l02.html",
+          "source": "courses/core/quantitative-reasoning/lessons/m11-l03.html",
           "target": "courses/core/assets/course.css",
           "raw": "../../assets/course.css",
           "tag": "link",
           "attr": "href"
         },
         {
-          "source": "courses/core/quantitative-reasoning/lessons/m10-l02.html",
+          "source": "courses/core/quantitative-reasoning/lessons/m01-l01.html",
           "target": "courses/core/assets/course.css",
           "raw": "../../assets/course.css",
           "tag": "link",
           "attr": "href"
         },
         {
-          "source": "courses/core/quantitative-reasoning/lessons/m01-l03.html",
-          "target": "courses/core/assets/course.css",
-          "raw": "../../assets/course.css",
-          "tag": "link",
-          "attr": "href"
-        },
-        {
-          "source": "courses/core/quantitative-reasoning/lessons/m01-l02.html",
-          "target": "courses/core/assets/course.css",
-          "raw": "../../assets/course.css",
-          "tag": "link",
-          "attr": "href"
-        },
-        {
-          "source": "courses/core/quantitative-reasoning/lessons/m07-l03.html",
-          "target": "courses/core/assets/course.css",
-          "raw": "../../assets/course.css",
-          "tag": "link",
-          "attr": "href"
-        },
-        {
-          "source": "courses/core/quantitative-reasoning/lessons/m11-l02.html",
-          "target": "courses/core/assets/course.css",
-          "raw": "../../assets/course.css",
-          "tag": "link",
-          "attr": "href"
-        },
-        {
-          "source": "courses/core/quantitative-reasoning/lessons/m12-l01.html",
-          "target": "courses/core/assets/course.css",
-          "raw": "../../assets/course.css",
-          "tag": "link",
-          "attr": "href"
-        },
-        {
-          "source": "courses/core/quantitative-reasoning/lessons/m10-l03.html",
-          "target": "courses/core/assets/course.css",
-          "raw": "../../assets/course.css",
-          "tag": "link",
-          "attr": "href"
-        },
-        {
-          "source": "courses/core/quantitative-reasoning/lessons/m04-l03.html",
-          "target": "courses/core/assets/course.css",
-          "raw": "../../assets/course.css",
-          "tag": "link",
-          "attr": "href"
-        },
-        {
-          "source": "courses/core/quantitative-reasoning/lessons/m12-l03.html",
+          "source": "courses/core/quantitative-reasoning/lessons/m08-l03.html",
           "target": "courses/core/assets/course.css",
           "raw": "../../assets/course.css",
           "tag": "link",
@@ -2261,7 +2184,35 @@
           "attr": "href"
         },
         {
-          "source": "courses/core/quantitative-reasoning/lessons/m05-l01.html",
+          "source": "courses/core/quantitative-reasoning/lessons/m07-l03.html",
+          "target": "courses/core/assets/course.css",
+          "raw": "../../assets/course.css",
+          "tag": "link",
+          "attr": "href"
+        },
+        {
+          "source": "courses/core/quantitative-reasoning/lessons/m10-l02.html",
+          "target": "courses/core/assets/course.css",
+          "raw": "../../assets/course.css",
+          "tag": "link",
+          "attr": "href"
+        },
+        {
+          "source": "courses/core/quantitative-reasoning/lessons/m07-l01.html",
+          "target": "courses/core/assets/course.css",
+          "raw": "../../assets/course.css",
+          "tag": "link",
+          "attr": "href"
+        },
+        {
+          "source": "courses/core/quantitative-reasoning/lessons/m07-l02.html",
+          "target": "courses/core/assets/course.css",
+          "raw": "../../assets/course.css",
+          "tag": "link",
+          "attr": "href"
+        },
+        {
+          "source": "courses/core/quantitative-reasoning/lessons/m02-l02.html",
           "target": "courses/core/assets/course.css",
           "raw": "../../assets/course.css",
           "tag": "link",
@@ -2275,315 +2226,364 @@
           "attr": "href"
         },
         {
-          "source": "courses/core/quantitative-reasoning/lessons/m05-l02.html",
+          "source": "courses/core/quantitative-reasoning/lessons/m10-l03.html",
           "target": "courses/core/assets/course.css",
           "raw": "../../assets/course.css",
           "tag": "link",
           "attr": "href"
         },
         {
-          "source": "courses/core/world-humanities/lessons/m08-l01.html",
+          "source": "courses/core/quantitative-reasoning/lessons/m11-l02.html",
           "target": "courses/core/assets/course.css",
           "raw": "../../assets/course.css",
           "tag": "link",
           "attr": "href"
         },
         {
-          "source": "courses/core/world-humanities/lessons/m09-l01.html",
+          "source": "courses/core/quantitative-reasoning/lessons/m02-l01.html",
           "target": "courses/core/assets/course.css",
           "raw": "../../assets/course.css",
           "tag": "link",
           "attr": "href"
         },
         {
-          "source": "courses/core/world-humanities/lessons/m04-l01.html",
+          "source": "courses/core/quantitative-reasoning/lessons/m12-l01.html",
           "target": "courses/core/assets/course.css",
           "raw": "../../assets/course.css",
           "tag": "link",
           "attr": "href"
         },
         {
-          "source": "courses/core/world-humanities/lessons/m03-l01.html",
+          "source": "courses/core/quantitative-reasoning/lessons/m05-l01.html",
           "target": "courses/core/assets/course.css",
           "raw": "../../assets/course.css",
           "tag": "link",
           "attr": "href"
         },
         {
-          "source": "courses/core/world-humanities/lessons/m09-l03.html",
+          "source": "courses/core/quantitative-reasoning/lessons/m12-l03.html",
           "target": "courses/core/assets/course.css",
           "raw": "../../assets/course.css",
           "tag": "link",
           "attr": "href"
         },
         {
-          "source": "courses/core/world-humanities/lessons/m07-l02.html",
+          "source": "courses/core/quantitative-reasoning/lessons/m01-l02.html",
           "target": "courses/core/assets/course.css",
           "raw": "../../assets/course.css",
           "tag": "link",
           "attr": "href"
         },
         {
-          "source": "courses/core/world-humanities/lessons/m07-l01.html",
+          "source": "courses/core/quantitative-reasoning/lessons/m01-l03.html",
           "target": "courses/core/assets/course.css",
           "raw": "../../assets/course.css",
           "tag": "link",
           "attr": "href"
         },
         {
-          "source": "courses/core/world-humanities/lessons/m03-l03.html",
+          "source": "courses/core/civic-literacy/lessons/m08-l01.html",
           "target": "courses/core/assets/course.css",
           "raw": "../../assets/course.css",
           "tag": "link",
           "attr": "href"
         },
         {
-          "source": "courses/core/world-humanities/lessons/m08-l02.html",
+          "source": "courses/core/civic-literacy/lessons/m04-l03.html",
           "target": "courses/core/assets/course.css",
           "raw": "../../assets/course.css",
           "tag": "link",
           "attr": "href"
         },
         {
-          "source": "courses/core/world-humanities/lessons/m06-l02.html",
+          "source": "courses/core/civic-literacy/lessons/m05-l02.html",
           "target": "courses/core/assets/course.css",
           "raw": "../../assets/course.css",
           "tag": "link",
           "attr": "href"
         },
         {
-          "source": "courses/core/world-humanities/lessons/m08-l03.html",
+          "source": "courses/core/civic-literacy/lessons/m08-l02.html",
           "target": "courses/core/assets/course.css",
           "raw": "../../assets/course.css",
           "tag": "link",
           "attr": "href"
         },
         {
-          "source": "courses/core/world-humanities/lessons/m12-l02.html",
+          "source": "courses/core/civic-literacy/lessons/m12-l02.html",
           "target": "courses/core/assets/course.css",
           "raw": "../../assets/course.css",
           "tag": "link",
           "attr": "href"
         },
         {
-          "source": "courses/core/world-humanities/lessons/m01-l01.html",
+          "source": "courses/core/civic-literacy/lessons/m04-l01.html",
           "target": "courses/core/assets/course.css",
           "raw": "../../assets/course.css",
           "tag": "link",
           "attr": "href"
         },
         {
-          "source": "courses/core/world-humanities/lessons/m02-l01.html",
+          "source": "courses/core/civic-literacy/lessons/m04-l02.html",
           "target": "courses/core/assets/course.css",
           "raw": "../../assets/course.css",
           "tag": "link",
           "attr": "href"
         },
         {
-          "source": "courses/core/world-humanities/lessons/m11-l01.html",
+          "source": "courses/core/civic-literacy/lessons/m06-l02.html",
           "target": "courses/core/assets/course.css",
           "raw": "../../assets/course.css",
           "tag": "link",
           "attr": "href"
         },
         {
-          "source": "courses/core/world-humanities/lessons/m09-l02.html",
+          "source": "courses/core/civic-literacy/lessons/m09-l01.html",
           "target": "courses/core/assets/course.css",
           "raw": "../../assets/course.css",
           "tag": "link",
           "attr": "href"
         },
         {
-          "source": "courses/core/world-humanities/lessons/m02-l03.html",
+          "source": "courses/core/civic-literacy/lessons/m09-l03.html",
           "target": "courses/core/assets/course.css",
           "raw": "../../assets/course.css",
           "tag": "link",
           "attr": "href"
         },
         {
-          "source": "courses/core/world-humanities/lessons/m06-l01.html",
+          "source": "courses/core/civic-literacy/lessons/m03-l01.html",
           "target": "courses/core/assets/course.css",
           "raw": "../../assets/course.css",
           "tag": "link",
           "attr": "href"
         },
         {
-          "source": "courses/core/world-humanities/lessons/m11-l03.html",
+          "source": "courses/core/civic-literacy/lessons/m11-l01.html",
           "target": "courses/core/assets/course.css",
           "raw": "../../assets/course.css",
           "tag": "link",
           "attr": "href"
         },
         {
-          "source": "courses/core/world-humanities/lessons/m04-l02.html",
+          "source": "courses/core/civic-literacy/lessons/m02-l03.html",
           "target": "courses/core/assets/course.css",
           "raw": "../../assets/course.css",
           "tag": "link",
           "attr": "href"
         },
         {
-          "source": "courses/core/world-humanities/lessons/m10-l01.html",
+          "source": "courses/core/civic-literacy/lessons/m09-l02.html",
           "target": "courses/core/assets/course.css",
           "raw": "../../assets/course.css",
           "tag": "link",
           "attr": "href"
         },
         {
-          "source": "courses/core/world-humanities/lessons/m05-l03.html",
+          "source": "courses/core/civic-literacy/lessons/m06-l01.html",
           "target": "courses/core/assets/course.css",
           "raw": "../../assets/course.css",
           "tag": "link",
           "attr": "href"
         },
         {
-          "source": "courses/core/world-humanities/lessons/m02-l02.html",
+          "source": "courses/core/civic-literacy/lessons/m03-l03.html",
           "target": "courses/core/assets/course.css",
           "raw": "../../assets/course.css",
           "tag": "link",
           "attr": "href"
         },
         {
-          "source": "courses/core/world-humanities/lessons/m10-l02.html",
+          "source": "courses/core/civic-literacy/lessons/m10-l01.html",
           "target": "courses/core/assets/course.css",
           "raw": "../../assets/course.css",
           "tag": "link",
           "attr": "href"
         },
         {
-          "source": "courses/core/world-humanities/lessons/m01-l03.html",
+          "source": "courses/core/civic-literacy/lessons/m05-l03.html",
           "target": "courses/core/assets/course.css",
           "raw": "../../assets/course.css",
           "tag": "link",
           "attr": "href"
         },
         {
-          "source": "courses/core/world-humanities/lessons/m01-l02.html",
+          "source": "courses/core/civic-literacy/lessons/m11-l03.html",
           "target": "courses/core/assets/course.css",
           "raw": "../../assets/course.css",
           "tag": "link",
           "attr": "href"
         },
         {
-          "source": "courses/core/world-humanities/lessons/m07-l03.html",
+          "source": "courses/core/civic-literacy/lessons/m01-l01.html",
           "target": "courses/core/assets/course.css",
           "raw": "../../assets/course.css",
           "tag": "link",
           "attr": "href"
         },
         {
-          "source": "courses/core/world-humanities/lessons/m11-l02.html",
+          "source": "courses/core/civic-literacy/lessons/m08-l03.html",
           "target": "courses/core/assets/course.css",
           "raw": "../../assets/course.css",
           "tag": "link",
           "attr": "href"
         },
         {
-          "source": "courses/core/world-humanities/lessons/m12-l01.html",
+          "source": "courses/core/civic-literacy/lessons/m03-l02.html",
           "target": "courses/core/assets/course.css",
           "raw": "../../assets/course.css",
           "tag": "link",
           "attr": "href"
         },
         {
-          "source": "courses/core/world-humanities/lessons/m10-l03.html",
+          "source": "courses/core/civic-literacy/lessons/m07-l03.html",
           "target": "courses/core/assets/course.css",
           "raw": "../../assets/course.css",
           "tag": "link",
           "attr": "href"
         },
         {
-          "source": "courses/core/world-humanities/lessons/m04-l03.html",
+          "source": "courses/core/civic-literacy/lessons/m10-l02.html",
           "target": "courses/core/assets/course.css",
           "raw": "../../assets/course.css",
           "tag": "link",
           "attr": "href"
         },
         {
-          "source": "courses/core/world-humanities/lessons/m12-l03.html",
+          "source": "courses/core/civic-literacy/lessons/m07-l01.html",
           "target": "courses/core/assets/course.css",
           "raw": "../../assets/course.css",
           "tag": "link",
           "attr": "href"
         },
         {
-          "source": "courses/core/world-humanities/lessons/m03-l02.html",
+          "source": "courses/core/civic-literacy/lessons/m07-l02.html",
           "target": "courses/core/assets/course.css",
           "raw": "../../assets/course.css",
           "tag": "link",
           "attr": "href"
         },
         {
-          "source": "courses/core/world-humanities/lessons/m05-l01.html",
+          "source": "courses/core/civic-literacy/lessons/m02-l02.html",
           "target": "courses/core/assets/course.css",
           "raw": "../../assets/course.css",
           "tag": "link",
           "attr": "href"
         },
         {
-          "source": "courses/core/world-humanities/lessons/m06-l03.html",
+          "source": "courses/core/civic-literacy/lessons/m06-l03.html",
           "target": "courses/core/assets/course.css",
           "raw": "../../assets/course.css",
           "tag": "link",
           "attr": "href"
         },
         {
-          "source": "courses/core/world-humanities/lessons/m05-l02.html",
+          "source": "courses/core/civic-literacy/lessons/m10-l03.html",
           "target": "courses/core/assets/course.css",
           "raw": "../../assets/course.css",
           "tag": "link",
           "attr": "href"
         },
         {
-          "source": "courses/core/digital-information-literacy/lessons/m08-l01.html",
+          "source": "courses/core/civic-literacy/lessons/m11-l02.html",
           "target": "courses/core/assets/course.css",
           "raw": "../../assets/course.css",
           "tag": "link",
           "attr": "href"
         },
         {
-          "source": "courses/core/digital-information-literacy/lessons/m09-l01.html",
+          "source": "courses/core/civic-literacy/lessons/m02-l01.html",
           "target": "courses/core/assets/course.css",
           "raw": "../../assets/course.css",
           "tag": "link",
           "attr": "href"
         },
         {
-          "source": "courses/core/digital-information-literacy/lessons/m04-l01.html",
+          "source": "courses/core/civic-literacy/lessons/m12-l01.html",
           "target": "courses/core/assets/course.css",
           "raw": "../../assets/course.css",
           "tag": "link",
           "attr": "href"
         },
         {
-          "source": "courses/core/digital-information-literacy/lessons/m03-l01.html",
+          "source": "courses/core/civic-literacy/lessons/m05-l01.html",
           "target": "courses/core/assets/course.css",
           "raw": "../../assets/course.css",
           "tag": "link",
           "attr": "href"
         },
         {
-          "source": "courses/core/digital-information-literacy/lessons/m09-l03.html",
+          "source": "courses/core/civic-literacy/lessons/m12-l03.html",
           "target": "courses/core/assets/course.css",
           "raw": "../../assets/course.css",
           "tag": "link",
           "attr": "href"
         },
         {
-          "source": "courses/core/digital-information-literacy/lessons/m07-l02.html",
+          "source": "courses/core/civic-literacy/lessons/m01-l02.html",
           "target": "courses/core/assets/course.css",
           "raw": "../../assets/course.css",
           "tag": "link",
           "attr": "href"
         },
         {
-          "source": "courses/core/digital-information-literacy/lessons/m07-l01.html",
+          "source": "courses/core/civic-literacy/lessons/m01-l03.html",
           "target": "courses/core/assets/course.css",
           "raw": "../../assets/course.css",
           "tag": "link",
           "attr": "href"
         },
         {
-          "source": "courses/core/digital-information-literacy/lessons/m03-l03.html",
+          "source": "courses/core/critical-thinking-evidence/lessons/m08-l01.html",
+          "target": "courses/core/assets/course.css",
+          "raw": "../../assets/course.css",
+          "tag": "link",
+          "attr": "href"
+        },
+        {
+          "source": "courses/core/critical-thinking-evidence/lessons/m04-l03.html",
+          "target": "courses/core/assets/course.css",
+          "raw": "../../assets/course.css",
+          "tag": "link",
+          "attr": "href"
+        },
+        {
+          "source": "courses/core/critical-thinking-evidence/lessons/m05-l02.html",
+          "target": "courses/core/assets/course.css",
+          "raw": "../../assets/course.css",
+          "tag": "link",
+          "attr": "href"
+        },
+        {
+          "source": "courses/core/critical-thinking-evidence/lessons/m08-l02.html",
+          "target": "courses/core/assets/course.css",
+          "raw": "../../assets/course.css",
+          "tag": "link",
+          "attr": "href"
+        },
+        {
+          "source": "courses/core/critical-thinking-evidence/lessons/m12-l02.html",
+          "target": "courses/core/assets/course.css",
+          "raw": "../../assets/course.css",
+          "tag": "link",
+          "attr": "href"
+        },
+        {
+          "source": "courses/core/critical-thinking-evidence/lessons/m04-l01.html",
+          "target": "courses/core/assets/course.css",
+          "raw": "../../assets/course.css",
+          "tag": "link",
+          "attr": "href"
+        },
+        {
+          "source": "courses/core/critical-thinking-evidence/lessons/m04-l02.html",
+          "target": "courses/core/assets/course.css",
+          "raw": "../../assets/course.css",
+          "tag": "link",
+          "attr": "href"
+        },
+        {
+          "source": "courses/core/critical-thinking-evidence/lessons/m06-l02.html",
           "target": "courses/core/assets/course.css",
           "raw": "../../assets/course.css",
           "tag": "link",
