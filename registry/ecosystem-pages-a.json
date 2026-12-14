@@ -1,6 +1,6 @@
 {
   "version": 4,
-  "generatedAt": "2026-12-14T14:54:49Z",
+  "generatedAt": "2026-12-14T19:04:17Z",
   "policy": "Automatically synchronized public HTML from approved Verve N Veda repositories; private/admin/backups/STOS/diagnostic/offline/helper/legacy surfaces excluded. New repositories require explicit ecosystem approval.",
   "part": "a",
   "pages": [
@@ -2790,7 +2790,7 @@
     },
     {
       "title": "Diploma Generator",
-      "url": "https://vervenveda.github.io/Khaemenes_Academy.github.io/Parent_resources/Diploma_generator_index.html",
+      "url": "https://vervenveda.com/Khaemenes_Academy.github.io/Parent_resources/Diploma_generator_index.html",
       "repo": "Khaemenes_Academy.github.io",
       "path": "Parent_resources/Diploma_generator_index.html",
       "category": "education",
@@ -2806,7 +2806,7 @@
     },
     {
       "title": "Homeschool Compass",
-      "url": "https://vervenveda.github.io/Khaemenes_Academy.github.io/Parent_resources/Homeschool_compass_index.html",
+      "url": "https://vervenveda.com/Khaemenes_Academy.github.io/Parent_resources/Homeschool_compass_index.html",
       "repo": "Khaemenes_Academy.github.io",
       "path": "Parent_resources/Homeschool_compass_index.html",
       "category": "education",
@@ -2814,7 +2814,7 @@
     },
     {
       "title": "Transcript Generator",
-      "url": "https://vervenveda.github.io/Khaemenes_Academy.github.io/Parent_resources/Transcript_generator_index.html",
+      "url": "https://vervenveda.com/Khaemenes_Academy.github.io/Parent_resources/Transcript_generator_index.html",
       "repo": "Khaemenes_Academy.github.io",
       "path": "Parent_resources/Transcript_generator_index.html",
       "category": "education",

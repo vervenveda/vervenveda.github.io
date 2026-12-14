@@ -1,6 +1,6 @@
 {
   "version": 4,
-  "generatedAt": "2026-12-14T14:54:49Z",
+  "generatedAt": "2026-12-14T19:04:17Z",
   "policy": "Automatically synchronized public HTML from approved Verve N Veda repositories; private/admin/backups/STOS/diagnostic/offline/helper/legacy surfaces excluded. New repositories require explicit ecosystem approval.",
   "part": "b",
   "pages": [
@@ -4062,7 +4062,7 @@
     },
     {
       "title": "Career Assessment",
-      "url": "https://vervenveda.github.io/Khaemenes_Higher_Learning.github.io/Career/apps/career-assessment_index.html",
+      "url": "https://vervenveda.com/Khaemenes_Higher_Learning.github.io/Career/apps/career-assessment_index.html",
       "repo": "Khaemenes_Higher_Learning.github.io",
       "path": "Career/apps/career-assessment_index.html",
       "category": "education",
@@ -4070,7 +4070,7 @@
     },
     {
       "title": "Career Mentor Hub",
-      "url": "https://vervenveda.github.io/Khaemenes_Higher_Learning.github.io/Career/apps/career-mentor-hub_index.html",
+      "url": "https://vervenveda.com/Khaemenes_Higher_Learning.github.io/Career/apps/career-mentor-hub_index.html",
       "repo": "Khaemenes_Higher_Learning.github.io",
       "path": "Career/apps/career-mentor-hub_index.html",
       "category": "education",
@@ -4086,7 +4086,7 @@
     },
     {
       "title": "Directory Agi",
-      "url": "https://vervenveda.github.io/Khaemenes_Higher_Learning.github.io/Career/directory-agi/",
+      "url": "https://vervenveda.com/Khaemenes_Higher_Learning.github.io/Career/directory-agi/",
       "repo": "Khaemenes_Higher_Learning.github.io",
       "path": "Career/directory-agi/index.html",
       "category": "education",
@@ -22094,7 +22094,7 @@
     },
     {
       "title": "Portal",
-      "url": "https://vervenveda.github.io/Khaemenes_Higher_Learning.github.io/GED/portal_index.html",
+      "url": "https://vervenveda.com/Khaemenes_Higher_Learning.github.io/GED/portal_index.html",
       "repo": "Khaemenes_Higher_Learning.github.io",
       "path": "GED/portal_index.html",
       "category": "education",
@@ -22158,7 +22158,7 @@
     },
     {
       "title": "Science",
-      "url": "https://vervenveda.github.io/Khaemenes_Higher_Learning.github.io/Science/",
+      "url": "https://vervenveda.com/Khaemenes_Higher_Learning.github.io/Science/",
       "repo": "Khaemenes_Higher_Learning.github.io",
       "path": "Science/index.html",
       "category": "education",
@@ -22166,7 +22166,7 @@
     },
     {
       "title": "Start",
-      "url": "https://vervenveda.github.io/Khaemenes_Higher_Learning.github.io/start/",
+      "url": "https://vervenveda.com/Khaemenes_Higher_Learning.github.io/start/",
       "repo": "Khaemenes_Higher_Learning.github.io",
       "path": "start/index.html",
       "category": "education",
