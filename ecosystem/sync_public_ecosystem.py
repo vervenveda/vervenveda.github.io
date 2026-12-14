@@ -207,6 +207,28 @@ def page_url(repo_name: str, path: str) -> str:
     return urllib.parse.urljoin(base, quoted)
 
 
+def catalog_url(repo_name: str, path: str, registered: dict | None) -> str:
+    """Keep the shared origin only for reviewed public paths with an exact registry match."""
+    generated = page_url(repo_name, path)
+    if not registered or registered.get("id") not in {
+        "academy-diploma",
+        "academy-homeschool",
+        "academy-transcript",
+        "higher-career-assess",
+        "higher-career-mentor",
+        "higher-directory-agi",
+        "higher-ged",
+        "higher-science",
+        "higher-scholar-entry",
+    }:
+        return generated
+    canonical = generated.replace("https://vervenveda.github.io/", "https://vervenveda.com/", 1)
+    if (registered.get("url") == canonical and registered.get("directoryVisible") is True
+            and registered.get("status") == "active" and registered.get("access") == "free-public"):
+        return canonical
+    return generated
+
+
 def repo_identity(master_entries: list[dict]) -> dict[str, dict]:
     grouped: dict[str, list[dict]] = defaultdict(list)
     for entry in master_entries:
@@ -340,7 +362,7 @@ def main() -> int:
                 continue
             pages.append({
                 "title": title_for(path, source),
-                "url": page_url(repo_name, path),
+                "url": catalog_url(repo_name, path, registered),
                 "repo": repo_name,
                 "path": path,
                 "category": str(registered.get("category") or category) if registered else category,
