@@ -92,6 +92,7 @@
         header:document.querySelectorAll("body > .site-header").length,
         rail:document.querySelectorAll("#vnv-language-rail").length,
         translator:document.querySelectorAll("#vnv-language-switch").length,
+        classTools:document.querySelectorAll("#vnvClassToolsToolbar").length,
         toolbar:document.querySelectorAll("#vnvEcosystemUtilityDock").length
       };
       return {version:"1.0.0",ticker:state.ticker,language:state.language,
@@ -6698,7 +6699,16 @@ body > .site-header :is(.brand-mark,.menu-button){width:33px!important;height:33
    return A+"student/";
   }catch{return A+"family/"}
  }
- const refresh=()=>{entry.href=destination();return entry.href};
+ // The quick-link ticker copies the student URL at mount. Follow the same
+ // learner changes without rebuilding either ticker or resetting pause state.
+ const refresh=()=>{
+   const target=destination();
+   entry.href=target;
+   document.querySelectorAll("#vnvTickerAutoPopulate a[data-student-door]").forEach(link=>{
+     link.href=target;
+   });
+   return target;
+ };
  entry.addEventListener("click",e=>{if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;const target=refresh();e.preventDefault();location.assign(target)},true);
  entry.addEventListener("pointerenter",refresh);
  entry.addEventListener("focus",refresh);
@@ -6832,7 +6842,16 @@ body > .site-header :is(.brand-mark,.menu-button){width:33px!important;height:33
 
 <script src="/assets/vnv-ticker-autopopulate.js"></script>
 <script>
-  window.VNVGatewayBootstrap?.mountTicker();
+  (()=>{
+    const ticker=window.VNVGatewayBootstrap?.mountTicker();
+    const entry=document.getElementById("vnvEnrolledStudentEntry");
+    if(!ticker || !entry) return;
+    // Match the original label too, since two entrances may share an adult URL.
+    const label=entry.getAttribute("aria-label");
+    for(const link of ticker.querySelectorAll("a")){
+      if(link.href===entry.href && link.textContent===label) link.dataset.studentDoor="true";
+    }
+  })();
 </script>
 
 
@@ -6862,7 +6881,7 @@ window.KhaemenesClassToolsConfigV1 = Object.freeze({
   }
 });
 </script>
-<script src="/assets/vnv-class-tools-toolbar.js?v=1.6.3"></script>
+<script src="/assets/vnv-class-tools-toolbar.js?v=1.6.4"></script>
 <script src="https://vervenveda.com/assets/vnv-ecosystem-toolbar.js"></script>
 
 <!-- Read-only forensic diagnostics; no script loaded on ordinary visits. -->

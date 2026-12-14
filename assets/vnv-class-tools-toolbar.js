@@ -1,4 +1,4 @@
-/* Verve N Veda · Universal Class Tools Toolbar v1.6.3
+/* Verve N Veda · Universal Class Tools Toolbar v1.6.4
    Canonical lower-left learning-tools companion to vnv-ecosystem-toolbar.js.
    Idempotent. Directory-backed. Navigation only; no grading/mastery mutations. */
 (()=>{
@@ -335,7 +335,11 @@ async function mount(){
  document.body.append(root);
  const toggle=root.querySelector("#vnvClassToolsToggle"),panel=root.querySelector("#vnvClassToolsPanel");
  await renderLessonMaterials(root,c,mats);
- const hidePops=()=>root.querySelectorAll(".vct-pop").forEach(p=>p.hidden=true);
+ let panelRevision=0;
+ const hidePops=()=>{
+  panelRevision++;
+  root.querySelectorAll(".vct-pop").forEach(p=>p.hidden=true);
+ };
  const setOpen=open=>{panel.hidden=!open;toggle.setAttribute("aria-expanded",open?"true":"false");if(!open)hidePops()};
  toggle.addEventListener("click",()=>setOpen(panel.hidden),{signal:controller.signal});
  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!panel.hidden){setOpen(false);toggle.focus()}},{signal:controller.signal});
@@ -378,7 +382,9 @@ async function mount(){
  root.querySelectorAll("[data-vct-list]").forEach(btn=>btn.addEventListener("click",async()=>{
   const t=tools[Number(btn.dataset.vctList)],p=root.querySelector("[data-vct-directory-panel]"),box=p.querySelector(".vct-links");
   hidePops();box.replaceChildren();
+  const revision=panelRevision, signal=controller.signal;
   const entries=filtered(await directory(),t.filter||{});
+  if(revision!==panelRevision || panel.hidden || signal.aborted) return;
   entries.forEach(e=>{const a=document.createElement("a");a.href=e.url;a.textContent=e.title;box.append(a)});
   if(!entries.length){const note=document.createElement("p");note.textContent="No approved directory tools match this view.";box.append(note)}
   p.hidden=false;
@@ -391,7 +397,7 @@ async function mount(){
  return true;
 }
 function unmount(){if(controller)controller.abort();document.getElementById(ROOT_ID)?.remove();document.documentElement.dataset.vnvClassTools="unmounted";}
-const api=Object.freeze({version:"1.6.3",mount,unmount,isMounted,directory,mathematicsArchive,matchingLessonGames,matchingLessonResources});
+const api=Object.freeze({version:"1.6.4",mount,unmount,isMounted,directory,mathematicsArchive,matchingLessonGames,matchingLessonResources});
 window[API_KEY]=api;window[LEGACY_API_KEY]=api;
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",()=>void mount(),{once:true});
 else void mount();
