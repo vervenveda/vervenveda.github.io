@@ -4586,19 +4586,6 @@ body > .site-header :is(.brand-mark,.menu-button){width:33px!important;height:33
             <label class="visually-hidden" for="ecosystemPageCategory">Filter by ecosystem category</label>
             <select id="ecosystemPageCategory">
               <option value="">All categories</option>
-              <option value="news">News</option>
-              <option value="weather">Weather</option>
-              <option value="creative">Creative</option>
-              <option value="editorial">Editorial</option>
-              <option value="professional">Professional</option>
-              <option value="education">Education</option>
-              <option value="games">Games</option>
-              <option value="civic">Civic</option>
-              <option value="environmental">Earth</option>
-              <option value="health">Health</option>
-              <option value="communication">Communication</option>
-              <option value="finance">Finance</option>
-              <option value="research">Research</option>
             </select>
             <label class="visually-hidden" for="ecosystemPageRepo">Filter by repository</label>
             <select id="ecosystemPageRepo"><option value="">All repositories</option></select>
@@ -4611,7 +4598,7 @@ body > .site-header :is(.brand-mark,.menu-button){width:33px!important;height:33
           <section class="ecosystem-directory-panel" id="ecosystemDirectoryPanel" role="region" aria-labelledby="ecosystemPanelHeading" hidden>
             <div class="ecosystem-panel-head">
               <div>
-                <h3 class="ecosystem-panel-heading" id="ecosystemPanelHeading"></h3>
+                <h3 class="ecosystem-panel-heading" id="ecosystemPanelHeading" tabindex="-1"></h3>
                 <p class="ecosystem-panel-note" id="ecosystemPanelNote"></p>
               </div>
               <button class="ecosystem-panel-close" id="ecosystemPanelClose" type="button" aria-label="Close directory category">×</button>
@@ -5360,6 +5347,11 @@ body > .site-header :is(.brand-mark,.menu-button){width:33px!important;height:33
         "news","weather","creative","editorial","professional","education","games",
         "civic","environmental","health","communication","finance","research","diplomacy"
       ]);
+      // Keep the complete index in the same order as the public doorways.
+      const categoryFilter = $("ecosystemPageCategory");
+      for(const id of ECOSYSTEM_CATEGORY_ORDER){
+        categoryFilter?.add(new Option(ECOSYSTEM_CATEGORY_LABELS[id],id));
+      }
       const NAV_GROUP_BY_CATEGORY = Object.freeze({
         education:"Education",
         research:"Knowledge",news:"Knowledge",weather:"Knowledge",diplomacy:"Knowledge",
@@ -5761,27 +5753,23 @@ body > .site-header :is(.brand-mark,.menu-button){width:33px!important;height:33
         research:"https://vervenveda.github.io/Arshif.github.io/"
       });
 
-      function ecosystemCategoryHub(category){
-        const items=category?.groups?.flatMap(group=>group.items||[]) || [];
-        return ECOSYSTEM_CATEGORY_HUBS[category?.id] ||
-               items.find(item=>item.type==="gateway"||item.type==="network")?.url ||
-               items[0]?.url ||
-               "#directory";
-      }
+      // Only explicit hubs navigate away. A group of peer destinations opens locally.
+      let panelOpener = null;
 
       function renderEcosystemDirectory(){
         const grid = $("ecosystemCategoryGrid");
         if(!grid) return;
 
         grid.innerHTML = ECOSYSTEM_DIRECTORY.map(category => {
-          const hubUrl = ecosystemCategoryHub(category);
+          const hubUrl = ECOSYSTEM_CATEGORY_HUBS[category.id];
           return `
             <div class="ecosystem-category-doorway"
                  data-category-shell="${escapeAttribute(category.id)}"
                  data-expanded="false">
               <a class="ecosystem-category-link"
-                 href="${escapeAttribute(hubUrl)}"
-                 aria-label="Open ${escapeAttribute(category.label)} hub">
+                 href="${hubUrl ? escapeAttribute(hubUrl) : "#ecosystemDirectoryPanel"}"
+                 ${hubUrl ? "" : 'data-open-panel aria-controls="ecosystemDirectoryPanel"'}
+                 aria-label="Open ${escapeAttribute(category.label)} ${hubUrl ? "hub" : "resources"}">
                 <span>${escapeHtml(category.label)}</span>
               </a>
               <button class="ecosystem-category-toggle"
@@ -5805,29 +5793,32 @@ body > .site-header :is(.brand-mark,.menu-button){width:33px!important;height:33
 
         registerDirectoryDisplay("categories",grid,".ecosystem-category-link > span",[...ECOSYSTEM_DIRECTORY.map(category=>category.label),"Khaemenes Academy","Arshif Archives","PLERA Search"]);
         grid.addEventListener("click",event => {
-          const toggle = event.target.closest(".ecosystem-category-toggle");
-          if(!toggle || !grid.contains(toggle)) return;
-          setEcosystemCategory(toggle.dataset.category,{focusPanel:false});
+          const trigger = event.target.closest(".ecosystem-category-toggle, [data-open-panel]");
+          if(!trigger || !grid.contains(trigger)) return;
+          const id = trigger.closest("[data-category-shell]").dataset.categoryShell;
+          const openPanel = trigger.hasAttribute("data-open-panel");
+          if(openPanel){
+            event.preventDefault();
+            if(activeEcosystemCategory === id){
+              panelOpener = trigger;
+              $("ecosystemPanelHeading")?.focus();
+              return;
+            }
+          }
+          panelOpener = trigger;
+          setEcosystemCategory(id,{focusPanel:openPanel});
         });
 
-        $("ecosystemPanelClose")?.addEventListener("click",() => {
+        function closePanel(){
           if(!activeEcosystemCategory) return;
-          const prior = document.querySelector(`.ecosystem-category-toggle[data-category="${activeEcosystemCategory}"]`);
-          activeEcosystemCategory = null;
-          $("ecosystemDirectoryPanel").hidden = true;
-          document.querySelectorAll(".ecosystem-category-toggle").forEach(button => button.setAttribute("aria-expanded","false"));
-          document.querySelectorAll(".ecosystem-category-doorway").forEach(shell => shell.dataset.expanded="false");
-          prior?.focus();
-        });
-
+          setEcosystemCategory(activeEcosystemCategory);
+          panelOpener?.focus();
+          panelOpener = null;
+        }
+        $("ecosystemPanelClose")?.addEventListener("click",closePanel);
         document.addEventListener("keydown",event => {
-          if(event.key !== "Escape" || !activeEcosystemCategory || $("menuOverlay")?.classList.contains("open") || $("adminGate")?.classList.contains("open")) return;
-          const prior = document.querySelector(`.ecosystem-category-toggle[data-category="${activeEcosystemCategory}"]`);
-          activeEcosystemCategory = null;
-          $("ecosystemDirectoryPanel").hidden = true;
-          document.querySelectorAll(".ecosystem-category-toggle").forEach(button => button.setAttribute("aria-expanded","false"));
-          document.querySelectorAll(".ecosystem-category-doorway").forEach(shell => shell.dataset.expanded="false");
-          prior?.focus();
+          if(event.key !== "Escape" || $("menuOverlay")?.classList.contains("open") || $("adminGate")?.classList.contains("open")) return;
+          closePanel();
         });
       }
 
