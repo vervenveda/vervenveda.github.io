@@ -4591,6 +4591,10 @@ body > .site-header :is(.brand-mark,.menu-button){width:33px!important;height:33
             <label class="visually-hidden" for="ecosystemPageRepo">Filter by repository</label>
             <select id="ecosystemPageRepo"><option value="">All repositories</option></select>
           </div>
+          <div id="catalogRecovery" hidden>
+            <p class="complete-index-status" id="catalogNotice" role="status"></p>
+            <button class="button" type="button" id="catalogRetry" data-i18n-public data-i18n-domain="navigation">Retry live index</button>
+          </div>
           <p class="complete-index-status" id="ecosystemPageStatus" tabindex="-1" role="status" aria-live="polite">Loading complete public page index…</p>
           <div id="indexJump" hidden>
             <label for="indexPage" data-i18n-public data-i18n-domain="navigation">Go to page</label>
@@ -5545,6 +5549,7 @@ body > .site-header :is(.brand-mark,.menu-button){width:33px!important;height:33
         nodes.forEach((node,i)=>api.registerRegistryDisplay(kind,node,String(values[i]).replace(/\s+/g," ").trim()));
         api.finishRegistryDisplay();
       }
+      let directoryOnly = false;
       let indexPageNumber = 1;
       function renderCompletePageIndex(requestedPage = 1){
         const results = $("ecosystemPageResults");
@@ -5560,7 +5565,7 @@ body > .site-header :is(.brand-mark,.menu-button){width:33px!important;height:33
         const activeFilter = Boolean(query || category || repo);
         let visible = filtered;
 
-        if(!activeFilter){
+        if(!activeFilter && !directoryOnly){
           visible = ECOSYSTEM_PAGE_CATALOG.filter(page => page.path === "index.html");
         }
 
@@ -5582,7 +5587,7 @@ body > .site-header :is(.brand-mark,.menu-button){width:33px!important;height:33
         select.value = String(indexPageNumber);
         if(count > 1){
           status.textContent = `Page ${indexPageNumber} of ${count} · showing ${(start+1).toLocaleString()}–${(start+shown.length).toLocaleString()} of ${visible.length.toLocaleString()} matches.`;
-        }else if(activeFilter){
+        }else if(activeFilter || directoryOnly){
           status.textContent = `Indexed ${ECOSYSTEM_PAGE_CATALOG.length.toLocaleString()} public pages · showing ${shown.length.toLocaleString()} of ${visible.length.toLocaleString()} matches.`;
         }else{
           status.textContent = `Indexed ${ECOSYSTEM_PAGE_CATALOG.length.toLocaleString()} public pages across the connected ecosystem · showing repository gateways until you search or filter.`;
@@ -5629,11 +5634,11 @@ body > .site-header :is(.brand-mark,.menu-button){width:33px!important;height:33
         for(const category of ECOSYSTEM_DIRECTORY){
           for(const group of category.groups){
             for(const item of group.items){
-              if(!isMentorGateway(item) || !item.repository || !item.path) continue;
+              if(!isMentorGateway(item) || !validatedPublicDirectoryUrl(item.url)) continue;
               const key = directoryUrlKey(item.url);
               if(seen.has(key)) continue;
               seen.add(key);
-              pages.push({title:item.title,url:item.url,repo:item.repository,path:item.path,
+              pages.push({title:item.title,url:item.url,repo:item.repository || new URL(item.url).pathname.split("/")[1],path:item.path || "index.html",
                 category:category.id,source:"AI Mentors"});
             }
           }
@@ -5641,51 +5646,105 @@ body > .site-header :is(.brand-mark,.menu-button){width:33px!important;height:33
         return pages;
       }
 
-      async function loadEcosystemPageCatalog(){
-        const status = $("ecosystemPageStatus");
-        // One canonical public inventory: the master registry determines the
-        // authoritative catalog shards. No historical/dated catalog fallback.
-        async function fetchCatalogParts(urls){
-          if(!urls.length) throw new Error("canonical catalog parts unavailable");
-          const shards=await Promise.all(urls.map(async url=>{
-            const data=await fetchPublicRegistryJson(url, 15000);
-            if(!Array.isArray(data?.pages)) throw new Error(`${url} pages missing`);
-            return data;
-          }));
-          const generation=String(shards[0]?.generatedAt||"");
-          if(!generation||shards.some(part=>String(part.generatedAt||"")!==generation)){
-            throw new Error("catalog shards disagree on generation");
-          }
-          return shards.flatMap(part=>part.pages);
+      // One atomic snapshot of public catalog data. Never cache search or learner state.
+      const catalogCacheName="vnv-public-index-v1";
+      const catalogKey="/registry/vnv-public-index.snapshot";
+      function validateCatalog({parts,count,shards}){
+        if(!Array.isArray(parts) || !parts.length || !parts.every(path=>validatedCatalogPartPath(path)===path) ||
+           new Set(parts).size!==parts.length || !Array.isArray(shards) || shards.length!==parts.length ||
+           !Number.isSafeInteger(count) || count<1) throw new Error("invalid catalog manifest");
+        const generation=shards[0]?.generatedAt;
+        if(!Number.isFinite(Date.parse(generation)) || shards.some(part=>part?.generatedAt!==generation || !Array.isArray(part.pages))){
+          throw new Error("catalog shards disagree on generation");
         }
+        const pages=shards.flatMap(part=>part.pages);
+        if(pages.length!==count) throw new Error("canonical catalog count mismatch");
+        const known=new Set();
+        for(const page of pages){
+          if(!["title","url","repo","path","source","category"].every(key=>typeof page?.[key]==="string") ||
+             !page.title.trim() || !validatedPublicDirectoryUrl(page.url)){
+            throw new Error("canonical catalog contains invalid public destination");
+          }
+          const key=page.url.replace(/\/+$/,"").toLowerCase();
+          if(known.has(key)) throw new Error("canonical catalog contains duplicate destination");
+          known.add(key);
+        }
+        return pages;
+      }
 
+      async function saveCatalog(snapshot){
         try{
-          const pages=await fetchCatalogParts(ECOSYSTEM_PAGE_CATALOG_PARTS);
-          if(!pages.length) throw new Error("canonical catalog is empty");
-          if(ECOSYSTEM_PAGE_CATALOG_EXPECTED_COUNT!==null &&
-             pages.length!==ECOSYSTEM_PAGE_CATALOG_EXPECTED_COUNT){
-            throw new Error("canonical catalog count mismatch");
-          }
-          const known=new Set();
-          for(const page of pages){
-            if(!page?.title||!page?.url||!validatedPublicDirectoryUrl(page.url)){
-              throw new Error("canonical catalog contains invalid public destination");
-            }
-            const key=String(page.url).replace(/\/+$/,"").toLowerCase();
-            if(known.has(key)) throw new Error("canonical catalog contains duplicate destination");
-            known.add(key);
-          }
-          ECOSYSTEM_PAGE_CATALOG=includeMentorGateways(pages.map(classifiedCatalogPage).filter(Boolean));
-          ECOSYSTEM_PAGE_CATALOG_READY = true;
-          populateCompleteIndexRepositories();
-          renderCompletePageIndex();
-          if($("menuOverlay")?.classList.contains("open")) buildMenu($("menuSearch")?.value || "");
+          const cache=await caches.open(catalogCacheName);
+          const {parts,count,shards}=snapshot;
+          const publicParts=shards.map(({generatedAt,pages})=>({
+            generatedAt,pages:pages.map(({title,url,repo,path,category,source})=>({title,url,repo,path,category,source}))
+          }));
+          await cache.put(catalogKey,Response.json({parts,count,shards:publicParts}));
+        }catch{ /* Storage is optional. A live index remains usable. */ }
+      }
+
+      function searchableDoorways(){
+        return ECOSYSTEM_DIRECTORY.flatMap(category=>category.groups.flatMap(group=>
+          group.items.filter(item=>validatedPublicDirectoryUrl(item.url)).map(item=>{
+            const url=new URL(item.url);
+            return {title:item.title,url:item.url,category:category.id,source:group.title,
+              repo:item.repository || url.pathname.split("/")[1] || url.hostname,path:item.path || url.pathname};
+          })
+        ));
+      }
+
+      async function resolveCatalog(parts,count){
+        try{
+          if(!parts.length) throw new Error("canonical catalog parts unavailable");
+          const shards=await Promise.all(parts.map(url=>fetchPublicRegistryJson(url, 15000)));
+          const snapshot={parts,count,shards};
+          const pages=validateCatalog(snapshot);
+          void saveCatalog(snapshot);
+          return {pages,notice:""};
         }catch(error){
-          ECOSYSTEM_PAGE_CATALOG_READY = false;
-          if(status) status.textContent = "The complete page index is temporarily unavailable. Featured ecosystem doorways remain available above.";
           console.warn("Verve N Veda complete ecosystem index:",error);
+          try{
+            const cache=await caches.open(catalogCacheName);
+            const snapshot=await (await cache.match(catalogKey)).json();
+            const pages=validateCatalog(snapshot);
+            const date=new Date(snapshot.shards[0].generatedAt).toLocaleDateString();
+            return {pages,notice:`Using the saved public index from ${date}. Links may require a connection.`};
+          }catch{
+            return {pages:searchableDoorways(),limited:true,
+              notice:"The full index is unavailable. Search is limited to directory destinations."};
+          }
         }
       }
+
+      async function loadEcosystemPageCatalog(){
+        const retry=$("catalogRetry");
+        if(retry.disabled) return;
+        retry.disabled=true;
+        try{
+          const result=await resolveCatalog(ECOSYSTEM_PAGE_CATALOG_PARTS,ECOSYSTEM_PAGE_CATALOG_EXPECTED_COUNT);
+          directoryOnly=!!result.limited;
+          ECOSYSTEM_PAGE_CATALOG=directoryOnly ? result.pages :
+            includeMentorGateways(result.pages.map(classifiedCatalogPage).filter(Boolean));
+          ECOSYSTEM_PAGE_CATALOG_READY=true;
+          const repo=$("ecosystemPageRepo").value;
+          populateCompleteIndexRepositories();
+          if(ECOSYSTEM_PAGE_CATALOG.some(page=>page.repo===repo)) $("ecosystemPageRepo").value=repo;
+          $("catalogNotice").textContent=result.notice;
+          if(result.notice && !ECOSYSTEM_PAGE_CATALOG_PARTS.length) retry.textContent="Reload page to retry";
+          $("catalogRecovery").hidden=!result.notice;
+          renderCompletePageIndex();
+          if($("menuOverlay")?.classList.contains("open")) buildMenu($("menuSearch")?.value || "");
+        }finally{
+          retry.disabled=false;
+        }
+      }
+
+      $("catalogRetry").addEventListener("click",async()=>{
+        // A missing master requires rebuilding all navigation from the same source.
+        if(!ECOSYSTEM_PAGE_CATALOG_PARTS.length){location.reload();return;}
+        await loadEcosystemPageCatalog();
+        $("ecosystemPageStatus").focus();
+      });
 
       $("ecosystemPageSearch")?.addEventListener("input",()=>renderCompletePageIndex());
       $("ecosystemPageCategory")?.addEventListener("change",()=>renderCompletePageIndex());
