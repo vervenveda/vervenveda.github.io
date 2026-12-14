@@ -4590,8 +4590,16 @@ body > .site-header :is(.brand-mark,.menu-button){width:33px!important;height:33
             <label class="visually-hidden" for="ecosystemPageRepo">Filter by repository</label>
             <select id="ecosystemPageRepo"><option value="">All repositories</option></select>
           </div>
-          <p class="complete-index-status" id="ecosystemPageStatus" role="status" aria-live="polite">Loading complete public page index…</p>
+          <p class="complete-index-status" id="ecosystemPageStatus" tabindex="-1" role="status" aria-live="polite">Loading complete public page index…</p>
+          <div id="indexJump" hidden>
+            <label for="indexPage" data-i18n-public data-i18n-domain="navigation">Go to page</label>
+            <select id="indexPage" aria-controls="ecosystemPageResults"></select>
+          </div>
           <div class="complete-index-grid" id="ecosystemPageResults"></div>
+          <nav id="indexPager" aria-label="Directory results" hidden>
+            <button type="button" class="button" id="indexPrevious" aria-controls="ecosystemPageResults" data-i18n-public data-i18n-domain="navigation">Previous</button>
+            <button type="button" class="button" id="indexNext" aria-controls="ecosystemPageResults" data-i18n-public data-i18n-domain="navigation">Next</button>
+          </nav>
         </section>
 
         <div class="ecosystem-dropdown-stage" id="ecosystemDropdownStage">
@@ -5536,7 +5544,8 @@ body > .site-header :is(.brand-mark,.menu-button){width:33px!important;height:33
         nodes.forEach((node,i)=>api.registerRegistryDisplay(kind,node,String(values[i]).replace(/\s+/g," ").trim()));
         api.finishRegistryDisplay();
       }
-      function renderCompletePageIndex(){
+      let indexPageNumber = 1;
+      function renderCompletePageIndex(requestedPage = 1){
         const results = $("ecosystemPageResults");
         const status = $("ecosystemPageStatus");
         if(!results || !status) return;
@@ -5558,9 +5567,22 @@ body > .site-header :is(.brand-mark,.menu-button){width:33px!important;height:33
           .slice()
           .sort((a,b) => (a.source || "").localeCompare(b.source || "") || (a.path || "").localeCompare(b.path || ""));
 
-        const shown = visible.slice(0,ECOSYSTEM_PAGE_LIMIT);
-        if(activeFilter){
-          status.textContent = `Indexed ${ECOSYSTEM_PAGE_CATALOG.length.toLocaleString()} public pages · showing ${shown.length.toLocaleString()} of ${visible.length.toLocaleString()} matches${visible.length > shown.length ? " · refine the search to narrow results" : ""}.`;
+        const count = Math.max(1,Math.ceil(visible.length / ECOSYSTEM_PAGE_LIMIT));
+        indexPageNumber = Math.min(count,Math.max(1,requestedPage));
+        const start = (indexPageNumber - 1) * ECOSYSTEM_PAGE_LIMIT;
+        const shown = visible.slice(start,start + ECOSYSTEM_PAGE_LIMIT);
+        $("indexJump").hidden = $("indexPager").hidden = count === 1;
+        $("indexPrevious").disabled = indexPageNumber === 1;
+        $("indexNext").disabled = indexPageNumber === count;
+        const select = $("indexPage");
+        if(count > 1 && select.options.length !== count){
+          select.replaceChildren(...Array.from({length:count},(_,i)=>new Option(String(i+1),String(i+1))));
+        }
+        select.value = String(indexPageNumber);
+        if(count > 1){
+          status.textContent = `Page ${indexPageNumber} of ${count} · showing ${(start+1).toLocaleString()}–${(start+shown.length).toLocaleString()} of ${visible.length.toLocaleString()} matches.`;
+        }else if(activeFilter){
+          status.textContent = `Indexed ${ECOSYSTEM_PAGE_CATALOG.length.toLocaleString()} public pages · showing ${shown.length.toLocaleString()} of ${visible.length.toLocaleString()} matches.`;
         }else{
           status.textContent = `Indexed ${ECOSYSTEM_PAGE_CATALOG.length.toLocaleString()} public pages across the connected ecosystem · showing repository gateways until you search or filter.`;
         }
@@ -5664,9 +5686,19 @@ body > .site-header :is(.brand-mark,.menu-button){width:33px!important;height:33
         }
       }
 
-      $("ecosystemPageSearch")?.addEventListener("input",renderCompletePageIndex);
-      $("ecosystemPageCategory")?.addEventListener("change",renderCompletePageIndex);
-      $("ecosystemPageRepo")?.addEventListener("change",renderCompletePageIndex);
+      $("ecosystemPageSearch")?.addEventListener("input",()=>renderCompletePageIndex());
+      $("ecosystemPageCategory")?.addEventListener("change",()=>renderCompletePageIndex());
+      $("ecosystemPageRepo")?.addEventListener("change",()=>renderCompletePageIndex());
+
+      function goToIndexPage(page){
+        renderCompletePageIndex(page);
+        const status = $("ecosystemPageStatus");
+        status.focus({preventScroll:true});
+        status.scrollIntoView({block:"center"});
+      }
+      $("indexPrevious").addEventListener("click",()=>goToIndexPage(indexPageNumber-1));
+      $("indexNext").addEventListener("click",()=>goToIndexPage(indexPageNumber+1));
+      $("indexPage").addEventListener("change",event=>goToIndexPage(Number(event.target.value)));
 
       function ecosystemCategoryById(id){
         return ECOSYSTEM_DIRECTORY.find(category => category.id === id) || null;
