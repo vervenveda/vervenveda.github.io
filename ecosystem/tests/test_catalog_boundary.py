@@ -27,5 +27,27 @@ class CatalogBoundaryTests(unittest.TestCase):
             self.assertFalse(public_html_path(path))
 
 
+class SharedOriginTests(unittest.TestCase):
+    def test_reviewed_pages_retain_registry_origin_on_sync(self):
+        import json
+        from sync_public_ecosystem import catalog_url, page_url
+        master = json.loads((Path(__file__).resolve().parents[1] / "master-ecosystem-directory.json").read_text())
+        changed = set()
+        for item in master["entries"]:
+            repo, path = item["repository"].split("/")[-1], item["path"]
+            original = page_url(repo, path)
+            result = catalog_url(repo, path, item)
+            if original != result:
+                changed.add(item["id"])
+                self.assertEqual(result, item["url"])
+                self.assertEqual(catalog_url(repo, path, dict(item, status="internal")), original)
+                self.assertEqual(catalog_url(repo, path, dict(item, url="https://example.org/")), original)
+        self.assertEqual(changed, {
+            "academy-diploma", "academy-homeschool", "academy-transcript",
+            "higher-career-assess", "higher-career-mentor", "higher-directory-agi",
+            "higher-ged", "higher-science", "higher-scholar-entry",
+        })
+
+
 if __name__ == "__main__":
     unittest.main()
