@@ -4568,8 +4568,8 @@ body > .site-header :is(.brand-mark,.menu-button){width:33px!important;height:33
                 <div class="feature-actions">
                   <a class="feature-open-button" id="featureOpenButton" href="https://vervenveda.com/" target="_blank" rel="noopener noreferrer" data-i18n-public data-i18n-domain="navigation">Open full page ↗</a>
                   <button class="feature-pause-button" id="featurePreviewButton" type="button" data-i18n-public data-i18n-domain="navigation">Preview</button>
-                  <button class="feature-pause-button" id="featurePauseButton" type="button" aria-pressed="false">Pause</button>
-                  <span class="feature-counter" id="featureCounter"></span>
+                  <button class="feature-pause-button" id="featurePauseButton" type="button" data-i18n-ignore>Pause</button>
+                  <span class="feature-counter" id="featureCounter" data-i18n-ignore></span>
                 </div>
               </div>
             </article>
@@ -6388,7 +6388,17 @@ body > .site-header :is(.brand-mark,.menu-button){width:33px!important;height:33
       let featuredIndex = -1;
       let featureTimer = 0;
       let featurePaused = false;
-      let featureHoverPaused = false;
+      let featureTransition = 0;
+      const featureMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      const featureLabels = {
+        en:["Pause","Play","Next"], es:["Pausar","Reproducir","Siguiente"],
+        fr:["Pause","Lire","Suivant"], ar:["إيقاف مؤقت","تشغيل","التالي"],
+        zh:["暂停","播放","下一个"], de:["Pause","Start","Weiter"],
+        ru:["Пауза","Пуск","Далее"], pt:["Pausar","Reproduzir","Próximo"],
+        hi:["रोकें","चलाएँ","अगला"], ja:["一時停止","再生","次へ"],
+        ko:["일시 정지","재생","다음"], it:["Pausa","Riproduci","Avanti"],
+        bn:["বিরতি","চালান","পরবর্তী"]
+      };
       let currentFeature = null;
       let viewerCurrentItem = null;
       let viewerLastFocus = null;
@@ -6415,7 +6425,7 @@ body > .site-header :is(.brand-mark,.menu-button){width:33px!important;height:33
         if(!item||!FEATURE_POOL.includes(item)||currentFeature!==item)return;
         const api=window.VNVLanguage;
         if(!api?.registerRegistryDisplay){
-          if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",()=>registerFeatureTranslation(item,media),{once:true});
+          if(document.readyState!=="complete")document.addEventListener("DOMContentLoaded",()=>registerFeatureTranslation(item,media),{once:true});
           return;
         }
         const entries=[
@@ -6434,6 +6444,7 @@ body > .site-header :is(.brand-mark,.menu-button){width:33px!important;height:33
         if(!item) return;
         const slide=$("featureSlide");
         const apply=()=>{
+          featuredIndex=FEATURE_POOL.indexOf(item);
           currentFeature=item;
           $("featureOpenButton").href=item.url;
           const media=FEATURE_MEDIA[item.url] || null;
@@ -6456,7 +6467,7 @@ body > .site-header :is(.brand-mark,.menu-button){width:33px!important;height:33
             <span>Verve N Veda</span><span aria-hidden="true">›</span>
             <span data-feature-category>${escapeHtml(item.category)}</span><span aria-hidden="true">›</span>
             <span data-feature-subgroup>${escapeHtml(item.subgroup)}</span>`;
-          $("featureCounter").textContent=`${featuredIndex+1} of ${FEATURE_POOL.length} possible features`;
+          syncFeaturePauseButton();
           registerFeatureTranslation(item,media);
         };
 
@@ -6466,7 +6477,8 @@ body > .site-header :is(.brand-mark,.menu-button){width:33px!important;height:33
         }
         slide.classList.remove("is-entering");
         slide.classList.add("is-leaving");
-        window.setTimeout(()=>{
+        featureTransition=window.setTimeout(()=>{
+          featureTransition=0;
           apply();
           slide.classList.remove("is-leaving");
           slide.classList.add("is-entering");
@@ -6474,24 +6486,55 @@ body > .site-header :is(.brand-mark,.menu-button){width:33px!important;height:33
         },240);
       }
 
-      function advanceFeature(){ renderFeature(chooseRandomFeature()); }
-
-      function stopFeatureTimer(){
-        if(featureTimer){ window.clearInterval(featureTimer); featureTimer=0; }
+      function advanceFeature(){
+        if(!featureTransition) renderFeature(chooseRandomFeature());
       }
 
-      function startFeatureTimer(){
+      function stopFeatureTimer(){
+        window.clearInterval(featureTimer);
+        featureTimer=0;
+        if(featureTransition){
+          window.clearTimeout(featureTransition);
+          featureTransition=0;
+          featuredIndex=FEATURE_POOL.indexOf(currentFeature);
+          $("featureSlide").classList.remove("is-leaving");
+        }
+      }
+
+      function startFeatureTimer(explicitPlay=false){
         stopFeatureTimer();
-        if(featurePaused || featureHoverPaused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        const showcase=$("ecosystemFeatureShowcase");
+        if(featurePaused || viewerCurrentItem || featureMotion.matches || document.hidden ||
+           (explicitPlay!==true && (showcase.matches(":hover") || showcase.contains(document.activeElement)))) return;
         featureTimer=window.setInterval(advanceFeature,FEATURE_INTERVAL);
       }
 
       function syncFeaturePauseButton(){
-        const button=$("featurePauseButton");
-        if(!button) return;
-        button.setAttribute("aria-pressed",String(featurePaused));
-        button.textContent=featurePaused ? "Play" : "Pause";
+        const lang=window.VNVLanguage?.getLanguage?.() || document.documentElement.lang;
+        const labels=featureLabels[lang] || featureLabels.en;
+        $("featurePauseButton").textContent=labels[featureMotion.matches ? 2 : featurePaused ? 1 : 0];
+        const number=new Intl.NumberFormat(lang || "en");
+        const position=FEATURE_POOL.indexOf(currentFeature)+1;
+        $("featureCounter").textContent=lang==="en" ? position+" of "+FEATURE_POOL.length+" possible features" :
+          number.format(position)+" / "+number.format(FEATURE_POOL.length);
+        $("featureSlide").setAttribute("aria-live",featurePaused || featureMotion.matches ? "polite" : "off");
       }
+
+      // Mirror only the current slide's displayed text. Keep dialog content out of translation requests.
+      function syncFeaturePreview(){
+        if(!viewerCurrentItem || viewerCurrentItem!==currentFeature) return;
+        const crumbs=$("featureBreadcrumbs");
+        const title=$("featureTitle").textContent;
+        $("viewerTitle").textContent=title;
+        $("viewerDescription").textContent=$("featureDescription").textContent;
+        $("viewerBlockedTitle").textContent=title;
+        $("viewerFrame").title=title+" — Verve N Veda";
+        $("viewerBreadcrumbs").innerHTML=viewerBreadcrumbHtml({
+          title,category:crumbs.querySelector("[data-feature-category]").textContent,
+          subgroup:crumbs.querySelector("[data-feature-subgroup]").textContent
+        });
+      }
+      const previewObserver=new MutationObserver(syncFeaturePreview);
 
       function viewerBreadcrumbHtml(item){
         return `<strong>Verve N Veda</strong><span>›</span><span>${escapeHtml(item.category)}</span><span>›</span><span>${escapeHtml(item.subgroup)}</span><span>›</span><span>${escapeHtml(item.title)}</span>`;
@@ -6502,19 +6545,16 @@ body > .site-header :is(.brand-mark,.menu-button){width:33px!important;height:33
         viewerCurrentItem=item;
         viewerLastFocus=document.activeElement;
         const overlay=$("ecosystemViewerOverlay");
-        $("viewerBreadcrumbs").innerHTML=viewerBreadcrumbHtml(item);
-        $("viewerTitle").textContent=item.title;
-        $("viewerDescription").textContent=item.desc;
+        syncFeaturePreview();
+        previewObserver.observe($("featureSlide"),{subtree:true,childList:true,characterData:true});
         $("viewerFullLink").href=item.url;
         const frame=$("viewerFrame");
         const blocked=$("viewerEmbedBlocked");
         const nonEmbeddable=isKnownNonEmbeddable(item.url);
-        frame.title=`${item.title} — Verve N Veda ecosystem viewer`;
         frame.hidden=nonEmbeddable;
         blocked.hidden=!nonEmbeddable;
         if(nonEmbeddable){
           frame.src="about:blank";
-          $("viewerBlockedTitle").textContent=item.title;
           $("viewerBlockedLink").href=item.url;
         }else{
           frame.src=item.url;
@@ -6535,6 +6575,7 @@ body > .site-header :is(.brand-mark,.menu-button){width:33px!important;height:33
         $("viewerFrame").src="about:blank";
         $("viewerFrame").hidden=false;
         $("viewerEmbedBlocked").hidden=true;
+        previewObserver.disconnect();
         viewerCurrentItem=null;
         if(restoreFocus && viewerLastFocus instanceof HTMLElement) viewerLastFocus.focus();
         startFeatureTimer();
@@ -6579,24 +6620,26 @@ body > .site-header :is(.brand-mark,.menu-button){width:33px!important;height:33
       function initFeaturedShowcase(){
         if(!FEATURE_POOL.length || !$("featureSlide")) return;
         renderFeature(chooseRandomFeature(),{animate:false});
-        syncFeaturePauseButton();
         startFeatureTimer();
 
         $("featurePreviewButton")?.addEventListener("click",()=>openFeatureViewer(currentFeature));
         $("featurePauseButton")?.addEventListener("click",()=>{
+          if(featureMotion.matches){advanceFeature();return;}
           featurePaused=!featurePaused;
           syncFeaturePauseButton();
-          startFeatureTimer();
+          startFeatureTimer(!featurePaused);
         });
 
         const showcase=$("ecosystemFeatureShowcase");
-        showcase?.addEventListener("mouseenter",()=>{featureHoverPaused=true;stopFeatureTimer()});
-        showcase?.addEventListener("mouseleave",()=>{featureHoverPaused=false;startFeatureTimer()});
-        showcase?.addEventListener("focusin",()=>{featureHoverPaused=true;stopFeatureTimer()});
-        showcase?.addEventListener("focusout",event=>{
-          if(showcase.contains(event.relatedTarget)) return;
-          featureHoverPaused=false;
+        showcase.addEventListener("mouseenter",stopFeatureTimer);
+        showcase.addEventListener("mouseleave",startFeatureTimer);
+        showcase.addEventListener("focusin",stopFeatureTimer);
+        showcase.addEventListener("focusout",()=>queueMicrotask(startFeatureTimer));
+        document.addEventListener("visibilitychange",startFeatureTimer);
+        document.addEventListener("vnv:language-change",syncFeaturePauseButton);
+        featureMotion.addEventListener?.("change",()=>{
           startFeatureTimer();
+          syncFeaturePauseButton();
         });
 
         $("viewerClose")?.addEventListener("click",()=>closeFeatureViewer());
