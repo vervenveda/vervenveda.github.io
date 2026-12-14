@@ -98,3 +98,20 @@ PR #63 merged (3f6fa8502671746c369681840d91df4427a48fce). Implemented owner clas
 ## 2026-12-08 · VNV-ED01C.2 / ED01D.1
 
 VNV #64 merged d216e9a14247a05aa7503f8c1dcdbe43746964bd; ProReSources #74 merged 8a25b5cd58b9ddc197e9fd114b43a65978a4f7f3. Current master: 208 entries, 193 active public, four Editorial identities; both OHMIC entries internal and invisible. ProReSources root has zero OHMIC route strings. Automated catalog sync already reduced catalog to 12,227 records (generation 2026-12-08T17:22:34Z), zero OHMIC records. Two remaining path-boundary exceptions use an offline directory segment. Generator now delegates path boundary to existing preflight safe_path before other exclusions; workflow runs regression fixtures before sync and complete preflight before publishing generated registries. No source applications deleted or modified. Catalog shards not manually edited; next automatic sync must verify regenerated counts. Regression execution, full preflight, browser checks and fallback Education parity remain pending (86 fallback vs 87 visible master records; investigate unmapped type). Four cross-account mentor catalog gaps remain pending. Aranaea route still unverified.
+
+## 2026-12-14 · VNV-FA03A through FA03H
+
+[Final audit and component guide](../audits/2026-12-14-vnv-fa03h-gateway.md) · [Refreshed navigation report](../../ecosystem/NAVIGATION_AUDIT.md)
+
+| Increment | Merged PR | Commit | Recorded outcome |
+|---|---|---|---|
+| A–B | [#87](https://github.com/vervenveda/vervenveda.github.io/pull/87) | d888ecb | Aligned category filters and restored the World & Diplomacy chooser. |
+| C.1 | [#88](https://github.com/vervenveda/vervenveda.github.io/pull/88) | 68e8ea4 | Included five mentor gateways and deduplicated search. |
+| D | [#89](https://github.com/vervenveda/vervenveda.github.io/pull/89) | 8afcdba | Enabled navigation beyond 120 matches and direct page selection. |
+| E | [#90](https://github.com/vervenveda/vervenveda.github.io/pull/90) | 5316ade | Synchronized preview text, motion preferences and playback. |
+| F | [#91](https://github.com/vervenveda/vervenveda.github.io/pull/91) | a79c8d3 | Synchronized ticker student links and discarded late tool responses. |
+| G | [#92](https://github.com/vervenveda/vervenveda.github.io/pull/92) | a81d6e9 | Added validated public index recovery and a limited searchable fallback. |
+| G.1 | [#93](https://github.com/vervenveda/vervenveda.github.io/pull/93) | acc5991 | Aligned eight legacy destinations and added Scholar Entry alongside the campus. |
+| H | Documentation review | 90b8360 | Verified refreshed data, documented component ownership and recorded outstanding checks. |
+
+The owner requested preservation of CSS and shared layouts. FA03H changes documentation only. All 17 reported checks for #93 passed, including the previously failing continuity validation. Local verification passed 90 tests and directory preflight. No storage migration occurred. The network-wide link findings, fallback differences and 20 remaining legacy routes are separate follow-up work. Start with the Associates-Level link inventory.
