@@ -1,14 +1,14 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-14T22:31:33Z",
+  "generatedAt": "2026-12-16T01:07:55Z",
   "policy": "Read-only GitHub public navigation audit. STOS dormant/excluded. Findings are candidates for review, not automatic deletions.",
   "summary": {
     "repositoryCount": 41,
     "failedRepositoryCount": 0,
     "htmlCount": 13494,
     "brokenLocalLinkCount": 490,
-    "rootOrphanHtmlCount": 7840,
-    "unreferencedHtmlCount": 1968,
+    "rootOrphanHtmlCount": 7839,
+    "unreferencedHtmlCount": 1967,
     "duplicateGroupCount": 0,
     "versionSiblingGroupCount": 5,
     "intentionalSiblingGroupCount": 6,
@@ -164,9 +164,9 @@
       "repository": "vervenveda/333.github.io",
       "htmlCount": 12,
       "brokenLocalLinkCount": 0,
-      "rootReachableHtmlCount": 7,
-      "rootOrphanHtmlCount": 3,
-      "unreferencedHtmlCount": 1,
+      "rootReachableHtmlCount": 8,
+      "rootOrphanHtmlCount": 2,
+      "unreferencedHtmlCount": 0,
       "duplicateGroupCount": 0,
       "versionSiblingGroupCount": 0,
       "intentionalSiblingGroupCount": 0,
@@ -175,12 +175,9 @@
       "brokenLocalLinks": [],
       "rootOrphans": [
         "app/FleaPit™ _media_hub_index.html",
-        "app/FleaPit™_media_gate_Index.html",
-        "app/WEAL_domain_hosting_index.html"
+        "app/FleaPit™_media_gate_Index.html"
       ],
-      "unreferencedPages": [
-        "app/WEAL_domain_hosting_index.html"
-      ],
+      "unreferencedPages": [],
       "duplicateGroups": [],
       "versionSiblingGroups": [],
       "intentionalSiblingGroups": [],
