@@ -1,7 +1,7 @@
 (() => {
   "use strict";
 
-  const PAYMENT_URL = "https://buy.stripe.com/aFa8wQ5xf9Scf65caT4AU0s";
+  const PERSONAL_GIFT_URL = "https://cash.app/$artist1970pearl";
   const ECOSYSTEM_MENU_URL = "https://vervenveda.com/assets/vnv-ecosystem-menu.js";
   const SUPPORT_ID = "vnv-global-support";
 
@@ -22,7 +22,7 @@
     }catch{}
   }
 
-  if (document.getElementById(SUPPORT_ID) || document.getElementById("support")?.querySelector('a[href="' + PAYMENT_URL + '"]') || document.documentElement.hasAttribute("data-vnv-support-off")) return;
+  if (document.getElementById(SUPPORT_ID) || document.getElementById("support")?.querySelector('a[href*="cash.app/$artist1970pearl"]') || document.documentElement.hasAttribute("data-vnv-support-off")) return;
 
   const path = location.pathname.toLowerCase();
   const title = (document.title || "").toLowerCase();
@@ -67,18 +67,19 @@
   section.setAttribute("aria-labelledby", "vnvGlobalSupportTitle");
   section.innerHTML = childFacing ? `
     <p class="vnv-support-kicker">For Parents, Caregivers &amp; Grown-Ups</p>
-    <h2 id="vnvGlobalSupportTitle">Help Us Keep Learning Free</h2>
-    <p>Voluntary adult contributions help sustain the stories, lessons, tools, accessibility and continued development of Verve N Veda and Khaemenes Academy. Every child is welcome, regardless of whether their family contributes.</p>
-    <a class="vnv-support-button" href="${PAYMENT_URL}" target="_blank" rel="noopener noreferrer">Grown-Ups · Support Free Access</a>
-    <small>Children never need to donate. Contributions are voluntary, separate from campaign contributions, and never required for access. Payments are handled by Stripe. No charitable status or tax-deductibility is claimed.</small>
+    <h2 id="vnvGlobalSupportTitle">Free Learning for Every Child</h2>
+    <p>All lessons, stories, and learning resources remain free. Adults can learn about ways to show their appreciation through the main Verve N Veda gateway.</p>
+    <a class="vnv-support-button" href="https://vervenveda.com/#support" target="_blank" rel="noopener noreferrer">Grown-Ups · View Support Options</a>
+    <small>No child needs to pay, contribute, or ask anyone to give. Personal gifts on the gateway are for Jennifer Pearl and her family, not school fees or tax-deductible donations.</small>
     <p class="vnv-support-gratitude">With gratitude, Verve N Veda</p>
   ` : `
-    <p class="vnv-support-kicker">Knowledge Belongs to Everyone</p>
-    <h2 id="vnvGlobalSupportTitle">Help Us Keep Knowledge Free</h2>
-    <p>Verve N Veda and Khaemenes Academy are built through countless hours of dedicated work, with a commitment to making education, knowledge and creative tools freely accessible to everyone.</p>
-    <p>Your voluntary donations are vital to sustaining this work, maintaining our resources and helping our platform grow.</p>
-    <a class="vnv-support-button" href="${PAYMENT_URL}" target="_blank" rel="noopener noreferrer">Support Free Access</a>
-    <small>Give what you can, when you can. Access never depends on donating. Payments are handled by Stripe. Contributions are separate from campaign contributions. No charitable status or tax-deductibility is claimed.</small>
+    <p class="vnv-support-kicker">Verve N Veda · A Personal Thank You</p>
+    <h2 id="vnvGlobalSupportTitle">Support the Creator</h2>
+    <p>Our educational, artistic, and community resources remain free to everyone. Sharing these resources and encouraging independent creation also make a difference.</p>
+    <p>If you wish to help Jennifer Pearl and her family personally, an optional Cash App gift is available below.</p>
+    <p><strong>Cash App: $artist1970pearl</strong></p>
+    <a class="vnv-support-button" href="${PERSONAL_GIFT_URL}" target="_blank" rel="noopener noreferrer" aria-label="Open Jennifer Pearl personal Cash App account">Open Cash App</a>
+    <small>Personal gifts are for Jennifer Pearl and her family. They are separate from Bazaar Art LLC business payments, political campaign contributions, and tax-deductible charitable donations. No payment is required to use these resources. The former Stripe business support option is currently unavailable.</small>
     <p class="vnv-support-gratitude">With gratitude, Verve N Veda</p>
   `;
 
