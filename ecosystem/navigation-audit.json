@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-18T11:16:27Z",
+  "generatedAt": "2026-12-19T10:45:10Z",
   "policy": "Read-only GitHub public navigation audit. STOS dormant/excluded. Findings are candidates for review, not automatic deletions.",
   "summary": {
     "repositoryCount": 41,
@@ -857,28 +857,14 @@
       "supersededNameCount": 0,
       "brokenLocalLinks": [
         {
+          "source": "games/curiosity-machine/index.html",
+          "target": "assets/elementary-landing-chrome.css",
+          "raw": "../../assets/elementary-landing-chrome.css",
+          "tag": "link",
+          "attr": "href"
+        },
+        {
           "source": "games/elementary_geometry/index.html",
-          "target": "assets/elementary-landing-chrome.css",
-          "raw": "../../assets/elementary-landing-chrome.css",
-          "tag": "link",
-          "attr": "href"
-        },
-        {
-          "source": "games/kindness_quest/index.html",
-          "target": "assets/elementary-landing-chrome.css",
-          "raw": "../../assets/elementary-landing-chrome.css",
-          "tag": "link",
-          "attr": "href"
-        },
-        {
-          "source": "games/math-market/index.html",
-          "target": "assets/elementary-landing-chrome.css",
-          "raw": "../../assets/elementary-landing-chrome.css",
-          "tag": "link",
-          "attr": "href"
-        },
-        {
-          "source": "games/elementary_vocabulary_garden/index.html",
           "target": "assets/elementary-landing-chrome.css",
           "raw": "../../assets/elementary-landing-chrome.css",
           "tag": "link",
@@ -892,16 +878,93 @@
           "attr": "href"
         },
         {
-          "source": "games/curiosity-machine/index.html",
+          "source": "games/word-detective/index.html",
           "target": "assets/elementary-landing-chrome.css",
           "raw": "../../assets/elementary-landing-chrome.css",
           "tag": "link",
           "attr": "href"
         },
         {
-          "source": "games/word-detective/index.html",
+          "source": "games/math-market/index.html",
           "target": "assets/elementary-landing-chrome.css",
           "raw": "../../assets/elementary-landing-chrome.css",
+          "tag": "link",
+          "attr": "href"
+        },
+        {
+          "source": "games/kindness_quest/index.html",
+          "target": "assets/elementary-landing-chrome.css",
+          "raw": "../../assets/elementary-landing-chrome.css",
+          "tag": "link",
+          "attr": "href"
+        },
+        {
+          "source": "games/elementary_vocabulary_garden/index.html",
+          "target": "assets/elementary-landing-chrome.css",
+          "raw": "../../assets/elementary-landing-chrome.css",
+          "tag": "link",
+          "attr": "href"
+        },
+        {
+          "source": "grades/grade-03/teacher-tools/index.html",
+          "target": "assets/elementary-landing-chrome.css",
+          "raw": "../../../assets/elementary-landing-chrome.css",
+          "tag": "link",
+          "attr": "href"
+        },
+        {
+          "source": "grades/grade-03/subjects/arts-music/index.html",
+          "target": "assets/elementary-landing-chrome.css",
+          "raw": "../../../../assets/elementary-landing-chrome.css",
+          "tag": "link",
+          "attr": "href"
+        },
+        {
+          "source": "grades/grade-03/subjects/social-studies/index.html",
+          "target": "assets/elementary-landing-chrome.css",
+          "raw": "../../../../assets/elementary-landing-chrome.css",
+          "tag": "link",
+          "attr": "href"
+        },
+        {
+          "source": "grades/grade-03/subjects/technology-tools/index.html",
+          "target": "assets/elementary-landing-chrome.css",
+          "raw": "../../../../assets/elementary-landing-chrome.css",
+          "tag": "link",
+          "attr": "href"
+        },
+        {
+          "source": "grades/grade-03/subjects/health-pe-sel/index.html",
+          "target": "assets/elementary-landing-chrome.css",
+          "raw": "../../../../assets/elementary-landing-chrome.css",
+          "tag": "link",
+          "attr": "href"
+        },
+        {
+          "source": "grades/grade-03/subjects/mathematics/index.html",
+          "target": "assets/elementary-landing-chrome.css",
+          "raw": "../../../../assets/elementary-landing-chrome.css",
+          "tag": "link",
+          "attr": "href"
+        },
+        {
+          "source": "grades/grade-03/subjects/integrated-projects/index.html",
+          "target": "assets/elementary-landing-chrome.css",
+          "raw": "../../../../assets/elementary-landing-chrome.css",
+          "tag": "link",
+          "attr": "href"
+        },
+        {
+          "source": "grades/grade-03/subjects/language-arts/index.html",
+          "target": "assets/elementary-landing-chrome.css",
+          "raw": "../../../../assets/elementary-landing-chrome.css",
+          "tag": "link",
+          "attr": "href"
+        },
+        {
+          "source": "grades/grade-03/subjects/science/index.html",
+          "target": "assets/elementary-landing-chrome.css",
+          "raw": "../../../../assets/elementary-landing-chrome.css",
           "tag": "link",
           "attr": "href"
         },
@@ -934,135 +997,16 @@
           "attr": "href"
         },
         {
-          "source": "grades/grade-02/teacher-tools/index.html",
-          "target": "assets/elementary-landing-chrome.css",
-          "raw": "../../../assets/elementary-landing-chrome.css",
-          "tag": "link",
-          "attr": "href"
-        },
-        {
-          "source": "grades/grade-02/subjects/social-studies/index.html",
-          "target": "assets/elementary-landing-chrome.css",
-          "raw": "../../../../assets/elementary-landing-chrome.css",
-          "tag": "link",
-          "attr": "href"
-        },
-        {
-          "source": "grades/grade-02/subjects/language-arts/index.html",
-          "target": "assets/elementary-landing-chrome.css",
-          "raw": "../../../../assets/elementary-landing-chrome.css",
-          "tag": "link",
-          "attr": "href"
-        },
-        {
-          "source": "grades/grade-02/subjects/integrated-projects/index.html",
-          "target": "assets/elementary-landing-chrome.css",
-          "raw": "../../../../assets/elementary-landing-chrome.css",
-          "tag": "link",
-          "attr": "href"
-        },
-        {
-          "source": "grades/grade-02/subjects/technology/index.html",
-          "target": "assets/elementary-landing-chrome.css",
-          "raw": "../../../../assets/elementary-landing-chrome.css",
-          "tag": "link",
-          "attr": "href"
-        },
-        {
-          "source": "grades/grade-02/subjects/arts-music/index.html",
-          "target": "assets/elementary-landing-chrome.css",
-          "raw": "../../../../assets/elementary-landing-chrome.css",
-          "tag": "link",
-          "attr": "href"
-        },
-        {
-          "source": "grades/grade-02/subjects/mathematics/index.html",
-          "target": "assets/elementary-landing-chrome.css",
-          "raw": "../../../../assets/elementary-landing-chrome.css",
-          "tag": "link",
-          "attr": "href"
-        },
-        {
-          "source": "grades/grade-02/subjects/health-pe-sel/index.html",
-          "target": "assets/elementary-landing-chrome.css",
-          "raw": "../../../../assets/elementary-landing-chrome.css",
-          "tag": "link",
-          "attr": "href"
-        },
-        {
-          "source": "grades/grade-02/subjects/science/index.html",
-          "target": "assets/elementary-landing-chrome.css",
-          "raw": "../../../../assets/elementary-landing-chrome.css",
-          "tag": "link",
-          "attr": "href"
-        },
-        {
-          "source": "grades/grade-03/teacher-tools/index.html",
-          "target": "assets/elementary-landing-chrome.css",
-          "raw": "../../../assets/elementary-landing-chrome.css",
-          "tag": "link",
-          "attr": "href"
-        },
-        {
-          "source": "grades/grade-03/subjects/social-studies/index.html",
-          "target": "assets/elementary-landing-chrome.css",
-          "raw": "../../../../assets/elementary-landing-chrome.css",
-          "tag": "link",
-          "attr": "href"
-        },
-        {
-          "source": "grades/grade-03/subjects/technology-tools/index.html",
-          "target": "assets/elementary-landing-chrome.css",
-          "raw": "../../../../assets/elementary-landing-chrome.css",
-          "tag": "link",
-          "attr": "href"
-        },
-        {
-          "source": "grades/grade-03/subjects/language-arts/index.html",
-          "target": "assets/elementary-landing-chrome.css",
-          "raw": "../../../../assets/elementary-landing-chrome.css",
-          "tag": "link",
-          "attr": "href"
-        },
-        {
-          "source": "grades/grade-03/subjects/integrated-projects/index.html",
-          "target": "assets/elementary-landing-chrome.css",
-          "raw": "../../../../assets/elementary-landing-chrome.css",
-          "tag": "link",
-          "attr": "href"
-        },
-        {
-          "source": "grades/grade-03/subjects/arts-music/index.html",
-          "target": "assets/elementary-landing-chrome.css",
-          "raw": "../../../../assets/elementary-landing-chrome.css",
-          "tag": "link",
-          "attr": "href"
-        },
-        {
-          "source": "grades/grade-03/subjects/mathematics/index.html",
-          "target": "assets/elementary-landing-chrome.css",
-          "raw": "../../../../assets/elementary-landing-chrome.css",
-          "tag": "link",
-          "attr": "href"
-        },
-        {
-          "source": "grades/grade-03/subjects/health-pe-sel/index.html",
-          "target": "assets/elementary-landing-chrome.css",
-          "raw": "../../../../assets/elementary-landing-chrome.css",
-          "tag": "link",
-          "attr": "href"
-        },
-        {
-          "source": "grades/grade-03/subjects/science/index.html",
-          "target": "assets/elementary-landing-chrome.css",
-          "raw": "../../../../assets/elementary-landing-chrome.css",
-          "tag": "link",
-          "attr": "href"
-        },
-        {
           "source": "grades/grade-04/teacher-tools/index.html",
           "target": "assets/elementary-landing-chrome.css",
           "raw": "../../../assets/elementary-landing-chrome.css",
+          "tag": "link",
+          "attr": "href"
+        },
+        {
+          "source": "grades/grade-04/subjects/arts-music/index.html",
+          "target": "assets/elementary-landing-chrome.css",
+          "raw": "../../../../assets/elementary-landing-chrome.css",
           "tag": "link",
           "attr": "href"
         },
@@ -1081,21 +1025,7 @@
           "attr": "href"
         },
         {
-          "source": "grades/grade-04/subjects/language-arts/index.html",
-          "target": "assets/elementary-landing-chrome.css",
-          "raw": "../../../../assets/elementary-landing-chrome.css",
-          "tag": "link",
-          "attr": "href"
-        },
-        {
-          "source": "grades/grade-04/subjects/integrated-projects/index.html",
-          "target": "assets/elementary-landing-chrome.css",
-          "raw": "../../../../assets/elementary-landing-chrome.css",
-          "tag": "link",
-          "attr": "href"
-        },
-        {
-          "source": "grades/grade-04/subjects/arts-music/index.html",
+          "source": "grades/grade-04/subjects/health-pe-sel/index.html",
           "target": "assets/elementary-landing-chrome.css",
           "raw": "../../../../assets/elementary-landing-chrome.css",
           "tag": "link",
@@ -1109,7 +1039,14 @@
           "attr": "href"
         },
         {
-          "source": "grades/grade-04/subjects/health-pe-sel/index.html",
+          "source": "grades/grade-04/subjects/integrated-projects/index.html",
+          "target": "assets/elementary-landing-chrome.css",
+          "raw": "../../../../assets/elementary-landing-chrome.css",
+          "tag": "link",
+          "attr": "href"
+        },
+        {
+          "source": "grades/grade-04/subjects/language-arts/index.html",
           "target": "assets/elementary-landing-chrome.css",
           "raw": "../../../../assets/elementary-landing-chrome.css",
           "tag": "link",
@@ -1123,9 +1060,79 @@
           "attr": "href"
         },
         {
+          "source": "grades/grade-02/teacher-tools/index.html",
+          "target": "assets/elementary-landing-chrome.css",
+          "raw": "../../../assets/elementary-landing-chrome.css",
+          "tag": "link",
+          "attr": "href"
+        },
+        {
+          "source": "grades/grade-02/subjects/arts-music/index.html",
+          "target": "assets/elementary-landing-chrome.css",
+          "raw": "../../../../assets/elementary-landing-chrome.css",
+          "tag": "link",
+          "attr": "href"
+        },
+        {
+          "source": "grades/grade-02/subjects/social-studies/index.html",
+          "target": "assets/elementary-landing-chrome.css",
+          "raw": "../../../../assets/elementary-landing-chrome.css",
+          "tag": "link",
+          "attr": "href"
+        },
+        {
+          "source": "grades/grade-02/subjects/health-pe-sel/index.html",
+          "target": "assets/elementary-landing-chrome.css",
+          "raw": "../../../../assets/elementary-landing-chrome.css",
+          "tag": "link",
+          "attr": "href"
+        },
+        {
+          "source": "grades/grade-02/subjects/mathematics/index.html",
+          "target": "assets/elementary-landing-chrome.css",
+          "raw": "../../../../assets/elementary-landing-chrome.css",
+          "tag": "link",
+          "attr": "href"
+        },
+        {
+          "source": "grades/grade-02/subjects/integrated-projects/index.html",
+          "target": "assets/elementary-landing-chrome.css",
+          "raw": "../../../../assets/elementary-landing-chrome.css",
+          "tag": "link",
+          "attr": "href"
+        },
+        {
+          "source": "grades/grade-02/subjects/language-arts/index.html",
+          "target": "assets/elementary-landing-chrome.css",
+          "raw": "../../../../assets/elementary-landing-chrome.css",
+          "tag": "link",
+          "attr": "href"
+        },
+        {
+          "source": "grades/grade-02/subjects/technology/index.html",
+          "target": "assets/elementary-landing-chrome.css",
+          "raw": "../../../../assets/elementary-landing-chrome.css",
+          "tag": "link",
+          "attr": "href"
+        },
+        {
+          "source": "grades/grade-02/subjects/science/index.html",
+          "target": "assets/elementary-landing-chrome.css",
+          "raw": "../../../../assets/elementary-landing-chrome.css",
+          "tag": "link",
+          "attr": "href"
+        },
+        {
           "source": "grades/grade-05/teacher-tools/index.html",
           "target": "assets/elementary-landing-chrome.css",
           "raw": "../../../assets/elementary-landing-chrome.css",
+          "tag": "link",
+          "attr": "href"
+        },
+        {
+          "source": "grades/grade-05/subjects/arts-music/index.html",
+          "target": "assets/elementary-landing-chrome.css",
+          "raw": "../../../../assets/elementary-landing-chrome.css",
           "tag": "link",
           "attr": "href"
         },
@@ -1144,21 +1151,7 @@
           "attr": "href"
         },
         {
-          "source": "grades/grade-05/subjects/language-arts/index.html",
-          "target": "assets/elementary-landing-chrome.css",
-          "raw": "../../../../assets/elementary-landing-chrome.css",
-          "tag": "link",
-          "attr": "href"
-        },
-        {
-          "source": "grades/grade-05/subjects/integrated-projects/index.html",
-          "target": "assets/elementary-landing-chrome.css",
-          "raw": "../../../../assets/elementary-landing-chrome.css",
-          "tag": "link",
-          "attr": "href"
-        },
-        {
-          "source": "grades/grade-05/subjects/arts-music/index.html",
+          "source": "grades/grade-05/subjects/health-pe-sel/index.html",
           "target": "assets/elementary-landing-chrome.css",
           "raw": "../../../../assets/elementary-landing-chrome.css",
           "tag": "link",
@@ -1172,7 +1165,14 @@
           "attr": "href"
         },
         {
-          "source": "grades/grade-05/subjects/health-pe-sel/index.html",
+          "source": "grades/grade-05/subjects/integrated-projects/index.html",
+          "target": "assets/elementary-landing-chrome.css",
+          "raw": "../../../../assets/elementary-landing-chrome.css",
+          "tag": "link",
+          "attr": "href"
+        },
+        {
+          "source": "grades/grade-05/subjects/language-arts/index.html",
           "target": "assets/elementary-landing-chrome.css",
           "raw": "../../../../assets/elementary-landing-chrome.css",
           "tag": "link",
@@ -1726,24 +1726,24 @@
       "duplicateGroups": [],
       "versionSiblingGroups": [
         [
-          "courses/social-studies/grade-09/week-27/student-packet-v2.html",
-          "courses/social-studies/grade-09/week-27/student-packet.html"
+          "courses/social-studies/grade-09/week-06/student-packet-v2.html",
+          "courses/social-studies/grade-09/week-06/student-packet.html"
         ],
         [
-          "courses/social-studies/grade-09/week-09/student-packet-v2.html",
-          "courses/social-studies/grade-09/week-09/student-packet.html"
+          "courses/social-studies/grade-09/week-27/student-packet-v2.html",
+          "courses/social-studies/grade-09/week-27/student-packet.html"
         ],
         [
           "courses/social-studies/grade-09/week-07/student-packet-v2.html",
           "courses/social-studies/grade-09/week-07/student-packet.html"
         ],
         [
-          "courses/social-studies/grade-09/week-06/student-packet-v2.html",
-          "courses/social-studies/grade-09/week-06/student-packet.html"
-        ],
-        [
           "courses/social-studies/grade-09/week-10/student-packet-v2.html",
           "courses/social-studies/grade-09/week-10/student-packet.html"
+        ],
+        [
+          "courses/social-studies/grade-09/week-09/student-packet-v2.html",
+          "courses/social-studies/grade-09/week-09/student-packet.html"
         ]
       ],
       "intentionalSiblingGroups": [
@@ -1769,12 +1769,12 @@
         },
         {
           "pages": [
-            "courses/social-studies/grade-09/weeks/week-09/student-packet-v2.html",
-            "courses/social-studies/grade-09/weeks/week-09/student-packet.html"
+            "courses/social-studies/grade-09/weeks/week-06/student-packet-v2.html",
+            "courses/social-studies/grade-09/weeks/week-06/student-packet.html"
           ],
           "roles": {
-            "courses/social-studies/grade-09/weeks/week-09/student-packet-v2.html": "canonical-assessment",
-            "courses/social-studies/grade-09/weeks/week-09/student-packet.html": ""
+            "courses/social-studies/grade-09/weeks/week-06/student-packet-v2.html": "canonical-assessment",
+            "courses/social-studies/grade-09/weeks/week-06/student-packet.html": ""
           }
         },
         {
@@ -1789,22 +1789,22 @@
         },
         {
           "pages": [
-            "courses/social-studies/grade-09/weeks/week-06/student-packet-v2.html",
-            "courses/social-studies/grade-09/weeks/week-06/student-packet.html"
-          ],
-          "roles": {
-            "courses/social-studies/grade-09/weeks/week-06/student-packet-v2.html": "canonical-assessment",
-            "courses/social-studies/grade-09/weeks/week-06/student-packet.html": ""
-          }
-        },
-        {
-          "pages": [
             "courses/social-studies/grade-09/weeks/week-10/student-packet-v2.html",
             "courses/social-studies/grade-09/weeks/week-10/student-packet.html"
           ],
           "roles": {
             "courses/social-studies/grade-09/weeks/week-10/student-packet-v2.html": "canonical-assessment",
             "courses/social-studies/grade-09/weeks/week-10/student-packet.html": ""
+          }
+        },
+        {
+          "pages": [
+            "courses/social-studies/grade-09/weeks/week-09/student-packet-v2.html",
+            "courses/social-studies/grade-09/weeks/week-09/student-packet.html"
+          ],
+          "roles": {
+            "courses/social-studies/grade-09/weeks/week-09/student-packet-v2.html": "canonical-assessment",
+            "courses/social-studies/grade-09/weeks/week-09/student-packet.html": ""
           }
         }
       ],
@@ -1814,12 +1814,12 @@
           "canonical": "courses/social-studies/grade-09/assessments/readiness-v3.html"
         },
         {
-          "alias": "courses/social-studies/grade-09/weeks/week-05/student-assessment-v2.html",
-          "canonical": "courses/social-studies/grade-09/weeks/week-05/student-assessment.html"
-        },
-        {
           "alias": "courses/social-studies/grade-09/weeks/week-27/student-packet-v2.html",
           "canonical": "courses/social-studies/grade-09/weeks/week-27/student-packet.html"
+        },
+        {
+          "alias": "courses/social-studies/grade-09/weeks/week-05/student-assessment-v2.html",
+          "canonical": "courses/social-studies/grade-09/weeks/week-05/student-assessment.html"
         },
         {
           "alias": "courses/social-studies/grade-09/weeks/week-08/student-assessment-v2.html",
@@ -2027,564 +2027,564 @@
       "supersededNameCount": 0,
       "brokenLocalLinks": [
         {
-          "source": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/grade-9/unit-09/week-24/index.html",
-          "target": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/grade-9/unit-09/index.html",
-          "raw": "../index.html",
-          "tag": "a",
+          "source": "courses/core/critical-thinking-evidence/lessons/m07-l03.html",
+          "target": "courses/core/assets/course.css",
+          "raw": "../../assets/course.css",
+          "tag": "link",
           "attr": "href"
         },
         {
-          "source": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/grade-9/unit-09/week-24/index.html",
-          "target": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/grade-9/unit-09/index.html",
-          "raw": "../index.html",
-          "tag": "a",
+          "source": "courses/core/critical-thinking-evidence/lessons/m10-l03.html",
+          "target": "courses/core/assets/course.css",
+          "raw": "../../assets/course.css",
+          "tag": "link",
           "attr": "href"
         },
         {
-          "source": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/grade-9/unit-09/week-24/index.html",
-          "target": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/shared/formative-assessment-v1.js",
-          "raw": "../../../shared/formative-assessment-v1.js",
-          "tag": "script",
-          "attr": "src"
-        },
-        {
-          "source": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/grade-9/unit-09/week-25/index.html",
-          "target": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/grade-9/unit-09/index.html",
-          "raw": "../index.html",
-          "tag": "a",
+          "source": "courses/core/critical-thinking-evidence/lessons/m03-l03.html",
+          "target": "courses/core/assets/course.css",
+          "raw": "../../assets/course.css",
+          "tag": "link",
           "attr": "href"
         },
         {
-          "source": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/grade-9/unit-09/week-25/index.html",
-          "target": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/grade-9/unit-09/index.html",
-          "raw": "../index.html",
-          "tag": "a",
+          "source": "courses/core/critical-thinking-evidence/lessons/m05-l02.html",
+          "target": "courses/core/assets/course.css",
+          "raw": "../../assets/course.css",
+          "tag": "link",
           "attr": "href"
         },
         {
-          "source": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/grade-9/unit-09/week-25/index.html",
-          "target": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/shared/formative-assessment-v1.js",
-          "raw": "../../../shared/formative-assessment-v1.js",
-          "tag": "script",
-          "attr": "src"
-        },
-        {
-          "source": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/grade-9/unit-09/week-23/index.html",
-          "target": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/grade-9/unit-09/index.html",
-          "raw": "../index.html",
-          "tag": "a",
+          "source": "courses/core/critical-thinking-evidence/lessons/m09-l02.html",
+          "target": "courses/core/assets/course.css",
+          "raw": "../../assets/course.css",
+          "tag": "link",
           "attr": "href"
         },
         {
-          "source": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/grade-9/unit-09/week-23/index.html",
-          "target": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/grade-9/unit-09/index.html",
-          "raw": "../index.html",
-          "tag": "a",
+          "source": "courses/core/critical-thinking-evidence/lessons/m07-l02.html",
+          "target": "courses/core/assets/course.css",
+          "raw": "../../assets/course.css",
+          "tag": "link",
           "attr": "href"
         },
         {
-          "source": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/grade-9/unit-09/week-23/index.html",
-          "target": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/shared/formative-assessment-v1.js",
-          "raw": "../../../shared/formative-assessment-v1.js",
-          "tag": "script",
-          "attr": "src"
-        },
-        {
-          "source": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/grade-9/unit-07/week-19/index.html",
-          "target": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/grade-9/unit-07/index.html",
-          "raw": "../index.html",
-          "tag": "a",
+          "source": "courses/core/critical-thinking-evidence/lessons/m08-l03.html",
+          "target": "courses/core/assets/course.css",
+          "raw": "../../assets/course.css",
+          "tag": "link",
           "attr": "href"
         },
         {
-          "source": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/grade-9/unit-07/week-19/index.html",
-          "target": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/grade-9/unit-07/week-19/Pattern-Repetition-and-Movement-1.webp",
-          "raw": "./Pattern-Repetition-and-Movement-1.webp",
-          "tag": "img",
-          "attr": "src"
-        },
-        {
-          "source": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/grade-9/unit-07/week-19/index.html",
-          "target": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/grade-9/unit-07/week-19/Pattern-Repetition-and-Movement-2.webp",
-          "raw": "./Pattern-Repetition-and-Movement-2.webp",
-          "tag": "img",
-          "attr": "src"
-        },
-        {
-          "source": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/grade-9/unit-07/week-19/index.html",
-          "target": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/grade-9/unit-07/index.html",
-          "raw": "../index.html",
-          "tag": "a",
+          "source": "courses/core/critical-thinking-evidence/lessons/m09-l03.html",
+          "target": "courses/core/assets/course.css",
+          "raw": "../../assets/course.css",
+          "tag": "link",
           "attr": "href"
         },
         {
-          "source": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/grade-9/unit-07/week-19/index.html",
-          "target": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/shared/formative-assessment-v1.js",
-          "raw": "../../../shared/formative-assessment-v1.js",
-          "tag": "script",
-          "attr": "src"
-        },
-        {
-          "source": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/grade-9/unit-07/week-18/index.html",
-          "target": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/grade-9/unit-07/index.html",
-          "raw": "../index.html",
-          "tag": "a",
+          "source": "courses/core/critical-thinking-evidence/lessons/m06-l01.html",
+          "target": "courses/core/assets/course.css",
+          "raw": "../../assets/course.css",
+          "tag": "link",
           "attr": "href"
         },
         {
-          "source": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/grade-9/unit-07/week-18/index.html",
-          "target": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/grade-9/unit-07/week-18/Pattern-Repetition-and-Movement-Poster.webp",
-          "raw": "./Pattern-Repetition-and-Movement-Poster.webp",
-          "tag": "img",
-          "attr": "src"
-        },
-        {
-          "source": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/grade-9/unit-07/week-18/index.html",
-          "target": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/grade-9/unit-07/index.html",
-          "raw": "../index.html",
-          "tag": "a",
+          "source": "courses/core/critical-thinking-evidence/lessons/m12-l03.html",
+          "target": "courses/core/assets/course.css",
+          "raw": "../../assets/course.css",
+          "tag": "link",
           "attr": "href"
         },
         {
-          "source": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/grade-9/unit-07/week-18/index.html",
-          "target": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/shared/formative-assessment-v1.js",
-          "raw": "../../../shared/formative-assessment-v1.js",
-          "tag": "script",
-          "attr": "src"
-        },
-        {
-          "source": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/grade-9/unit-07/week-17/index.html",
-          "target": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/grade-9/unit-07/index.html",
-          "raw": "../index.html",
-          "tag": "a",
+          "source": "courses/core/critical-thinking-evidence/lessons/m03-l01.html",
+          "target": "courses/core/assets/course.css",
+          "raw": "../../assets/course.css",
+          "tag": "link",
           "attr": "href"
         },
         {
-          "source": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/grade-9/unit-07/week-17/index.html",
-          "target": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/grade-9/unit-07/week-17/Balance-Rhythm-and-Composition-Poster.webp",
-          "raw": "./Balance-Rhythm-and-Composition-Poster.webp",
-          "tag": "img",
-          "attr": "src"
-        },
-        {
-          "source": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/grade-9/unit-07/week-17/index.html",
-          "target": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/grade-9/unit-07/index.html",
-          "raw": "../index.html",
-          "tag": "a",
+          "source": "courses/core/critical-thinking-evidence/lessons/m11-l03.html",
+          "target": "courses/core/assets/course.css",
+          "raw": "../../assets/course.css",
+          "tag": "link",
           "attr": "href"
         },
         {
-          "source": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/grade-9/unit-07/week-17/index.html",
-          "target": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/shared/formative-assessment-v1.js",
-          "raw": "../../../shared/formative-assessment-v1.js",
-          "tag": "script",
-          "attr": "src"
-        },
-        {
-          "source": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/grade-9/unit-10/week-26/index.html",
-          "target": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/grade-9/unit-10/index.html",
-          "raw": "../index.html",
-          "tag": "a",
+          "source": "courses/core/critical-thinking-evidence/lessons/m01-l02.html",
+          "target": "courses/core/assets/course.css",
+          "raw": "../../assets/course.css",
+          "tag": "link",
           "attr": "href"
         },
         {
-          "source": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/grade-9/unit-10/week-26/index.html",
-          "target": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/grade-9/unit-10/index.html",
-          "raw": "../index.html",
-          "tag": "a",
+          "source": "courses/core/critical-thinking-evidence/lessons/m06-l03.html",
+          "target": "courses/core/assets/course.css",
+          "raw": "../../assets/course.css",
+          "tag": "link",
           "attr": "href"
         },
         {
-          "source": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/grade-9/unit-10/week-26/index.html",
-          "target": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/shared/formative-assessment-v1.js",
-          "raw": "../../../shared/formative-assessment-v1.js",
-          "tag": "script",
-          "attr": "src"
-        },
-        {
-          "source": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/grade-9/unit-08/week-20/index.html",
-          "target": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/grade-9/unit-08/index.html",
-          "raw": "../index.html",
-          "tag": "a",
+          "source": "courses/core/critical-thinking-evidence/lessons/m02-l02.html",
+          "target": "courses/core/assets/course.css",
+          "raw": "../../assets/course.css",
+          "tag": "link",
           "attr": "href"
         },
         {
-          "source": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/grade-9/unit-08/week-20/index.html",
-          "target": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/grade-9/unit-08/index.html",
-          "raw": "../index.html",
-          "tag": "a",
+          "source": "courses/core/critical-thinking-evidence/lessons/m11-l01.html",
+          "target": "courses/core/assets/course.css",
+          "raw": "../../assets/course.css",
+          "tag": "link",
           "attr": "href"
         },
         {
-          "source": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/grade-9/unit-08/week-20/index.html",
-          "target": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/shared/formative-assessment-v1.js",
-          "raw": "../../../shared/formative-assessment-v1.js",
-          "tag": "script",
-          "attr": "src"
-        },
-        {
-          "source": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/grade-9/unit-08/week-21/index.html",
-          "target": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/grade-9/unit-08/index.html",
-          "raw": "../index.html",
-          "tag": "a",
+          "source": "courses/core/critical-thinking-evidence/lessons/m08-l02.html",
+          "target": "courses/core/assets/course.css",
+          "raw": "../../assets/course.css",
+          "tag": "link",
           "attr": "href"
         },
         {
-          "source": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/grade-9/unit-08/week-21/index.html",
-          "target": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/grade-9/unit-08/index.html",
-          "raw": "../index.html",
-          "tag": "a",
+          "source": "courses/core/critical-thinking-evidence/lessons/m09-l01.html",
+          "target": "courses/core/assets/course.css",
+          "raw": "../../assets/course.css",
+          "tag": "link",
           "attr": "href"
         },
         {
-          "source": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/grade-9/unit-08/week-21/index.html",
-          "target": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/shared/formative-assessment-v1.js",
-          "raw": "../../../shared/formative-assessment-v1.js",
-          "tag": "script",
-          "attr": "src"
-        },
-        {
-          "source": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/grade-9/unit-08/week-22/index.html",
-          "target": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/grade-9/unit-08/index.html",
-          "raw": "../index.html",
-          "tag": "a",
+          "source": "courses/core/critical-thinking-evidence/lessons/m11-l02.html",
+          "target": "courses/core/assets/course.css",
+          "raw": "../../assets/course.css",
+          "tag": "link",
           "attr": "href"
         },
         {
-          "source": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/grade-9/unit-08/week-22/index.html",
-          "target": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/grade-9/unit-08/index.html",
-          "raw": "../index.html",
-          "tag": "a",
+          "source": "courses/core/critical-thinking-evidence/lessons/m04-l01.html",
+          "target": "courses/core/assets/course.css",
+          "raw": "../../assets/course.css",
+          "tag": "link",
           "attr": "href"
         },
         {
-          "source": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/grade-9/unit-08/week-22/index.html",
-          "target": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/shared/formative-assessment-v1.js",
-          "raw": "../../../shared/formative-assessment-v1.js",
-          "tag": "script",
-          "attr": "src"
-        },
-        {
-          "source": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/grade-9/unit-01/week-01/index.html",
-          "target": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/index.html",
-          "raw": "../../../index.html",
-          "tag": "a",
+          "source": "courses/core/critical-thinking-evidence/lessons/m04-l02.html",
+          "target": "courses/core/assets/course.css",
+          "raw": "../../assets/course.css",
+          "tag": "link",
           "attr": "href"
         },
         {
-          "source": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/grade-9/unit-01/week-01/index.html",
-          "target": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/grade-9/unit-01/index.html",
-          "raw": "../index.html",
-          "tag": "a",
+          "source": "courses/core/critical-thinking-evidence/lessons/m12-l01.html",
+          "target": "courses/core/assets/course.css",
+          "raw": "../../assets/course.css",
+          "tag": "link",
           "attr": "href"
         },
         {
-          "source": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/grade-9/unit-01/week-01/index.html",
-          "target": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/grade-9/unit-01/week-01/Modern-Graphic-Design-Portfolio-Spread.webp",
-          "raw": "./Modern-Graphic-Design-Portfolio-Spread.webp",
-          "tag": "img",
-          "attr": "src"
-        },
-        {
-          "source": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/grade-9/unit-01/week-01/index.html",
-          "target": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/grade-9/unit-01/index.html",
-          "raw": "../index.html",
-          "tag": "a",
+          "source": "courses/core/critical-thinking-evidence/lessons/m10-l01.html",
+          "target": "courses/core/assets/course.css",
+          "raw": "../../assets/course.css",
+          "tag": "link",
           "attr": "href"
         },
         {
-          "source": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/grade-9/unit-01/week-01/index.html",
-          "target": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/shared/progression-gate-v1.js",
-          "raw": "../../../shared/progression-gate-v1.js",
-          "tag": "script",
-          "attr": "src"
-        },
-        {
-          "source": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/grade-9/unit-03/week-05/index.html",
-          "target": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/grade-9/unit-03/index.html",
-          "raw": "../index.html",
-          "tag": "a",
+          "source": "courses/core/critical-thinking-evidence/lessons/m08-l01.html",
+          "target": "courses/core/assets/course.css",
+          "raw": "../../assets/course.css",
+          "tag": "link",
           "attr": "href"
         },
         {
-          "source": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/grade-9/unit-03/week-05/index.html",
-          "target": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/grade-9/unit-03/index.html",
-          "raw": "../index.html",
-          "tag": "a",
+          "source": "courses/core/critical-thinking-evidence/lessons/m02-l01.html",
+          "target": "courses/core/assets/course.css",
+          "raw": "../../assets/course.css",
+          "tag": "link",
           "attr": "href"
         },
         {
-          "source": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/grade-9/unit-03/week-05/index.html",
-          "target": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/shared/formative-assessment-v1.js",
-          "raw": "../../../shared/formative-assessment-v1.js",
-          "tag": "script",
-          "attr": "src"
-        },
-        {
-          "source": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/grade-9/unit-03/week-07/index.html",
-          "target": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/grade-9/unit-03/index.html",
-          "raw": "../index.html",
-          "tag": "a",
+          "source": "courses/core/critical-thinking-evidence/lessons/m04-l03.html",
+          "target": "courses/core/assets/course.css",
+          "raw": "../../assets/course.css",
+          "tag": "link",
           "attr": "href"
         },
         {
-          "source": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/grade-9/unit-03/week-07/index.html",
-          "target": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/grade-9/unit-03/week-07/Color-Place-and-Meaning-Infographic.webp",
-          "raw": "./Color-Place-and-Meaning-Infographic.webp",
-          "tag": "img",
-          "attr": "src"
-        },
-        {
-          "source": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/grade-9/unit-03/week-07/index.html",
-          "target": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/grade-9/unit-03/index.html",
-          "raw": "../index.html",
-          "tag": "a",
+          "source": "courses/core/critical-thinking-evidence/lessons/m02-l03.html",
+          "target": "courses/core/assets/course.css",
+          "raw": "../../assets/course.css",
+          "tag": "link",
           "attr": "href"
         },
         {
-          "source": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/grade-9/unit-03/week-07/index.html",
-          "target": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/shared/formative-assessment-v1.js",
-          "raw": "../../../shared/formative-assessment-v1.js",
-          "tag": "script",
-          "attr": "src"
-        },
-        {
-          "source": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/grade-9/unit-03/week-06/index.html",
-          "target": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/grade-9/unit-03/index.html",
-          "raw": "../index.html",
-          "tag": "a",
+          "source": "courses/core/critical-thinking-evidence/lessons/m06-l02.html",
+          "target": "courses/core/assets/course.css",
+          "raw": "../../assets/course.css",
+          "tag": "link",
           "attr": "href"
         },
         {
-          "source": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/grade-9/unit-03/week-06/index.html",
-          "target": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/grade-9/unit-03/week-06/Color-Relationships-A-Color-Theory-Guide.webp",
-          "raw": "./Color-Relationships-A-Color-Theory-Guide.webp",
-          "tag": "img",
-          "attr": "src"
-        },
-        {
-          "source": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/grade-9/unit-03/week-06/index.html",
-          "target": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/grade-9/unit-03/index.html",
-          "raw": "../index.html",
-          "tag": "a",
+          "source": "courses/core/critical-thinking-evidence/lessons/m01-l03.html",
+          "target": "courses/core/assets/course.css",
+          "raw": "../../assets/course.css",
+          "tag": "link",
           "attr": "href"
         },
         {
-          "source": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/grade-9/unit-03/week-06/index.html",
-          "target": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/shared/formative-assessment-v1.js",
-          "raw": "../../../shared/formative-assessment-v1.js",
-          "tag": "script",
-          "attr": "src"
-        },
-        {
-          "source": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/grade-9/unit-06/week-16/index.html",
-          "target": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/grade-9/unit-06/index.html",
-          "raw": "../index.html",
-          "tag": "a",
+          "source": "courses/core/critical-thinking-evidence/lessons/m03-l02.html",
+          "target": "courses/core/assets/course.css",
+          "raw": "../../assets/course.css",
+          "tag": "link",
           "attr": "href"
         },
         {
-          "source": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/grade-9/unit-06/week-16/index.html",
-          "target": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/grade-9/unit-06/week-16/Designing-a-Spatial-Narrative.webp",
-          "raw": "./Designing-a-Spatial-Narrative.webp",
-          "tag": "img",
-          "attr": "src"
-        },
-        {
-          "source": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/grade-9/unit-06/week-16/index.html",
-          "target": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/grade-9/unit-06/index.html",
-          "raw": "../index.html",
-          "tag": "a",
+          "source": "courses/core/critical-thinking-evidence/lessons/m05-l03.html",
+          "target": "courses/core/assets/course.css",
+          "raw": "../../assets/course.css",
+          "tag": "link",
           "attr": "href"
         },
         {
-          "source": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/grade-9/unit-06/week-16/index.html",
-          "target": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/shared/formative-assessment-v1.js",
-          "raw": "../../../shared/formative-assessment-v1.js",
-          "tag": "script",
-          "attr": "src"
-        },
-        {
-          "source": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/grade-9/unit-06/week-14/index.html",
-          "target": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/grade-9/unit-06/index.html",
-          "raw": "../index.html",
-          "tag": "a",
+          "source": "courses/core/critical-thinking-evidence/lessons/m12-l02.html",
+          "target": "courses/core/assets/course.css",
+          "raw": "../../assets/course.css",
+          "tag": "link",
           "attr": "href"
         },
         {
-          "source": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/grade-9/unit-06/week-14/index.html",
-          "target": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/grade-9/unit-06/week-14/Perspective-and-Spatial-Construction.webp",
-          "raw": "./Perspective-and-Spatial-Construction.webp",
-          "tag": "img",
-          "attr": "src"
-        },
-        {
-          "source": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/grade-9/unit-06/week-14/index.html",
-          "target": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/grade-9/unit-06/index.html",
-          "raw": "../index.html",
-          "tag": "a",
+          "source": "courses/core/critical-thinking-evidence/lessons/m07-l01.html",
+          "target": "courses/core/assets/course.css",
+          "raw": "../../assets/course.css",
+          "tag": "link",
           "attr": "href"
         },
         {
-          "source": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/grade-9/unit-06/week-14/index.html",
-          "target": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/shared/formative-assessment-v1.js",
-          "raw": "../../../shared/formative-assessment-v1.js",
-          "tag": "script",
-          "attr": "src"
-        },
-        {
-          "source": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/grade-9/unit-06/week-15/index.html",
-          "target": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/grade-9/unit-06/index.html",
-          "raw": "../index.html",
-          "tag": "a",
+          "source": "courses/core/critical-thinking-evidence/lessons/m10-l02.html",
+          "target": "courses/core/assets/course.css",
+          "raw": "../../assets/course.css",
+          "tag": "link",
           "attr": "href"
         },
         {
-          "source": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/grade-9/unit-06/week-15/index.html",
-          "target": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/grade-9/unit-06/week-15/Architectural-Perspective-Art-Lesson-Board.webp",
-          "raw": "./Architectural-Perspective-Art-Lesson-Board.webp",
-          "tag": "img",
-          "attr": "src"
-        },
-        {
-          "source": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/grade-9/unit-06/week-15/index.html",
-          "target": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/grade-9/unit-06/index.html",
-          "raw": "../index.html",
-          "tag": "a",
+          "source": "courses/core/critical-thinking-evidence/lessons/m01-l01.html",
+          "target": "courses/core/assets/course.css",
+          "raw": "../../assets/course.css",
+          "tag": "link",
           "attr": "href"
         },
         {
-          "source": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/grade-9/unit-06/week-15/index.html",
-          "target": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/shared/formative-assessment-v1.js",
-          "raw": "../../../shared/formative-assessment-v1.js",
-          "tag": "script",
-          "attr": "src"
-        },
-        {
-          "source": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/grade-9/unit-04/week-08/index.html",
-          "target": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/grade-9/unit-03/index.html",
-          "raw": "../../unit-03/index.html",
-          "tag": "a",
+          "source": "courses/core/critical-thinking-evidence/lessons/m05-l01.html",
+          "target": "courses/core/assets/course.css",
+          "raw": "../../assets/course.css",
+          "tag": "link",
           "attr": "href"
         },
         {
-          "source": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/grade-9/unit-04/week-08/index.html",
-          "target": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/grade-9/unit-04/index.html",
-          "raw": "../index.html",
-          "tag": "a",
+          "source": "courses/core/health-resilience/lessons/m07-l03.html",
+          "target": "courses/core/assets/course.css",
+          "raw": "../../assets/course.css",
+          "tag": "link",
           "attr": "href"
         },
         {
-          "source": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/grade-9/unit-04/week-08/index.html",
-          "target": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/grade-9/unit-04/index.html",
-          "raw": "../index.html",
-          "tag": "a",
+          "source": "courses/core/health-resilience/lessons/m10-l03.html",
+          "target": "courses/core/assets/course.css",
+          "raw": "../../assets/course.css",
+          "tag": "link",
           "attr": "href"
         },
         {
-          "source": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/grade-9/unit-04/week-08/index.html",
-          "target": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/shared/formative-assessment-v1.js",
-          "raw": "../../../shared/formative-assessment-v1.js",
-          "tag": "script",
-          "attr": "src"
-        },
-        {
-          "source": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/grade-9/unit-04/week-09/index.html",
-          "target": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/index.html",
-          "raw": "../../../../index.html",
-          "tag": "a",
+          "source": "courses/core/health-resilience/lessons/m03-l03.html",
+          "target": "courses/core/assets/course.css",
+          "raw": "../../assets/course.css",
+          "tag": "link",
           "attr": "href"
         },
         {
-          "source": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/grade-9/unit-04/week-09/index.html",
-          "target": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/grade-9/index.html",
-          "raw": "../../index.html",
-          "tag": "a",
+          "source": "courses/core/health-resilience/lessons/m05-l02.html",
+          "target": "courses/core/assets/course.css",
+          "raw": "../../assets/course.css",
+          "tag": "link",
           "attr": "href"
         },
         {
-          "source": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/grade-9/unit-04/week-09/index.html",
-          "target": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/grade-9/unit-04/index.html",
-          "raw": "../index.html",
-          "tag": "a",
+          "source": "courses/core/health-resilience/lessons/m09-l02.html",
+          "target": "courses/core/assets/course.css",
+          "raw": "../../assets/course.css",
+          "tag": "link",
           "attr": "href"
         },
         {
-          "source": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/grade-9/unit-04/week-09/index.html",
-          "target": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/grade-9/unit-04/week-09/Symetrical-Assymetrical.webp",
-          "raw": "./Symetrical-Assymetrical.webp",
-          "tag": "img",
-          "attr": "src"
-        },
-        {
-          "source": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/grade-9/unit-04/week-09/index.html",
-          "target": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/grade-9/unit-04/index.html",
-          "raw": "../index.html",
-          "tag": "a",
+          "source": "courses/core/health-resilience/lessons/m07-l02.html",
+          "target": "courses/core/assets/course.css",
+          "raw": "../../assets/course.css",
+          "tag": "link",
           "attr": "href"
         },
         {
-          "source": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/grade-9/unit-04/week-09/index.html",
-          "target": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/index.html",
-          "raw": "../../../index.html",
-          "tag": "a",
+          "source": "courses/core/health-resilience/lessons/m08-l03.html",
+          "target": "courses/core/assets/course.css",
+          "raw": "../../assets/course.css",
+          "tag": "link",
           "attr": "href"
         },
         {
-          "source": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/grade-9/unit-04/week-09/index.html",
-          "target": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/shared/formative-assessment-v1.js",
-          "raw": "../../../shared/formative-assessment-v1.js",
-          "tag": "script",
-          "attr": "src"
-        },
-        {
-          "source": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/grade-9/unit-04/week-10/index.html",
-          "target": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/index.html",
-          "raw": "../../../../index.html",
-          "tag": "a",
+          "source": "courses/core/health-resilience/lessons/m09-l03.html",
+          "target": "courses/core/assets/course.css",
+          "raw": "../../assets/course.css",
+          "tag": "link",
           "attr": "href"
         },
         {
-          "source": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/grade-9/unit-04/week-10/index.html",
-          "target": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/grade-9/unit-04/index.html",
-          "raw": "../index.html",
-          "tag": "a",
+          "source": "courses/core/health-resilience/lessons/m06-l01.html",
+          "target": "courses/core/assets/course.css",
+          "raw": "../../assets/course.css",
+          "tag": "link",
           "attr": "href"
         },
         {
-          "source": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/grade-9/unit-04/week-10/index.html",
-          "target": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/grade-9/unit-04/week-10/Plant-Growth-Stages-A-Visual-Sequence.webp",
-          "raw": "./Plant-Growth-Stages-A-Visual-Sequence.webp",
-          "tag": "img",
-          "attr": "src"
-        },
-        {
-          "source": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/grade-9/unit-04/week-10/index.html",
-          "target": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/grade-9/unit-04/week-10/Geometric-Construction-and-Figure-Movement-Studies.webp",
-          "raw": "./Geometric-Construction-and-Figure-Movement-Studies.webp",
-          "tag": "img",
-          "attr": "src"
-        },
-        {
-          "source": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/grade-9/unit-04/week-10/index.html",
-          "target": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/grade-9/unit-04/index.html",
-          "raw": "../index.html",
-          "tag": "a",
+          "source": "courses/core/health-resilience/lessons/m12-l03.html",
+          "target": "courses/core/assets/course.css",
+          "raw": "../../assets/course.css",
+          "tag": "link",
           "attr": "href"
         },
         {
-          "source": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/grade-9/unit-04/week-10/index.html",
-          "target": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/grade-9/unit-04/index.html",
-          "raw": "../index.html",
-          "tag": "a",
+          "source": "courses/core/health-resilience/lessons/m03-l01.html",
+          "target": "courses/core/assets/course.css",
+          "raw": "../../assets/course.css",
+          "tag": "link",
           "attr": "href"
         },
         {
-          "source": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/grade-9/unit-04/week-10/index.html",
-          "target": "courses/tracks/arts/drawing-observation-creative-calling/source-curriculum/bazaar-art-art101/shared/formative-assessment-v1.js",
-          "raw": "../../../shared/formative-assessment-v1.js",
-          "tag": "script",
-          "attr": "src"
+          "source": "courses/core/health-resilience/lessons/m11-l03.html",
+          "target": "courses/core/assets/course.css",
+          "raw": "../../assets/course.css",
+          "tag": "link",
+          "attr": "href"
+        },
+        {
+          "source": "courses/core/health-resilience/lessons/m01-l02.html",
+          "target": "courses/core/assets/course.css",
+          "raw": "../../assets/course.css",
+          "tag": "link",
+          "attr": "href"
+        },
+        {
+          "source": "courses/core/health-resilience/lessons/m06-l03.html",
+          "target": "courses/core/assets/course.css",
+          "raw": "../../assets/course.css",
+          "tag": "link",
+          "attr": "href"
+        },
+        {
+          "source": "courses/core/health-resilience/lessons/m02-l02.html",
+          "target": "courses/core/assets/course.css",
+          "raw": "../../assets/course.css",
+          "tag": "link",
+          "attr": "href"
+        },
+        {
+          "source": "courses/core/health-resilience/lessons/m11-l01.html",
+          "target": "courses/core/assets/course.css",
+          "raw": "../../assets/course.css",
+          "tag": "link",
+          "attr": "href"
+        },
+        {
+          "source": "courses/core/health-resilience/lessons/m08-l02.html",
+          "target": "courses/core/assets/course.css",
+          "raw": "../../assets/course.css",
+          "tag": "link",
+          "attr": "href"
+        },
+        {
+          "source": "courses/core/health-resilience/lessons/m09-l01.html",
+          "target": "courses/core/assets/course.css",
+          "raw": "../../assets/course.css",
+          "tag": "link",
+          "attr": "href"
+        },
+        {
+          "source": "courses/core/health-resilience/lessons/m11-l02.html",
+          "target": "courses/core/assets/course.css",
+          "raw": "../../assets/course.css",
+          "tag": "link",
+          "attr": "href"
+        },
+        {
+          "source": "courses/core/health-resilience/lessons/m04-l01.html",
+          "target": "courses/core/assets/course.css",
+          "raw": "../../assets/course.css",
+          "tag": "link",
+          "attr": "href"
+        },
+        {
+          "source": "courses/core/health-resilience/lessons/m04-l02.html",
+          "target": "courses/core/assets/course.css",
+          "raw": "../../assets/course.css",
+          "tag": "link",
+          "attr": "href"
+        },
+        {
+          "source": "courses/core/health-resilience/lessons/m12-l01.html",
+          "target": "courses/core/assets/course.css",
+          "raw": "../../assets/course.css",
+          "tag": "link",
+          "attr": "href"
+        },
+        {
+          "source": "courses/core/health-resilience/lessons/m10-l01.html",
+          "target": "courses/core/assets/course.css",
+          "raw": "../../assets/course.css",
+          "tag": "link",
+          "attr": "href"
+        },
+        {
+          "source": "courses/core/health-resilience/lessons/m08-l01.html",
+          "target": "courses/core/assets/course.css",
+          "raw": "../../assets/course.css",
+          "tag": "link",
+          "attr": "href"
+        },
+        {
+          "source": "courses/core/health-resilience/lessons/m02-l01.html",
+          "target": "courses/core/assets/course.css",
+          "raw": "../../assets/course.css",
+          "tag": "link",
+          "attr": "href"
+        },
+        {
+          "source": "courses/core/health-resilience/lessons/m04-l03.html",
+          "target": "courses/core/assets/course.css",
+          "raw": "../../assets/course.css",
+          "tag": "link",
+          "attr": "href"
+        },
+        {
+          "source": "courses/core/health-resilience/lessons/m02-l03.html",
+          "target": "courses/core/assets/course.css",
+          "raw": "../../assets/course.css",
+          "tag": "link",
+          "attr": "href"
+        },
+        {
+          "source": "courses/core/health-resilience/lessons/m06-l02.html",
+          "target": "courses/core/assets/course.css",
+          "raw": "../../assets/course.css",
+          "tag": "link",
+          "attr": "href"
+        },
+        {
+          "source": "courses/core/health-resilience/lessons/m01-l03.html",
+          "target": "courses/core/assets/course.css",
+          "raw": "../../assets/course.css",
+          "tag": "link",
+          "attr": "href"
+        },
+        {
+          "source": "courses/core/health-resilience/lessons/m03-l02.html",
+          "target": "courses/core/assets/course.css",
+          "raw": "../../assets/course.css",
+          "tag": "link",
+          "attr": "href"
+        },
+        {
+          "source": "courses/core/health-resilience/lessons/m05-l03.html",
+          "target": "courses/core/assets/course.css",
+          "raw": "../../assets/course.css",
+          "tag": "link",
+          "attr": "href"
+        },
+        {
+          "source": "courses/core/health-resilience/lessons/m12-l02.html",
+          "target": "courses/core/assets/course.css",
+          "raw": "../../assets/course.css",
+          "tag": "link",
+          "attr": "href"
+        },
+        {
+          "source": "courses/core/health-resilience/lessons/m07-l01.html",
+          "target": "courses/core/assets/course.css",
+          "raw": "../../assets/course.css",
+          "tag": "link",
+          "attr": "href"
+        },
+        {
+          "source": "courses/core/health-resilience/lessons/m10-l02.html",
+          "target": "courses/core/assets/course.css",
+          "raw": "../../assets/course.css",
+          "tag": "link",
+          "attr": "href"
+        },
+        {
+          "source": "courses/core/health-resilience/lessons/m01-l01.html",
+          "target": "courses/core/assets/course.css",
+          "raw": "../../assets/course.css",
+          "tag": "link",
+          "attr": "href"
+        },
+        {
+          "source": "courses/core/health-resilience/lessons/m05-l01.html",
+          "target": "courses/core/assets/course.css",
+          "raw": "../../assets/course.css",
+          "tag": "link",
+          "attr": "href"
+        },
+        {
+          "source": "courses/core/digital-information-literacy/lessons/m07-l03.html",
+          "target": "courses/core/assets/course.css",
+          "raw": "../../assets/course.css",
+          "tag": "link",
+          "attr": "href"
+        },
+        {
+          "source": "courses/core/digital-information-literacy/lessons/m10-l03.html",
+          "target": "courses/core/assets/course.css",
+          "raw": "../../assets/course.css",
+          "tag": "link",
+          "attr": "href"
+        },
+        {
+          "source": "courses/core/digital-information-literacy/lessons/m03-l03.html",
+          "target": "courses/core/assets/course.css",
+          "raw": "../../assets/course.css",
+          "tag": "link",
+          "attr": "href"
+        },
+        {
+          "source": "courses/core/digital-information-literacy/lessons/m05-l02.html",
+          "target": "courses/core/assets/course.css",
+          "raw": "../../assets/course.css",
+          "tag": "link",
+          "attr": "href"
+        },
+        {
+          "source": "courses/core/digital-information-literacy/lessons/m09-l02.html",
+          "target": "courses/core/assets/course.css",
+          "raw": "../../assets/course.css",
+          "tag": "link",
+          "attr": "href"
+        },
+        {
+          "source": "courses/core/digital-information-literacy/lessons/m07-l02.html",
+          "target": "courses/core/assets/course.css",
+          "raw": "../../assets/course.css",
+          "tag": "link",
+          "attr": "href"
+        },
+        {
+          "source": "courses/core/digital-information-literacy/lessons/m08-l03.html",
+          "target": "courses/core/assets/course.css",
+          "raw": "../../assets/course.css",
+          "tag": "link",
+          "attr": "href"
+        },
+        {
+          "source": "courses/core/digital-information-literacy/lessons/m09-l03.html",
+          "target": "courses/core/assets/course.css",
+          "raw": "../../assets/course.css",
+          "tag": "link",
+          "attr": "href"
         }
       ],
       "rootOrphans": [
