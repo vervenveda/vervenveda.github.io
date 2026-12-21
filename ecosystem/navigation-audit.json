@@ -1,14 +1,14 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-20T10:47:36Z",
+  "generatedAt": "2026-12-21T12:56:36Z",
   "policy": "Read-only GitHub public navigation audit. STOS dormant/excluded. Findings are candidates for review, not automatic deletions.",
   "summary": {
     "repositoryCount": 41,
     "failedRepositoryCount": 0,
     "htmlCount": 13494,
     "brokenLocalLinkCount": 490,
-    "rootOrphanHtmlCount": 7839,
-    "unreferencedHtmlCount": 1967,
+    "rootOrphanHtmlCount": 7837,
+    "unreferencedHtmlCount": 1966,
     "duplicateGroupCount": 0,
     "versionSiblingGroupCount": 5,
     "intentionalSiblingGroupCount": 6,
@@ -3244,9 +3244,9 @@
       "repository": "vervenveda/medicament-hub.github.io",
       "htmlCount": 41,
       "brokenLocalLinkCount": 0,
-      "rootReachableHtmlCount": 37,
-      "rootOrphanHtmlCount": 4,
-      "unreferencedHtmlCount": 3,
+      "rootReachableHtmlCount": 39,
+      "rootOrphanHtmlCount": 2,
+      "unreferencedHtmlCount": 2,
       "duplicateGroupCount": 0,
       "versionSiblingGroupCount": 0,
       "intentionalSiblingGroupCount": 0,
@@ -3254,13 +3254,10 @@
       "supersededNameCount": 0,
       "brokenLocalLinks": [],
       "rootOrphans": [
-        "academy/high-school-health/courses/electives/index.html",
-        "academy/high-school-health/index.html",
         "tools/Noetic_Kids_Feelings_Emotions_index.html",
         "tools/Psychology_Mindscape_index.html"
       ],
       "unreferencedPages": [
-        "academy/high-school-health/index.html",
         "tools/Noetic_Kids_Feelings_Emotions_index.html",
         "tools/Psychology_Mindscape_index.html"
       ],

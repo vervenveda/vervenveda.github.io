@@ -1,6 +1,6 @@
 # Verve N Veda Public Navigation Audit
 
-Generated: 2026-12-20T10:47:36Z
+Generated: 2026-12-21T12:56:36Z
 
 STOS remains dormant and is excluded from this audit. No files are deleted or renamed automatically.
 
@@ -10,8 +10,8 @@ STOS remains dormant and is excluded from this audit. No files are deleted or re
 - Repository audit failures: 0
 - HTML files inspected: 13494
 - Broken local link references: 490
-- HTML pages not reachable from repository root index: 7839
-- HTML pages with no incoming in-repository link: 1967
+- HTML pages not reachable from repository root index: 7837
+- HTML pages with no incoming in-repository link: 1966
 - Exact duplicate groups: 0
 - Version/sibling groups requiring review: 5
 - Intentional semantic sibling groups: 6
