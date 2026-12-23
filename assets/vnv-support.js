@@ -1,7 +1,7 @@
 (() => {
   "use strict";
 
-  const PERSONAL_GIFT_URL = "https://cash.app/$artist1970pearl";
+  const PERSONAL_GIFT_URL = "https://cash.app/$jenniferkaypearl";
   const ECOSYSTEM_MENU_URL = "https://vervenveda.com/assets/vnv-ecosystem-menu.js";
   const SUPPORT_ID = "vnv-global-support";
 
@@ -22,7 +22,7 @@
     }catch{}
   }
 
-  if (document.getElementById(SUPPORT_ID) || document.getElementById("support")?.querySelector('a[href*="cash.app/$artist1970pearl"]') || document.documentElement.hasAttribute("data-vnv-support-off")) return;
+  if (document.getElementById(SUPPORT_ID) || document.getElementById("support")?.querySelector('a[href*="cash.app/$jenniferkaypearl"]') || document.documentElement.hasAttribute("data-vnv-support-off")) return;
 
   const path = location.pathname.toLowerCase();
   const title = (document.title || "").toLowerCase();
@@ -77,8 +77,10 @@
     <h2 id="vnvGlobalSupportTitle">Support the Creator</h2>
     <p>Our educational, artistic, and community resources remain free to everyone. Sharing these resources and encouraging independent creation also make a difference.</p>
     <p>If you wish to help Jennifer Pearl and her family personally, an optional Cash App gift is available below.</p>
-    <p><strong>Cash App: $artist1970pearl</strong></p>
+    <p><strong>Official Cash App: $jenniferkaypearl</strong></p>
+    <p>My only authorized Cash App is $jenniferkaypearl. I have no other Cash App accounts or donation links. Any other name or payment link claiming to represent me should be considered fraudulent. Please verify the recipient before sending money.</p>
     <a class="vnv-support-button" href="${PERSONAL_GIFT_URL}" target="_blank" rel="noopener noreferrer" aria-label="Open Jennifer Pearl personal Cash App account">Open Cash App</a>
+    <p>I will never charge an access fee for our online resources unless a particular paid offering is clearly specified in advance. Personal gifts are voluntary and are never required for access.</p>
     <small>Personal gifts are for Jennifer Pearl and her family. They are separate from Bazaar Art LLC business payments, political campaign contributions, and tax-deductible charitable donations. No payment is required to use these resources. The former Stripe business support option is currently unavailable.</small>
     <p class="vnv-support-gratitude">With gratitude, Verve N Veda</p>
   `;
