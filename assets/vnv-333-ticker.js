@@ -12,7 +12,7 @@ const links=[
  ["Bazaar Art Live","https://vervenveda.github.io/333.github.io/app/Bazaar_Art_Live_index.html","app"],
  ["SIte Studio","https://vervenveda.github.io/333.github.io/app/SIte_builder_index.html","app"],
  ["Bunya","https://vervenveda.github.io/333.github.io/app/Bunya_digital_infrastructure_index.html","app"],
- ["Support Free Access","https://buy.stripe.com/aFa8wQ5xf9Scf65caT4AU0s","call"],
+ ["Support Free Access","https://vervenveda.com/#support","call"],
  ["Open 333 →","https://vervenveda.github.io/333.github.io/","call"]
 ];
 function frozenGateway(){

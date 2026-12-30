@@ -259,7 +259,7 @@ for(const legacy of ["khaeLandingUtilityDock","khaemenesHomeUtilityDock"]){
  const mentorUrl="https://artist1970.github.io/Archaemenes.github.io/#archaemenesConversation";
  const mentor=link("mentor","Mentor",mentorUrl);
  mentor.setAttribute("aria-label","Archaemenes Mentor — public conversation");
- protectStudentResource(link("support","Support","https://buy.stripe.com/aFa8wQ5xf9Scf65caT4AU0s"),"Support");
+ protectStudentResource(link("support","Support","https://vervenveda.com/#support"),"Support");
  // Beta reports carry public route context only. Never transmit search/hash,
 // user state, identifiers from protected routes or filesystem/network internals.
  const betaLink=protectStudentResource(link("beta","Beta",V+"beta/"),"Beta");
