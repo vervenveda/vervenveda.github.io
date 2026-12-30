@@ -1,0 +1,34 @@
+name: KA-01 Universal Support Integrity
+on:
+  pull_request:
+    paths:
+      - 'index.html'
+      - 'assets/vnv-333-ticker.js'
+      - 'assets/vnv-ecosystem-toolbar.js'
+      - 'assets/vnv-support.js'
+      - 'tests/vnv-universal-support-identity.mjs'
+      - '.github/workflows/ka01-universal-support.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'assets/vnv-333-ticker.js'
+      - 'assets/vnv-ecosystem-toolbar.js'
+      - 'assets/vnv-support.js'
+      - 'tests/vnv-universal-support-identity.mjs'
+      - '.github/workflows/ka01-universal-support.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node tests/vnv-universal-support-identity.mjs
