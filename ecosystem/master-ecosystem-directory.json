@@ -4039,13 +4039,13 @@
       ],
       "note": "STOS remains dormant future-migration infrastructure; GitHub is the current functional public environment. New repositories remain under review until explicitly approved in the canonical master directory."
     },
-    "lastForensicRefresh": "2027-01-01",
+    "lastForensicRefresh": "2027-01-02",
     "autoSync": {
       "enabled": true,
       "mode": "approved-repositories-only",
       "newRepositoryPolicy": "discover-under-review",
       "stos": "dormant-excluded",
-      "generatedAt": "2027-01-01T20:30:12Z"
+      "generatedAt": "2027-01-02T07:08:49Z"
     }
   },
   "developmentStatusValues": [
